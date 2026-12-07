@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Магазинчик азиатских сладостей</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #111318; color: #f3f5f8; margin: 0; padding: 16px; padding-bottom: env(safe-area-inset-bottom, 16px); display: flex; justify-content: center; }
+
+  /* Контейнеры для боковых баннеров (ПК) */
+  .ad-slot { display: none; }
+
+  /* Центральный блок */
+  .box { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+
+  .card { background: #1a1e26; border: 1px solid #2e3545; border-radius: 14px; padding: 16px; }
+  h1 { margin: 0 0 6px; font-size: 22px; text-align: center; }
+  p.sub { margin: 0; color: #9aa4b2; font-size: 13px; text-align: center; }
+  h3 { margin: 0 0 10px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-tier, .tag { background: #242a36; border: 2px solid #323a4b; color: #fff; border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; touch-action: manipulation; -webkit-appearance: none; }
+  .btn-tier.active { border-color: #ff5e3a; background: #2f2020; }
+  .price { color: #ff9800; font-weight: bold; display: block; margin-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 13px; padding: 7px 11px; }
+  .tag.active { border-color: #22c55e; background: #182e24; color: #86efac; }
+  input, textarea { width: 100%; background: #242a36; border: 1px solid #323a4b; color: #fff; border-radius: 8px; padding: 10px; margin-top: 6px; font-size: 16px; -webkit-appearance: none; appearance: none; }
+  textarea { resize: vertical; }
+  .rules { background: #292115; border: 1px solid #78551a; border-radius: 12px; padding: 12px; font-size: 13px; color: #fcd34d; margin-bottom: 12px; }
+  .preview { background: #12151b; border: 1px dashed #3b4458; padding: 12px; border-radius: 10px; white-space: pre-line; font-size: 13px; color: #cbd5e1; word-break: break-word; }
+  .send { display: block; text-align: center; background: #ff5e3a; color: #fff; text-decoration: none; font-weight: bold; padding: 14px; border-radius: 10px; margin-top: 10px; touch-action: manipulation; }
+  .copy { width: 100%; background: #242a36; color: #fff; border: 1px solid #323a4b; padding: 12px; border-radius: 10px; margin-top: 8px; cursor: pointer; font-size: 15px; touch-action: manipulation; -webkit-appearance: none; }
+
+  /* Вкладки */
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn { flex: 1; background: #1a1e26; border: 2px solid #2e3545; color: #9aa4b2; border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; transition: all 0.15s; touch-action: manipulation; -webkit-appearance: none; }
+  .tab-btn:hover { border-color: #3b4458; color: #f3f5f8; }
+  .tab-btn.active { background: #2f2020; border-color: #ff5e3a; color: #fff; }
+  .tab-panel { display: none; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+
+  /* Меню */
+  .filter-switch { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid #323a4b; padding-bottom: 10px; }
+  .fs-btn { background: none; border: none; color: #9aa4b2; font-size: 13px; cursor: pointer; padding: 6px 8px; font-weight: bold; touch-action: manipulation; -webkit-appearance: none; }
+  .fs-btn.active { color: #ff5e3a; border-bottom: 2px solid #ff5e3a; }
+
+  /* Бюджет */
+  .budget-box { display: flex; gap: 8px; margin-bottom: 12px; }
+  .budget-input { flex: 1; margin-top: 0; padding: 10px 12px; }
+  .budget-btn { background: #ff5e3a; border: none; color: #fff; border-radius: 8px; padding: 0 16px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; touch-action: manipulation; -webkit-appearance: none; }
+
+  /* Карточки товаров */
+  .product-card { background: #242a36; border: 1px solid #323a4b; border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .product-info { flex: 1; min-width: 0; }
+  .product-name { font-size: 13px; line-height: 1.4; word-break: break-word; }
+  .product-meta { font-size: 11px; color: #9aa4b2; margin-top: 4px; }
+  .product-price { font-weight: bold; color: #ff9800; white-space: nowrap; font-size: 14px; }
+  
+  /* Кнопки добавления */
+  .btn-add { background: #2f2020; border: 1px solid #ff5e3a; color: #ff5e3a; border-radius: 6px; padding: 8px 12px; font-size: 13px; cursor: pointer; font-weight: bold; margin-top: 8px; transition: 0.15s; touch-action: manipulation; -webkit-appearance: none; }
+  .btn-add:hover { background: #ff5e3a; color: #fff; }
+  .btn-add:disabled { background: #323a4b; border-color: #323a4b; color: #6b7a8f; cursor: not-allowed; }
+  
+  .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .qty-btn { background: #ff5e3a; border: none; color: #fff; border-radius: 6px; width: 32px; height: 32px; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; -webkit-appearance: none; }
+  .qty-btn:disabled { background: #323a4b; color: #6b7a8f; cursor: not-allowed; }
+  .qty-val { font-size: 14px; font-weight: bold; min-width: 20px; text-align: center; }
+
+  /* Корзина */
+  .cart-block { display: none; margin-top: 14px; }
+  .cart-block.active { display: block; }
+  .cart-item { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid #323a4b; gap: 8px; }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-total { font-size: 16px; font-weight: bold; color: #ff9800; margin: 12px 0; text-align: right; }
+
+  /* Правила и состав */
+  .info-section { margin-bottom: 16px; }
+  .info-section:last-child { margin-bottom: 0; }
+  .info-title { font-size: 15px; font-weight: bold; color: #ff5e3a; margin-bottom: 8px; }
+  .info-text { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+  .info-text ul { margin: 6px 0; padding-left: 20px; }
+  .info-text li { margin-bottom: 4px; }
+
+  /* Промокоды */
+  .promo-wrap { display: flex; gap: 8px; margin-top: 10px; }
+  .promo-input { flex: 1; margin-top: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid #323a4b; background: #242a36; color: #fff; font-size: 16px; -webkit-appearance: none; }
+  .promo-btn { background: #ff5e3a; border: none; color: #fff; border-radius: 8px; padding: 0 16px; font-weight: bold; cursor: pointer; font-size: 13px; touch-action: manipulation; -webkit-appearance: none; }
+  .promo-btn:hover { background: #ff7a5c; }
+  .promo-msg { font-size: 13px; margin-top: 8px; display: none; }
+  .promo-msg.error { color: #ef4444; display: block; }
+  .promo-msg.success { color: #22c55e; display: block; }
+  
+  .old-price { text-decoration: line-through; color: #9aa4b2; font-size: 13px; margin-right: 6px; }
+  .new-price { font-size: 16px; font-weight: bold; color: #ff9800; }
+
+  /* Тосты для iPhone */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #22c55e;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    max-width: 90%;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; }
+  .toast.error { background: #ef4444; }
+
+  /* Сброс остатков */
+  .reset-stock { text-align: center; padding: 16px 0 8px; font-size: 11px; color: #4a5568; }
+  .reset-stock a { color: #6b7a8f; text-decoration: underline; cursor: pointer; }
+  .reset-stock a:hover { color: #9aa4b2; }
+
+  /* Мобильные баннеры */
+  .ad-row-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+  /* Стили для баннеров (общие) */
+  .ad-banner {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    border: 1px solid #2e3545;
+    background: #1a1e26;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+    padding: 0;
+  }
+  .ad-banner:hover { border-color: #ff5e3a; }
+  .ad-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ad-banner .ad-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    border: 2px dashed #323a4b;
+    color: #6b7a8f;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* ПК: фиксированные боковые баннеры */
+  @media (min-width: 1100px) {
+    .ad-slot {
+      display: block;
+      position: fixed;
+      top: 24px;
+      width: 220px;
+    }
+    .ad-slot.left {
+      right: calc(50% + 520px / 2 + 24px);
+    }
+    .ad-slot.right {
+      left: calc(50% + 520px / 2 + 24px);
+    }
+    .ad-row-mobile {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ОКНО ВХОДА -->
+<div id="auth-screen" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #111318; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;">
+  <div class="card" style="width: 100%; max-width: 400px; text-align: center; padding: 32px 24px;">
+    <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
+    <h2 style="margin: 0 0 10px; font-size: 20px;">Вход в магазин</h2>
+    <p style="color: #9aa4b2; font-size: 14px; margin-bottom: 20px;">Введите пароль, чтобы открыть витрину</p>
+    
+    <input type="password" id="pass-input" placeholder="Пароль" style="text-align: center; letter-spacing: 2px; margin-bottom: 12px;" onkeypress="if(event.key === 'Enter') checkPassword()">
+    <button onclick="checkPassword()" class="send" style="margin-top: 0; border: none; width: 100%; cursor: pointer;">Войти</button>
+    
+    <div id="auth-error" style="color: #ef4444; font-size: 13px; margin-top: 12px; display: none;">Неверный пароль</div>
+  </div>
+</div>
+
+<!-- Левый баннер (ПК) -->
+<div class="ad-slot left" id="ad-left-pc">
+  <div class="ad-banner" id="ad-left-pc-inner"></div>
+</div>
+
+<!-- Правый баннер (ПК) -->
+<div class="ad-slot right" id="ad-right-pc">
+  <div class="ad-banner" id="ad-right-pc-inner"></div>
+</div>
+
+<div class="box">
+  <div class="card">
+    <h1>Магазинчик азиатских сладостей</h1>
+    <p class="sub">Низкие цены и вкусные позиции • Собираем набор под твой вкус</p>
+  </div>
+
+  <!-- Мобильные баннеры (под шапкой) -->
+  <div class="ad-row-mobile">
+    <div class="ad-banner" id="ad-left-mob"></div>
+    <div class="ad-banner" id="ad-right-mob"></div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabBtnBox" onclick="switchTab('box')">Бокс</button>
+    <button type="button" class="tab-btn" id="tabBtnMenu" onclick="switchTab('menu')">Меню</button>
+    <button type="button" class="tab-btn" id="tabBtnInfo" onclick="switchTab('info')">Правила</button>
+  </div>
+
+  <!-- ВКЛАДКА: БОКС-КАСТОМАЙЗЕР -->
+  <div class="tab-panel active" id="panelBox">
+    <div class="card">
+      <h3>Выбери размер бокса:</h3>
+      <div class="grid">
+        <button type="button" class="btn-tier active" onclick="pickTier(this, 'Мини-бокс', '5,00 BYN')"><b>Мини-бокс</b><span class="price">5,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Стандарт-бокс', '10,00 BYN')"><b>Стандарт-бокс</b><span class="price">10,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Большой-бокс', '15,00 BYN')"><b>Большой-бокс</b><span class="price">15,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Мега-бокс', '20,00 BYN')"><b>Мега-бокс</b><span class="price">20,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Ультра-бокс', '30,00 BYN')"><b>Ультра-бокс</b><span class="price">30,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Божественный-бокс', '40,00 BYN')"><b>Божественный-бокс</b><span class="price">40,00 BYN</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Что положить внутрь?</h3>
+      <div class="tags">
+        <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Готовая)</button>
+        <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Варёная)</button>
+        <button type="button" class="tag active" onclick="toggleTag(this)">Соевое мясо</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Чипсы</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Хрустящие снеки</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Мармелад</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Кислый мармелад</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Желе</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Моти</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Жевательные резинки</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Леденцы</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Конфеты</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Закуски</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Сюрприз/Подарок</button>
+      </div>
+      <input id="name" placeholder="Твоё имя и фамилия (Например: Саша Лин)" oninput="render()" autocomplete="off">
+      <input id="no" placeholder="Чего не надо класть (Например: без острого)" oninput="render()" autocomplete="off">
+      <textarea id="note" rows="2" placeholder="Пожелания к боксу" oninput="render()"></textarea>
+    </div>
+
+    <div class="rules">
+      <b>Правила:</b> Оплата при получении. При неоплате или отказе от заказа имя временно попадает в чёрный список и назначается штраф.
+    </div>
+
+    <div class="card">
+      <h3>Твой заказ:</h3>
+      <div class="preview" id="out"></div>
+      
+      <div class="promo-wrap">
+        <input type="text" id="box-promo-input" class="promo-input" placeholder="Введи промокод" oninput="clearPromoMsg('box')" autocomplete="off" autocapitalize="characters">
+        <button type="button" class="promo-btn" onclick="applyPromo('box')">Применить</button>
+      </div>
+      <div id="box-promo-msg" class="promo-msg"></div>
+
+      <a class="send" id="tg" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+      <button type="button" class="copy" onclick="copyOrder()">Скопировать текст заказа</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА: МЕНЮ ТОВАРОВ -->
+  <div id="tab-menu" style="display:none;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0;">Каталог товаров (124 поз.)</h3>
+        <span style="font-size:12px; color:#9aa4b2;">Цены в BYN • В наличии</span>
+      </div>
+
+      <input id="menu-search" type="text" placeholder="Поиск по названию" oninput="renderCatalog()" style="margin-bottom:10px;" autocomplete="off">
+
+      <div class="budget-box">
+        <input id="budget-input" type="number" class="budget-input" placeholder="Бюджет, BYN" step="0.01" min="0.15" autocomplete="off">
+        <button type="button" class="budget-btn" onclick="autoSelectCart()">🎲 Подобрать корзину</button>
+      </div>
+
+      <div class="filter-switch">
+        <button type="button" class="fs-btn active" id="fs-price" onclick="setFilterMode('price')">По цене (Б/К/П)</button>
+        <button type="button" class="fs-btn" id="fs-type" onclick="setFilterMode('type')">По 13 отделениям</button>
+      </div>
+
+      <div class="tags" id="cat-filters-price" style="margin-bottom:12px;">
+        <button type="button" class="tag active" onclick="setCatFilter(this, 'ALL')">Все (124)</button>
+        <button type="button" class="tag" onclick="setCatFilter(this, 'Б')">Б (77)</button>
+        <button type="button" class="tag" onclick="setCatFilter(this, 'К')">К (43)</button>
+        <button type="button" class="tag" onclick="setCatFilter(this, 'П')">П (4)</button>
+        <button type="button" class="tag" style="border-color:#ff5e3a; color:#ff9800;" onclick="setFilterMode('one')">🔥 Осталась 1 шт. (<span id="one-left-count">0</span>)</button>
+      </div>
+
+      <div class="tags" id="cat-filters-type" style="margin-bottom:12px; display:none;">
+        <button type="button" class="tag active" onclick="setTypeFilter(this, 'ALL')">Все</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Готовая)')">Лапша Готовая (7)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Варёная)')">Лапша Варёная (14)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Соевое мясо')">Соевое мясо (22)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Чипсы')">Чипсы (6)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Хрустящие снеки')">Снеки (7)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Мармелад')">Мармелад (9)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Кислый мармелад')">Кислый мармелад (6)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Желе')">Желе (13)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Моти')">Моти (3)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Жевательные резинки')">Жвачки (12)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Леденцы')">Леденцы (6)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Конфеты')">Конфеты (13)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Закуски')">Закуски (5)</button>
+      </div>
+
+      <div id="catalog-list" style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto; padding-right:4px; -webkit-overflow-scrolling: touch;"></div>
+    </div>
+
+    <!-- БЛОК КОРЗИНЫ -->
+    <div class="card cart-block" id="cart-block">
+      <h3>🛒 Корзина</h3>
+      <div id="cart-items"></div>
+      
+      <div class="promo-wrap">
+        <input type="text" id="cart-promo-input" class="promo-input" placeholder="Введи промокод" oninput="clearPromoMsg('cart')" autocomplete="off" autocapitalize="characters">
+        <button type="button" class="promo-btn" onclick="applyPromo('cart')">Применить</button>
+      </div>
+      <div id="cart-promo-msg" class="promo-msg"></div>
+
+      <div class="cart-total" id="cart-total"></div>
+      
+      <input id="cart-name" placeholder="Твоё имя и фамилия (Например: Саша Лин)" oninput="renderCart()" autocomplete="off">
+      <textarea id="cart-note" rows="2" placeholder="Пожелания к заказу" oninput="renderCart()" style="margin-bottom:12px;"></textarea>
+
+      <div class="rules">
+        <b>Правила:</b> Оплата при получении. При неоплате или отказе от заказа имя временно попадает в чёрный список и назначается штраф.
+      </div>
+
+      <a class="send" id="cart-tg" href="#" onclick="submitCartOrder(event)">Отправить заказ в Telegram</a>
+      <button type="button" class="copy" onclick="copyCartOrder()">Скопировать текст заказа</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА: ПРАВИЛА И СОСТАВ -->
+  <div class="tab-panel" id="panelInfo">
+    <div class="card">
+      <div class="info-section">
+        <div class="info-title">Оплата и запрет на продажу в долг</div>
+        <div class="info-text">
+          Оплата производится строго при получении заказа. Никаких «в долг», «отдам завтра» или «переведу позже» — такие заказы не принимаются. Если вы подтвердили заказ, но отказались от него при получении или не оплатили, ваше имя временно попадает в чёрный список, а также назначается штраф.
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-title">Ответственность после покупки</div>
+        <div class="info-text">
+          Пожалуйста, осматривайте товар при получении. После передачи и оплаты ответственность за товар переходит покупателю. Возврат и обмен вскрытых пачек, а также возврат по причине «не понравился вкус» или «слишком остро» не производится.
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-title">Состав и аллергены</div>
+        <div class="info-text">
+          Весь состав и сроки годности указаны производителем на обратной стороне упаковки. Обратите внимание на возможные аллергены:
+          <ul>
+            <li>глютен</li>
+            <li>соя</li>
+            <li>орехи / арахис</li>
+            <li>молоко</li>
+            <li>яйца</li>
+            <li>кунжут</li>
+            <li>морепродукты</li>
+            <li>острые специи и красители</li>
+          </ul>
+          Покупатель обязан самостоятельно учитывать свою непереносимость до момента покупки.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reset-stock">
+    <a onclick="resetStock()">Сбросить сохранённые остатки</a>
+  </div>
+</div>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+  // === МАССИВ БАННЕРОВ ===
+    const BANNERS = [
+  { img: "1.webp", query: "Свежая мята" },
+  { img: "2.webp", query: "Виноградный чай" },
+  { img: "3.webp", query: "Таро" },
+  { img: "4.webp", query: "Кислый микс" }
+];
+
+
+  const STOCK_VERSION = "v1";
+  const STOCK_KEY = 'snack_shop_stock_v1_' + STOCK_VERSION;
+
+  var PROMOCODES = {
+    "START": { type: "percent", value: 10, minSum: 0, onlyBox: false },
+    "BOX":   { type: "percent", value: 5, minSum: 0, onlyBox: true },
+    "MORE":  { type: "gift",    value: 0,  minSum: 0, onlyBox: false }
+  };
+
+  var currentFilterMode = 'price';
+  var currentCat = 'ALL';
+  var currentType = 'ALL';
+  var cart = {};
+  var promoBox = { code: "", discount: 0, active: false, isGift: false };
+  var promoCart = { code: "", discount: 0, active: false, isGift: false };
+
+  var CATALOG = [
+    {id:8, name:"Хрустящая лапша с соевым мясом (45 г)", cat:"К", type:"Лапша (Готовая)", price:"1,50", qty:1},
+    {id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", cat:"К", type:"Лапша (Готовая)", price:"1,80", qty:4},
+    {id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", cat:"Б", type:"Лапша (Готовая)", price:"1,00", qty:3},
+    {id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", cat:"К", type:"Лапша (Готовая)", price:"1,20", qty:4},
+    {id:18, name:"Хрустящие кубики рамена «Говядина и перец»", cat:"Б", type:"Лапша (Готовая)", price:"1,00", qty:2},
+    {id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", cat:"Б", type:"Лапша (Готовая)", price:"0,60", qty:3},
+    {id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", cat:"Б", type:"Лапша (Готовая)", price:"0,70", qty:4},
+    {id:1, name:"Лапша Master Kong «Классическая»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
+    {id:2, name:"Лапша Master Kong «Острая»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:0},
+    {id:68, name:"Лапша без бульона Baixiang «Острые раки мала»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:2},
+    {id:69, name:"Лапша без бульона JML «Острые раки мала» (106 г)", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:3},
+    {id:70, name:"Лапша без бульона JML «Корейская огненная курица» (110 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:1},
+    {id:71, name:"Лапша без бульона Uni-President «Огненная курица» (98 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:2},
+    {id:72, name:"Рисовая лапша Chen Cun «Кисло-острая говядина» (100 г)", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
+    {id:73, name:"Лапша Kang Shi Fu «Говядина с капустой Лаотань»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
+    {id:74, name:"Лапша Kang Shi Fu «Креветки и морепродукты»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:0},
+    {id:75, name:"Лапша Kang Shi Fu «Курица с грибами шиитаке»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
+    {id:76, name:"Лапша Baixiang «Куриный бульон»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:6},
+    {id:77, name:"Лапша без бульона Indomie «Mi Goreng»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:7},
+    {id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", cat:"К", type:"Лапша (Варёная)", price:"1,50", qty:8},
+    {id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:9},
+    {id:9, name:"Соевая говядина в соусе Shengye", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
+    {id:10, name:"Соевое мясо Lezizi «Корейская говядина» (36 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:1},
+    {id:23, name:"Палочка латяо Maila Bang (32 г)", cat:"Б", type:"Соевое мясо", price:"1,00", qty:2},
+    {id:26, name:"Нити латяо Bawangsi «Взрывная острота» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,90", qty:4},
+    {id:28, name:"Палочки латяо Li Xiaopeng", cat:"Б", type:"Соевое мясо", price:"0,50", qty:10},
+    {id:29, name:"Латяо Weilong «Классический острый» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:2},
+    {id:30, name:"Латяо Weilong «Сычуаньский мала» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:2},
+    {id:31, name:"Латяо Xiangmei «Кусочки Ласаньсянь»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:1},
+    {id:32, name:"Латяо Xiangmei «Барбекю» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:2},
+    {id:33, name:"Латяо Xiangmei «Ароматный чили» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:2},
+    {id:34, name:"Хрустящий конжак «Король Демонов — Огненная курица» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:2},
+    {id:35, name:"Латяю Xiangmei «Жилки Ласаньсянь» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
+    {id:36, name:"Палочки латяю Xian Ge (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
+    {id:37, name:"Латяю «Вкус вонючего тофу» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
+    {id:39, name:"Плотный тофу в соусе Jinzai (20 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
+    {id:40, name:"Хрустящие палочки латяю Xian Ge «Сяосяоцуй» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
+    {id:41, name:"Латяю Weilong «Инопланетянин» (16 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:1},
+    {id:42, name:"Латяю «Король Мала» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
+    {id:80, name:"Латяю Weilong «Xiao Huatou»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:5},
+    {id:81, name:"Двойное латяю «Сычуань и Хунань» (2 полоски)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:5},
+    {id:82, name:"Большое двойное латяю «Сычуань и Хунань» (68 г)", cat:"К", type:"Соевое мясо", price:"1,20", qty:5},
+    {id:83, name:"Пластины латяю Shuangzai «Хунаньский вкус» (70 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:2},
+    {id:5, name:"Чипсы Copico «Солёные» (30 г)", cat:"К", type:"Чипсы", price:"1,80", qty:1},
+    {id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", cat:"К", type:"Чипсы", price:"2,20", qty:1},
+    {id:7, name:"Чипсы Copico «Садовый томат» (30 г)", cat:"К", type:"Чипсы", price:"2,00", qty:1},
+    {id:16, name:"Креветочные чипсы Oishi", cat:"Б", type:"Чипсы", price:"0,80", qty:4},
+    {id:84, name:"Чипсы Dian Er Wa «Сладко-острый» (32 г)", cat:"К", type:"Чипсы", price:"1,10", qty:0},
+    {id:85, name:"Чипсы Dian Er Wa «Острый мала» (32 г)", cat:"К", type:"Чипсы", price:"1,30", qty:1},
+    {id:17, name:"Кукурузные рожки «Говядина в соусе»", cat:"Б", type:"Хрустящие снеки", price:"0,90", qty:1},
+    {id:25, name:"Хрустящая соломка «Мими — Креветка» (20 г)", cat:"Б", type:"Хрустящие снеки", price:"0,70", qty:4},
+    {id:44, name:"Печенье с молочным кремом YG «Ouli Cup»", cat:"Б", type:"Хрустящие снеки", price:"1,00", qty:4},
+    {id:61, name:"Луковые кольца Qinqin (15 г)", cat:"Б", type:"Хрустящие снеки", price:"0,80", qty:1},
+    {id:86, name:"Снеки-рыбки Qinqin «Водоросли нори» (18 г)", cat:"Б", type:"Хрустящие снеки", price:"0,80", qty:2},
+    {id:87, name:"Луковые кольца Oishi «Onion Rings» (30 г)", cat:"К", type:"Хрустящие снеки", price:"1,20", qty:2},
+    {id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", cat:"К", type:"Хрустящие снеки", price:"1,10", qty:2},
+    {id:19, name:"Мармелад Trolli «Бутылочки колы»", cat:"Б", type:"Мармелад", price:"0,60", qty:3},
+    {id:51, name:"Жевательный мармелад «Сладкая кукуруза»", cat:"Б", type:"Мармелад", price:"0,30", qty:2},
+    {id:66, name:"Мармелад на палочке Dr. Bear «Белый персик»", cat:"Б", type:"Мармелад", price:"0,50", qty:4},
+    {id:67, name:"Мармелад на палочке Dr. Bear «Кола»", cat:"Б", type:"Мармелад", price:"0,50", qty:4},
+    {id:99, name:"Мармелад Want Want QQ «Апельсин» (20 г)", cat:"Б", type:"Мармелад", price:"0,70", qty:2},
+    {id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", cat:"Б", type:"Мармелад", price:"0,80", qty:2},
+    {id:101, name:"Мармелад Want Want QQ «Экзотический личи» (20 г)", cat:"Б", type:"Мармелад", price:"1,00", qty:2},
+    {id:102, name:"Мармелад Want Want QQ «Голубика» (20 г)", cat:"Б", type:"Мармелад", price:"0,90", qty:2},
+    {id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", cat:"Б", type:"Мармелад", price:"0,60", qty:18},
+    {id:20, name:"Мармелад Trolli «Кислые червячки»", cat:"Б", type:"Кислый мармелад", price:"0,80", qty:3},
+    {id:24, name:"Кислый мармелад Chupa Chups «Мини-радуга» (3,2 г)", cat:"Б", type:"Кислый мармелад", price:"0,80", qty:7},
+    {id:89, name:"Кислый мармелад Chupa Chups «Радужные ленты» (57,6 г)", cat:"К", type:"Кислый мармелад", price:"3,00", qty:1},
+    {id:90, name:"Кислая лента Chupa Chups «Радуга» (10,5 г)", cat:"Б", type:"Кислый мармелад", price:"0,60", qty:4},
+    {id:91, name:"Кислые трубочки с начинкой Chupa Chups «Mini»", cat:"Б", type:"Кислый мармелад", price:"1,00", qty:2},
+    {id:92, name:"Большой кислый мармелад Chupa Chups «Мини-радуга» (53 г)", cat:"К", type:"Кислый мармелад", price:"2,00", qty:2},
+    {id:45, name:"Желе-стик «Клубника»", cat:"Б", type:"Желе", price:"0,60", qty:1},
+    {id:46, name:"Желе-стик «Зелёное яблоко»", cat:"Б", type:"Желе", price:"0,60", qty:1},
+    {id:48, name:"Конжаковое желе с йогуртом «Клубника»", cat:"Б", type:"Желе", price:"0,70", qty:2},
+    {id:49, name:"Конжаковое желе «Розовая гуава»", cat:"Б", type:"Желе", price:"0,80", qty:2},
+    {id:50, name:"Конжаковое желе с йогуртом «Зелёное яблоко»", cat:"Б", type:"Желе", price:"0,60", qty:1},
+    {id:53, name:"Желе Xizhilang «Персик»", cat:"Б", type:"Желе", price:"0,80", qty:2},
+    {id:54, name:"Желе Xizhilang «Манго и персик»", cat:"Б", type:"Желе", price:"0,60", qty:2},
+    {id:55, name:"Молочное желе Xizhilang «Tapo»", cat:"Б", type:"Желе", price:"0,70", qty:2},
+    {id:121, name:"Питьевое желе Xizhilang Cici «Апельсин» (135 г)", cat:"Б", type:"Желе", price:"1,00", qty:2},
+    {id:122, name:"Питьевое желе Xizhilang Cici «Клубника / Личи» (135 г)", cat:"К", type:"Желе", price:"1,10", qty:1},
+    {id:123, name:"Питьевое желе Xizhilang Cici «Виноград» (135 г)", cat:"К", type:"Желе", price:"1,20", qty:1},
+    {id:124, name:"Десертное желе Xizhilang «Груша и мушмула» (150 г)", cat:"К", type:"Желе", price:"1,40", qty:1},
+    {id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", cat:"К", type:"Желе", price:"1,50", qty:2},
+    {id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:3},
+    {id:52, name:"Пирожное моти «Tapo»", cat:"Б", type:"Моти", price:"0,60", qty:5},
+    {id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:4},
+    {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", cat:"Б", type:"Жевательные резинки", price:"0,90", qty:1},
+    {id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", cat:"К", type:"Жевательные резинки", price:"1,10", qty:1},
+    {id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:16},
+    {id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:15},
+    {id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", cat:"К", type:"Жевательные резинки", price:"2,00", qty:2},
+    {id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", cat:"К", type:"Жевательные резинки", price:"3,00", qty:2},
+    {id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", cat:"К", type:"Жевательные резинки", price:"2,50", qty:2},
+    {id:111, name:"Жвачка Wrigley's Doublemint «Мята» (5 пластинок)", cat:"К", type:"Жевательные резинки", price:"1,20", qty:0},
+    {id:116, name:"Жвачка Big Babol «Клубника»", cat:"Б", type:"Жевательные резинки", price:"0,20", qty:5},
+    {id:117, name:"Жвачка Big Babol «Кола»", cat:"Б", type:"Жевательные резинки", price:"0,15", qty:5},
+    {id:118, name:"Жвачка Big Babol «Арбуз»", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:5},
+    {id:119, name:"Жвачка Big Babol «Виноград»", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:5},
+    {id:120, name:"Жвачка Big Babol «Черника»", cat:"Б", type:"Жевательные резинки", price:"0,20", qty:5},
+    {id:22, name:"Леденец «Кола» со взрывной карамелью (8 г)", cat:"Б", type:"Леденцы", price:"0,80", qty:0},
+    {id:27, name:"Взрывная карамель «Кола» (6 г)", cat:"Б", type:"Леденцы", price:"0,60", qty:3},
+    {id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", cat:"Б", type:"Леденцы", price:"0,60", qty:5},
+    {id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,50", qty:4},
+    {id:106, name:"Леденец Alpenliebe «Клубника со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,50", qty:5},
+    {id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,40", qty:5},
+    {id:21, name:"Шоколадные шарики Mylikes (25 г)", cat:"К", type:"Конфеты", price:"1,10", qty:2},
+    {id:56, name:"Жевательные конфеты Mini Mentos «Neon»", cat:"Б", type:"Конфеты", price:"0,80", qty:2},
+    {id:57, name:"Жевательные конфеты Mini Mentos «Фруктовый микс»", cat:"Б", type:"Конфеты", price:"0,60", qty:3},
+    {id:93, name:"Драже Skittles «Классический фруктовый» (40 г)", cat:"К", type:"Конфеты", price:"2,00", qty:3},
+    {id:94, name:"Драже Skittles «Нежный йогурт» (40 г)", cat:"П", type:"Конфеты", price:"3,00", qty:5},
+    {id:95, name:"Драже Skittles «Кислый микс» (40 г)", cat:"П", type:"Конфеты", price:"3,50", qty:3},
+    {id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", cat:"К", type:"Конфеты", price:"2,00", qty:5},
+    {id:109, name:"Жевательные конфеты Mentos Mini «Кола» (10,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:2},
+    {id:110, name:"Жевательные конфеты Mentos Mini «Виноград» (10,5 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:2},
+    {id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:5},
+    {id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:5},
+    {id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:5},
+    {id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:5},
+    {id:3, name:"Кунжутный бифштекс (142 г)", cat:"П", type:"Закуски", price:"4,00", qty:1},
+    {id:4, name:"Пряная лепёшка (80 г)", cat:"П", type:"Закуски", price:"3,50", qty:1},
+    {id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", cat:"К", type:"Закуски", price:"1,10", qty:1},
+    {id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", cat:"К", type:"Закуски", price:"1,30", qty:1},
+    {id:38, name:"Пряные кубики «Бразильское барбекю» (22 г)", cat:"Б", type:"Закуски", price:"0,70", qty:2},
+    {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", cat:"Б", price:"0,90", qty:2}
+  ];
+
+  function loadStockFromStorage() {
+    try {
+      var raw = localStorage.getItem(STOCK_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      for (var i = 0; i < CATALOG.length; i++) {
+        var item = CATALOG[i];
+        if (typeof saved[item.id] === 'number') {
+          item.qty = Math.max(0, saved[item.id]);
+        }
+      }
+    } catch (e) {
+      console.warn('Не удалось загрузить остатки:', e);
+    }
+  }
+
+  function saveStockToStorage() {
+    try {
+      var map = {};
+      for (var i = 0; i < CATALOG.length; i++) {
+        map[CATALOG[i].id] = CATALOG[i].qty;
+      }
+      localStorage.setItem(STOCK_KEY, JSON.stringify(map));
+    } catch (e) {
+      console.warn('Не удалось сохранить остатки:', e);
+    }
+  }
+
+  function subtractStockFromCart() {
+    var changed = false;
+    for (var id in cart) {
+      var item = CATALOG.find(function(x) { return x.id == id; });
+      if (item) {
+        var newQty = item.qty - cart[id];
+        if (newQty < 0) newQty = 0;
+        if (item.qty !== newQty) {
+          item.qty = newQty;
+          changed = true;
+        }
+      }
+    }
+    if (changed) saveStockToStorage();
+    return changed;
+  }
+
+  function resetStock() {
+    if (!confirm('Сбросить сохранённые остатки? Вернутся значения из исходного кода каталога.')) return;
+    try {
+      localStorage.removeItem(STOCK_KEY);
+    } catch (e) {}
+    location.reload();
+  }
+
+  function showToast(message, isError) {
+    var toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast show' + (isError ? ' error' : '');
+    setTimeout(function() {
+      toast.className = 'toast';
+    }, 2500);
+  }
+
+  function applyPromo(target) {
+    var input = document.getElementById(target + '-promo-input');
+    var msg = document.getElementById(target + '-promo-msg');
+    var code = input.value.trim().toUpperCase();
+    
+    msg.className = 'promo-msg';
+    msg.textContent = '';
+
+    if (!code) return;
+
+    var sum = target === 'box' ? getBoxBaseTotal() : getCartBaseTotal();
+
+    if (!PROMOCODES[code]) {
+      msg.classList.add('error');
+      msg.textContent = 'Промокод не найден';
+      if (target === 'box') promoBox.active = false; else promoCart.active = false;
+      target === 'box' ? render() : renderCart();
+      return;
+    }
+
+    var promo = PROMOCODES[code];
+    
+    if (promo.onlyBox && target !== 'box') {
+      msg.classList.add('error');
+      msg.textContent = 'Этот промокод действует только на бокс-кастомайзер';
+      if (target === 'box') promoBox.active = false; else promoCart.active = false;
+      target === 'box' ? render() : renderCart();
+      return;
+    }
+    
+    if (sum < promo.minSum) {
+      msg.classList.add('error');
+      msg.textContent = 'Действует от ' + promo.minSum.toFixed(2).replace('.', ',') + ' BYN';
+      if (target === 'box') promoBox.active = false; else promoCart.active = false;
+      target === 'box' ? render() : renderCart();
+      return;
+    }
+
+    var discount = 0;
+    if (promo.type === 'percent') {
+      discount = sum * (promo.value / 100);
+    } else if (promo.type === 'fixed') {
+      discount = promo.value;
+    } else if (promo.type === 'gift') {
+      discount = 0;
+    }
+
+    if (discount > sum) discount = sum;
+
+    var successMsg = '';
+    if (promo.type === 'gift') {
+      successMsg = 'Промокод применён! В заказ добавлен 🎁 бесплатный подарок';
+    } else {
+      successMsg = 'Промокод применён! Скидка: ' + discount.toFixed(2).replace('.', ',') + ' BYN';
+    }
+
+    if (target === 'box') {
+      promoBox = { code: code, discount: discount, active: true, isGift: promo.type === 'gift' };
+      msg.classList.add('success');
+      msg.textContent = successMsg;
+      render();
+    } else {
+      promoCart = { code: code, discount: discount, active: true, isGift: promo.type === 'gift' };
+      msg.classList.add('success');
+      msg.textContent = successMsg;
+      renderCart();
+    }
+  }
+
+  function clearPromoMsg(target) {
+    var msg = document.getElementById(target + '-promo-msg');
+    msg.className = 'promo-msg';
+    msg.textContent = '';
+    if (target === 'box') {
+      promoBox.active = false;
+      render();
+    } else {
+      promoCart.active = false;
+      renderCart();
+    }
+  }
+
+  function validatePromo(target) {
+    var input = document.getElementById(target + '-promo-input');
+    var msg = document.getElementById(target + '-promo-msg');
+    var code = input.value.trim().toUpperCase();
+    var promoState = target === 'box' ? promoBox : promoCart;
+    var sum = target === 'box' ? getBoxBaseTotal() : getCartBaseTotal();
+
+    if (!promoState.active || promoState.code !== code) {
+      if (msg.classList.contains('success')) {
+        msg.className = 'promo-msg';
+      }
+      promoState.active = false;
+      return;
+    }
+
+    if (!PROMOCODES[code]) {
+      promoState.active = false;
+      msg.className = 'promo-msg error';
+      msg.textContent = 'Промокод не найден';
+      return;
+    }
+
+    var promo = PROMOCODES[code];
+    
+    if (promo.onlyBox && target !== 'box') {
+      promoState.active = false;
+      msg.className = 'promo-msg error';
+      msg.textContent = 'Этот промокод действует только на бокс-кастомайзер';
+      return;
+    }
+    
+    if (sum < promo.minSum) {
+      promoState.active = false;
+      msg.className = 'promo-msg error';
+      msg.textContent = 'Действует от ' + promo.minSum.toFixed(2).replace('.', ',') + ' BYN';
+      return;
+    }
+
+    var discount = 0;
+    if (promo.type === 'percent') discount = sum * (promo.value / 100);
+    else if (promo.type === 'fixed') discount = promo.value;
+    else if (promo.type === 'gift') discount = 0;
+    if (discount > sum) discount = sum;
+
+    promoState.discount = discount;
+    promoState.isGift = promo.type === 'gift';
+    
+    msg.className = 'promo-msg success';
+    if (promo.type === 'gift') {
+      msg.textContent = 'Промокод применён! В заказ добавлен 🎁 бесплатный подарок';
+    } else {
+      msg.textContent = 'Промокод применён! Скидка: ' + discount.toFixed(2).replace('.', ',') + ' BYN';
+    }
+  }
+
+  function setFilterMode(mode) {
+    currentFilterMode = mode;
+    document.getElementById('fs-price').classList.toggle('active', mode === 'price' || mode === 'one');
+    document.getElementById('fs-type').classList.toggle('active', mode === 'type');
+    document.getElementById('cat-filters-price').style.display = (mode === 'price' || mode === 'one') ? 'flex' : 'none';
+    document.getElementById('cat-filters-type').style.display = mode === 'type' ? 'flex' : 'none';
+    renderCatalog();
+  }
+
+  function setCatFilter(el, cat) {
+    if (cat === 'ONE') {
+      currentFilterMode = 'one';
+      document.querySelectorAll('#cat-filters-price .tag').forEach(function(b) { b.classList.remove('active'); });
+      el.classList.add('active');
+    } else {
+      currentFilterMode = 'price';
+      document.querySelectorAll('#cat-filters-price .tag').forEach(function(b) { b.classList.remove('active'); });
+      el.classList.add('active');
+      currentCat = cat;
+    }
+    renderCatalog();
+  }
+
+  function setTypeFilter(el, type) {
+    document.querySelectorAll('#cat-filters-type .tag').forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
+    currentType = type;
+    renderCatalog();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderCatalog() {
+    var q = (document.getElementById('menu-search').value || '').toLowerCase().trim();
+    var list = document.getElementById('catalog-list');
+    var filtered = CATALOG.filter(function(item) {
+      if (currentFilterMode === 'one') {
+        if (item.qty !== 1) return false;
+      } else if (currentFilterMode === 'price') {
+        if (currentCat !== 'ALL' && item.cat !== currentCat) return false;
+      } else if (currentFilterMode === 'type') {
+        if (currentType !== 'ALL' && item.type !== currentType) return false;
+      }
+      if (q && item.name.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    
+    var countOne = CATALOG.filter(function(i) { return i.qty === 1; }).length;
+    var oneCounter = document.getElementById('one-left-count');
+    if (oneCounter) oneCounter.textContent = countOne;
+
+    if (!filtered.length) {
+      list.innerHTML = '<div style="text-align:center; padding:20px; color:#9aa4b2; font-size:13px;">Ничего не найдено</div>';
+      return;
+    }
+    list.innerHTML = filtered.map(function(item) {
+      var qtyText = item.qty > 0 ? ('Остаток: ' + item.qty + ' шт.') : 'Продано';
+      var qtyColor = '#9aa4b2';
+      if (item.qty === 0) qtyColor = '#ef4444';
+      else if (item.qty === 1) qtyColor = '#ff9800';
+      
+      var cartQty = cart[item.id] || 0;
+      var btnHtml = '';
+      
+      if (item.qty === 0) {
+        btnHtml = '<button class="btn-add" disabled>Нет в наличии</button>';
+      } else if (cartQty === 0) {
+        btnHtml = '<button class="btn-add" onclick="addToCart(' + item.id + ')">+ В корзину</button>';
+      } else {
+        btnHtml = '<div class="qty-controls">' +
+          '<button class="qty-btn" onclick="updateCart(' + item.id + ', -1)">-</button>' +
+          '<span class="qty-val">' + cartQty + '</span>' +
+          '<button class="qty-btn" onclick="updateCart(' + item.id + ', 1)" ' + (cartQty >= item.qty ? 'disabled' : '') + '>+</button>' +
+        '</div>';
+      }
+
+      var typeStr = item.type ? item.type : '—';
+
+      return '<div class="product-card">' +
+        '<div class="product-info">' +
+        '<div class="product-name">' + escapeHtml(item.name) + '</div>' +
+        '<div class="product-meta">#' + item.id + ' • <span style="color:#ff9800;">' + typeStr + '</span> • Кат. ' + item.cat + ' • <span style="color:' + qtyColor + '; font-weight: ' + (item.qty === 1 ? 'bold' : 'normal') + ';">' + qtyText + '</span></div>' +
+        btnHtml +
+        '</div>' +
+        '<div class="product-price">' + item.price + ' BYN</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function addToCart(id) {
+    cart[id] = 1;
+    updateCartUI();
+  }
+
+  function updateCart(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) {
+      delete cart[id];
+    }
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    validatePromo('cart');
+    renderCatalog();
+    renderCart();
+    
+    var cartBlock = document.getElementById('cart-block');
+    if (Object.keys(cart).length > 0) {
+      cartBlock.classList.add('active');
+    } else {
+      cartBlock.classList.remove('active');
+      promoCart.active = false;
+      document.getElementById('cart-promo-input').value = '';
+      document.getElementById('cart-promo-msg').className = 'promo-msg';
+    }
+  }
+
+  function getCartBaseTotal() {
+    var total = 0;
+    for (var id in cart) {
+      var item = CATALOG.find(function(i) { return i.id == id; });
+      if (item) {
+        var price = parseFloat(item.price.replace(',', '.'));
+        total += price * cart[id];
+      }
+    }
+    return total;
+  }
+
+  function getCartFinalTotal() {
+    var total = getCartBaseTotal();
+    if (promoCart.active) total -= promoCart.discount;
+    return total < 0 ? 0 : total;
+  }
+
+  function renderCart() {
+    var itemsDiv = document.getElementById('cart-items');
+    var totalDiv = document.getElementById('cart-total');
+    
+    if (Object.keys(cart).length === 0) {
+      itemsDiv.innerHTML = '';
+      totalDiv.innerHTML = '';
+      return;
+    }
+
+    var html = '';
+    for (var id in cart) {
+      var item = CATALOG.find(function(i) { return i.id == id; });
+      if (item) {
+        html += '<div class="cart-item">' +
+          '<span>' + escapeHtml(item.name) + ' <b>× ' + cart[id] + '</b></span>' +
+          '<span style="color:#ff9800; font-weight:bold;">' + (parseFloat(item.price.replace(',', '.')) * cart[id]).toFixed(2).replace('.', ',') + ' BYN</span>' +
+          '</div>';
+      }
+    }
+    itemsDiv.innerHTML = html;
+    
+    var baseTotal = getCartBaseTotal();
+    var finalTotal = getCartFinalTotal();
+    
+    if (promoCart.active && !promoCart.isGift) {
+      totalDiv.innerHTML = '<span class="old-price">' + baseTotal.toFixed(2).replace('.', ',') + ' BYN</span> <span class="new-price">' + finalTotal.toFixed(2).replace('.', ',') + ' BYN</span>';
+    } else if (promoCart.active && promoCart.isGift) {
+      totalDiv.innerHTML = '<span class="new-price">' + finalTotal.toFixed(2).replace('.', ',') + ' BYN</span> <span style="color:#22c55e; font-size:13px; margin-left:6px;">+ 🎁 подарок</span>';
+    } else {
+      totalDiv.innerHTML = 'Итого: ' + baseTotal.toFixed(2).replace('.', ',') + ' BYN';
+    }
+    
+    var txt = getCartText();
+    document.getElementById('cart-tg').href = 'https://t.me/popcaplegacy_fan2009?text=' + encodeURIComponent(txt);
+  }
+
+  function getCartText() {
+    var n = document.getElementById('cart-name').value.trim() || 'Не указано';
+    var note = document.getElementById('cart-note').value.trim();
+    var res = 'Заказ: МЕНЮ ТОВАРОВ\nОформлен на: ' + n + '\nОплата при получении.\nСостав:\n';
+    
+    for (var id in cart) {
+      var item = CATALOG.find(function(i) { return i.id == id; });
+      if (item) {
+        res += '- ' + item.name + ' (' + item.price + ' BYN) × ' + cart[id] + ' шт.\n';
+      }
+    }
+    if (note) res += '\nПожелания: ' + note;
+    if (promoCart.active) {
+      if (promoCart.isGift) {
+        res += '\nПромокод: ' + promoCart.code + ' (🎁 бесплатный подарок)\n';
+      } else {
+        res += '\nПромокод: ' + promoCart.code + ' (скидка ' + promoCart.discount.toFixed(2).replace('.', ',') + ' BYN)\n';
+      }
+    }
+    res += '\nИтого к оплате: ' + getCartFinalTotal().toFixed(2).replace('.', ',') + ' BYN';
+    return res;
+  }
+
+  function autoSelectCart() {
+    var budgetInput = document.getElementById('budget-input');
+    var budget = parseFloat(budgetInput.value);
+    
+    if (isNaN(budget) || budget < 0.15) {
+      showToast('Введи сумму от 0,15 BYN', true);
+      return;
+    }
+    
+    cart = {};
+    promoCart = { code: "", discount: 0, active: false, isGift: false };
+    document.getElementById('cart-promo-input').value = '';
+    document.getElementById('cart-promo-msg').className = 'promo-msg';
+    
+    var currentSum = 0;
+    var attempts = 0;
+    var maxAttempts = 2000;
+    
+    var availableItems = CATALOG.filter(function(item) { return item.qty > 0; });
+    
+    if (availableItems.length === 0) {
+      showToast('Нет доступных товаров', true);
+      return;
+    }
+
+    var shuffled = availableItems.sort(function() { return 0.5 - Math.random(); });
+    
+    while (attempts < maxAttempts) {
+      attempts++;
+      var item = shuffled[Math.floor(Math.random() * shuffled.length)];
+      var price = parseFloat(item.price.replace(',', '.'));
+      
+      if (currentSum + price <= budget + 0.0001) {
+        var currentQtyInCart = cart[item.id] || 0;
+        if (currentQtyInCart < item.qty) {
+          cart[item.id] = currentQtyInCart + 1;
+          currentSum += price;
+        }
+      }
+      
+      if (budget - currentSum < 0.01) {
+        break;
+      }
+    }
+    
+    updateCartUI();
+    
+    var cartBlock = document.getElementById('cart-block');
+    if (cartBlock) {
+      cartBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    showToast('Корзина собрана на ' + currentSum.toFixed(2).replace('.', ',') + ' BYN');
+  }
+
+  function submitCartOrder(e) {
+    if (e) e.preventDefault();
+    if (Object.keys(cart).length === 0) return;
+
+    var tgUrl = document.getElementById('cart-tg').href;
+
+    subtractStockFromCart();
+
+    cart = {};
+    promoCart = { code: "", discount: 0, active: false, isGift: false };
+    var promoInput = document.getElementById('cart-promo-input');
+    var promoMsg = document.getElementById('cart-promo-msg');
+    if (promoInput) promoInput.value = '';
+    if (promoMsg) promoMsg.className = 'promo-msg';
+
+    updateCartUI();
+
+    window.location.href = tgUrl;
+  }
+
+  function copyCartOrder() {
+    if (Object.keys(cart).length === 0) return;
+    var txt = getCartText();
+
+    subtractStockFromCart();
+    cart = {};
+    promoCart = { code: "", discount: 0, active: false, isGift: false };
+    var promoInput = document.getElementById('cart-promo-input');
+    var promoMsg = document.getElementById('cart-promo-msg');
+    if (promoInput) promoInput.value = '';
+    if (promoMsg) promoMsg.className = 'promo-msg';
+    updateCartUI();
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast('Заказ оформлен! Текст скопирован.');
+      }).catch(function() {
+        fallbackCopy(txt);
+      });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+
+  function switchTab(tab) {
+    const isBox = tab === 'box';
+    const isMenu = tab === 'menu';
+    const isInfo = tab === 'info';
+
+    document.getElementById('tabBtnBox').classList.toggle('active', isBox);
+    document.getElementById('tabBtnMenu').classList.toggle('active', isMenu);
+    document.getElementById('tabBtnInfo').classList.toggle('active', isInfo);
+
+    document.getElementById('panelBox').classList.toggle('active', isBox);
+    
+    const menuPanel = document.getElementById('tab-menu');
+    if (menuPanel) menuPanel.style.display = isMenu ? 'block' : 'none';
+
+    const infoPanel = document.getElementById('panelInfo');
+    if (infoPanel) infoPanel.classList.toggle('active', isInfo);
+
+    window.scrollTo(0, 0);
+  }
+
+  function pickTier(el, name, price) {
+    document.querySelectorAll('.btn-tier').forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
+    tierName = name;
+    tierPrice = price;
+    validatePromo('box');
+    render();
+  }
+
+  function toggleTag(el) {
+    el.classList.toggle('active');
+    render();
+  }
+
+  const TG_USERNAME = 'popcaplegacy_fan2009';
+  let tierName = 'Мини-бокс';
+  let tierPrice = '5,00 BYN';
+
+  function getBoxBaseTotal() {
+    return parseFloat(tierPrice.replace(',', '.').replace(' BYN', ''));
+  }
+
+  function getBoxFinalTotal() {
+    var total = getBoxBaseTotal();
+    if (promoBox.active) total -= promoBox.discount;
+    return total < 0 ? 0 : total;
+  }
+
+  function getText() {
+    const items = [];
+    document.querySelectorAll('#panelBox .tag.active').forEach(function(t) { items.push(t.textContent); });
+    const n = document.getElementById('name').value.trim() || 'Не указано';
+    const no = document.getElementById('no').value.trim();
+    const note = document.getElementById('note').value.trim();
+    
+    let res = 'Заказ: БОКС-КАСТОМАЙЗЕР (' + tierName + ')\nОформлен на: ' + n + '\nОплата при получении.\nСостав: ' + (items.length ? items.join(', ') : 'На выбор продавца');
+    if (no) res += '\nИсключить: ' + no;
+    if (note) res += '\nПожелания: ' + note;
+    
+    if (promoBox.active) {
+      if (promoBox.isGift) {
+        res += '\nПромокод: ' + promoBox.code + ' (🎁 бесплатный подарок)';
+      } else {
+        res += '\nПромокод: ' + promoBox.code + ' (скидка ' + promoBox.discount.toFixed(2).replace('.', ',') + ' BYN)';
+      }
+    }
+    
+    res += '\nИтого: ' + getBoxFinalTotal().toFixed(2).replace('.', ',') + ' BYN';
+    return res;
+  }
+
+  function render() {
+    const txt = getText();
+    var outDiv = document.getElementById('out');
+    var base = getBoxBaseTotal();
+    var final = getBoxFinalTotal();
+    
+    if (promoBox.active && !promoBox.isGift) {
+      outDiv.innerHTML = txt.replace('Итого: ' + final.toFixed(2).replace('.', ',') + ' BYN', 
+        'Итого: <span class="old-price">' + base.toFixed(2).replace('.', ',') + ' BYN</span> <span class="new-price">' + final.toFixed(2).replace('.', ',') + ' BYN</span>');
+    } else if (promoBox.active && promoBox.isGift) {
+      outDiv.innerHTML = txt.replace('Итого: ' + final.toFixed(2).replace('.', ',') + ' BYN', 
+        'Итого: <span class="new-price">' + final.toFixed(2).replace('.', ',') + ' BYN</span> <span style="color:#22c55e; font-size:13px;">+ 🎁 подарок</span>');
+    } else {
+      outDiv.textContent = txt;
+    }
+    
+    document.getElementById('tg').href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(txt);
+  }
+
+  function copyOrder() {
+    const txt = getText();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast('Текст заказа скопирован!');
+      }).catch(function() {
+        fallbackCopy(txt);
+      });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.readOnly = true;
+    ta.contentEditable = 'true';
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    
+    if (navigator.userAgent.match(/ipad|iphone/i)) {
+      var range = document.createRange();
+      range.selectNodeContents(ta);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ta.setSelectionRange(0, 999999);
+    } else {
+      ta.select();
+    }
+    
+    try {
+      var successful = document.execCommand('copy');
+      if (successful) {
+        showToast('Текст заказа скопирован!');
+      } else {
+        showToast('Не удалось скопировать. Выдели текст вручную.', true);
+      }
+    } catch (e) {
+      showToast('Не удалось скопировать. Выдели текст вручную.', true);
+    }
+    
+    document.body.removeChild(ta);
+  }
+
+  
+    // === ИНИЦИАЛИЗАЦИЯ БАННЕРОВ ===
+  function renderBanners() {
+    // Копируем и перемешиваем массив
+    var shuffled = BANNERS.slice().sort(function() { return 0.5 - Math.random(); });
+    
+    var leftBanner = shuffled[0] || { src: "", search: "" };
+    var rightBanner = shuffled[1] || { src: "", search: "" };
+
+    function createBannerHtml(banner, index) {
+      // Если src есть — показываем картинку
+      if (banner && banner.src && banner.src.trim() !== "") {
+        return '<img src="' + banner.src + '" alt="Реклама ' + (index + 1) + '">';
+      } 
+      // Если src нет — показываем красивую заглушку без тега <img>
+      else {
+        return '<div class="ad-empty">Обзор продукта ' + (index + 1) + '<br>(3:4)</div>';
+      }
+    }
+
+    // ПК баннеры
+    var leftPcInner = document.getElementById('ad-left-pc-inner');
+    var rightPcInner = document.getElementById('ad-right-pc-inner');
+    
+    if (leftPcInner) {
+      leftPcInner.innerHTML = createBannerHtml(leftBanner, 0);
+      leftPcInner.onclick = function() { handleBannerClick(leftBanner); };
+    }
+    if (rightPcInner) {
+      rightPcInner.innerHTML = createBannerHtml(rightBanner, 1);
+      rightPcInner.onclick = function() { handleBannerClick(rightBanner); };
+    }
+
+    // Мобильные баннеры
+    var leftMob = document.getElementById('ad-left-mob');
+    var rightMob = document.getElementById('ad-right-mob');
+    
+    if (leftMob) {
+      leftMob.innerHTML = createBannerHtml(leftBanner, 0);
+      leftMob.onclick = function() { handleBannerClick(leftBanner); };
+    }
+    if (rightMob) {
+      rightMob.innerHTML = createBannerHtml(rightBanner, 1);
+      rightMob.onclick = function() { handleBannerClick(rightBanner); };
+    }
+  }
+
+  // Инициализация при загрузке
+  loadStockFromStorage();
+  renderBanners();
+  render();
+  renderCatalog();
+
+  // === СИСТЕМА ВХОДА ===
+  // Пароль хранится в localStorage, чтобы не вводить его каждый раз при обновлении страницы.
+  // Если хочешь, чтобы окно появлялось каждый раз, удали строчки с localStorage в функции checkPassword.
+  
+  const SECRET_PASSWORD = "1436547124658865"; // <--- ИЗМЕНИ ПАРОЛЬ ЗДЕСЬ
+
+  function checkPassword() {
+    var input = document.getElementById('pass-input').value;
+    var errorDiv = document.getElementById('auth-error');
+    
+    if (input === SECRET_PASSWORD) {
+      // Пароль верный — сохраняем в память браузера и скрываем экран
+      try { localStorage.setItem('shop_auth', 'true'); } catch(e) {}
+      
+      document.getElementById('auth-screen').style.display = 'none';
+      document.body.style.overflow = ''; // Возвращаем прокрутку
+    } else {
+      // Пароль неверный — показываем ошибку
+      errorDiv.style.display = 'block';
+      document.getElementById('pass-input').value = '';
+      document.getElementById('pass-input').focus();
+    }
+  }
+
+  // Проверяем, заходил ли пользователь ранее (чтобы не мучить его паролем при каждом F5)
+  try {
+    if (localStorage.getItem('shop_auth') === 'true') {
+      document.getElementById('auth-screen').style.display = 'none';
+      document.body.style.overflow = '';
+    } else {
+      document.body.style.overflow = 'hidden'; // Блокируем прокрутку, пока не введут пароль
+      document.getElementById('pass-input').focus();
+    }
+  } catch(e) {
+    document.body.style.overflow = 'hidden';
+  }
+</script>
+</body>
+</html>
