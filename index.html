@@ -9,13 +9,7 @@
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
   body { background: #111318; color: #f3f5f8; margin: 0; padding: 16px; padding-bottom: env(safe-area-inset-bottom, 16px); display: flex; justify-content: center; }
-
-  /* Контейнеры для боковых баннеров (ПК) */
-  .ad-slot { display: none; }
-
-  /* Центральный блок */
   .box { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
-
   .card { background: #1a1e26; border: 1px solid #2e3545; border-radius: 14px; padding: 16px; }
   h1 { margin: 0 0 6px; font-size: 22px; text-align: center; }
   p.sub { margin: 0; color: #9aa4b2; font-size: 13px; text-align: center; }
@@ -31,12 +25,12 @@
   textarea { resize: vertical; }
   .rules { background: #292115; border: 1px solid #78551a; border-radius: 12px; padding: 12px; font-size: 13px; color: #fcd34d; margin-bottom: 12px; }
   .preview { background: #12151b; border: 1px dashed #3b4458; padding: 12px; border-radius: 10px; white-space: pre-line; font-size: 13px; color: #cbd5e1; word-break: break-word; }
-  .send { display: block; text-align: center; background: #ff5e3a; color: #fff; text-decoration: none; font-weight: bold; padding: 14px; border-radius: 10px; margin-top: 10px; touch-action: manipulation; }
+  .send { display: block; text-align: center; background: #ff5e3a; color: #fff; text-decoration: none; font-weight: bold; padding: 14px; border-radius: 10px; margin-top: 10px; touch-action: manipulation; border: none; width: 100%; cursor: pointer; font-size: 16px; }
   .copy { width: 100%; background: #242a36; color: #fff; border: 1px solid #323a4b; padding: 12px; border-radius: 10px; margin-top: 8px; cursor: pointer; font-size: 15px; touch-action: manipulation; -webkit-appearance: none; }
 
   /* Вкладки */
-  .tabs { display: flex; gap: 8px; }
-  .tab-btn { flex: 1; background: #1a1e26; border: 2px solid #2e3545; color: #9aa4b2; border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; transition: all 0.15s; touch-action: manipulation; -webkit-appearance: none; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 80px; background: #1a1e26; border: 2px solid #2e3545; color: #9aa4b2; border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; transition: all 0.15s; touch-action: manipulation; -webkit-appearance: none; }
   .tab-btn:hover { border-color: #3b4458; color: #f3f5f8; }
   .tab-btn.active { background: #2f2020; border-color: #ff5e3a; color: #fff; }
   .tab-panel { display: none; flex-direction: column; gap: 14px; }
@@ -96,25 +90,13 @@
   .old-price { text-decoration: line-through; color: #9aa4b2; font-size: 13px; margin-right: 6px; }
   .new-price { font-size: 16px; font-weight: bold; color: #ff9800; }
 
-  /* Тосты для iPhone */
+  /* Тосты */
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #22c55e;
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-    z-index: 9999;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    max-width: 90%;
-    text-align: center;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #22c55e; color: #fff; padding: 12px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: bold; z-index: 9999; opacity: 0;
+    transition: opacity 0.3s; pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4); max-width: 90%; text-align: center;
   }
   .toast.show { opacity: 1; }
   .toast.error { background: #ef4444; }
@@ -123,113 +105,25 @@
   .reset-stock { text-align: center; padding: 16px 0 8px; font-size: 11px; color: #4a5568; }
   .reset-stock a { color: #6b7a8f; text-decoration: underline; cursor: pointer; }
   .reset-stock a:hover { color: #9aa4b2; }
-
-  /* Мобильные баннеры */
-  .ad-row-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-
-  /* Стили для баннеров (общие) */
-  .ad-banner {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border-radius: 16px;
-    border: 1px solid #2e3545;
-    background: #1a1e26;
-    overflow: hidden;
-    cursor: pointer;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s;
-    padding: 0;
-  }
-  .ad-banner:hover { border-color: #ff5e3a; }
-  .ad-banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .ad-banner .ad-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px;
-    width: 100%;
-    height: 100%;
-    border-radius: 16px;
-    border: 2px dashed #323a4b;
-    color: #6b7a8f;
-    font-size: 12px;
-    font-weight: bold;
-  }
-
-  /* ПК: фиксированные боковые баннеры */
-  @media (min-width: 1100px) {
-    .ad-slot {
-      display: block;
-      position: fixed;
-      top: 24px;
-      width: 220px;
-    }
-    .ad-slot.left {
-      right: calc(50% + 520px / 2 + 24px);
-    }
-    .ad-slot.right {
-      left: calc(50% + 520px / 2 + 24px);
-    }
-    .ad-row-mobile {
-      display: none;
-    }
-  }
+  
+  /* Игры */
+  .game-win-box { display: none; text-align: center; margin-top: 16px; background: #182e24; border: 2px solid #22c55e; padding: 16px; border-radius: 12px; }
+  .game-win-code { font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; background: #1a1e26; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
-
-<!-- ОКНО ВХОДА -->
-<div id="auth-screen" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #111318; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;">
-  <div class="card" style="width: 100%; max-width: 400px; text-align: center; padding: 32px 24px;">
-    <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
-    <h2 style="margin: 0 0 10px; font-size: 20px;">Вход в магазин</h2>
-    <p style="color: #9aa4b2; font-size: 14px; margin-bottom: 20px;">Введите пароль, чтобы открыть витрину</p>
-    
-    <input type="password" id="pass-input" placeholder="Пароль" style="text-align: center; letter-spacing: 2px; margin-bottom: 12px;" onkeypress="if(event.key === 'Enter') checkPassword()">
-    <button onclick="checkPassword()" class="send" style="margin-top: 0; border: none; width: 100%; cursor: pointer;">Войти</button>
-    
-    <div id="auth-error" style="color: #ef4444; font-size: 13px; margin-top: 12px; display: none;">Неверный пароль</div>
-  </div>
-</div>
-
-<!-- Левый баннер (ПК) -->
-<div class="ad-slot left" id="ad-left-pc">
-  <div class="ad-banner" id="ad-left-pc-inner"></div>
-</div>
-
-<!-- Правый баннер (ПК) -->
-<div class="ad-slot right" id="ad-right-pc">
-  <div class="ad-banner" id="ad-right-pc-inner"></div>
-</div>
-
 <div class="box">
   <div class="card">
     <h1>Магазинчик азиатских сладостей</h1>
     <p class="sub">Низкие цены и вкусные позиции • Собираем набор под твой вкус</p>
   </div>
 
-  <!-- Мобильные баннеры (под шапкой) -->
-  <div class="ad-row-mobile">
-    <div class="ad-banner" id="ad-left-mob"></div>
-    <div class="ad-banner" id="ad-right-mob"></div>
-  </div>
-
   <div class="tabs">
-    <button type="button" class="tab-btn active" id="tabBtnBox" onclick="switchTab('box')">Бокс</button>
+    <button type="button" class="tab-btn active" id="tabBtnBox" onclick="switchTab('box')">Боксы</button>
     <button type="button" class="tab-btn" id="tabBtnMenu" onclick="switchTab('menu')">Меню</button>
+    <button type="button" class="tab-btn" id="tabBtnGames" onclick="switchTab('games')">Игры</button>
     <button type="button" class="tab-btn" id="tabBtnInfo" onclick="switchTab('info')">Правила</button>
   </div>
-
 
   <!-- ВКЛАДКА: БОКС-КАСТОМАЙЗЕР -->
   <div class="tab-panel active" id="panelBox">
@@ -242,6 +136,7 @@
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Мега-бокс', '20,00 BYN')"><b>Мега-бокс</b><span class="price">20,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Ультра-бокс', '30,00 BYN')"><b>Ультра-бокс</b><span class="price">30,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Божественный-бокс', '40,00 BYN')"><b>Божественный-бокс</b><span class="price">40,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Галактический-бокс', '50,00 BYN')"><b>Галактический-бокс</b><span class="price">50,00 BYN</span></button>
       </div>
     </div>
 
@@ -250,7 +145,6 @@
       <div class="tags">
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Готовая)</button>
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Варёная)</button>
-        <button type="button" class="tag active" onclick="toggleTag(this)">Соевое мясо</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Чипсы</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Хрустящие снеки</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Мармелад</button>
@@ -261,7 +155,7 @@
         <button type="button" class="tag" onclick="toggleTag(this)">Леденцы</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Конфеты</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Закуски</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Сюрприз/Подарок</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Сюрприз</button>
       </div>
       <input id="name" placeholder="Твоё имя и фамилия (Например: Саша Лин)" oninput="render()" autocomplete="off">
       <input id="no" placeholder="Чего не надо класть (Например: без острого)" oninput="render()" autocomplete="off">
@@ -319,7 +213,7 @@
         <button type="button" class="tag active" onclick="setTypeFilter(this, 'ALL')">Все</button>
         <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Готовая)')">Лапша Готовая (7)</button>
         <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Варёная)')">Лапша Варёная (14)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Соевое мясо')">Соевое мясо (22)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Соевое мясо')">Соевое мясо (0)</button>
         <button type="button" class="tag" onclick="setTypeFilter(this, 'Чипсы')">Чипсы (6)</button>
         <button type="button" class="tag" onclick="setTypeFilter(this, 'Хрустящие снеки')">Снеки (7)</button>
         <button type="button" class="tag" onclick="setTypeFilter(this, 'Мармелад')">Мармелад (9)</button>
@@ -357,6 +251,70 @@
 
       <a class="send" id="cart-tg" href="#" onclick="submitCartOrder(event)">Отправить заказ в Telegram</a>
       <button type="button" class="copy" onclick="copyCartOrder()">Скопировать текст заказа</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА: ИГРЫ -->
+  <div class="tab-panel" id="panelGames">
+    <!-- Игра 1: Закрой рекламу -->
+    <div class="card">
+      <h3>Закрой всю рекламу</h3>
+      <p style="font-size: 13px; color: #9aa4b2; margin-bottom: 16px;">
+        На экране появляются навязчивые баннеры. Найди крестик на каждом и закрой их все, чтобы получить промокод!
+      </p>
+      <div id="ad-game-area" style="position: relative; width: 100%; height: 300px; background: #111318; border: 2px dashed #323a4b; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <button type="button" class="send" id="ad-game-start" onclick="startAdGame()" style="margin: 0; z-index: 10; padding: 10px 20px; width: auto;">Запустить игру</button>
+      </div>
+      <div id="ad-game-win" class="game-win-box">
+        <h4 style="color: #22c55e; margin: 0 0 10px;">Ты справился! </h4>
+        <div class="game-win-code">START</div>
+        <button type="button" class="copy" onclick="copyGamePromo('START')" style="margin-top: 0;">Скопировать промокод</button>
+      </div>
+    </div>
+
+    <!-- Игра 2: Казино -->
+    <div class="card">
+      <h3>Слот-машина</h3>
+      <p style="font-size: 13px; color: #9aa4b2; margin-bottom: 16px;">
+        Крути слоты, пока не выпадут три одинаковых подряд. Удача улыбнётся — забирай промокод!
+      </p>
+      
+      <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 16px;">
+        <div id="slot1" style="width: 70px; height: 70px; background: #242a36; border: 2px solid #323a4b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px;">🍒</div>
+        <div id="slot2" style="width: 70px; height: 70px; background: #242a36; border: 2px solid #323a4b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px;">🍒</div>
+        <div id="slot3" style="width: 70px; height: 70px; background: #242a36; border: 2px solid #323a4b; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px;">🍒</div>
+      </div>
+      
+      <button type="button" class="send" id="slot-game-start" onclick="spinSlots()" style="margin-top: 0;">Крутить слоты</button>
+      
+      <div id="slot-game-win" class="game-win-box">
+        <h4 style="color: #22c55e; margin: 0 0 10px;">Джекпот! 🎰</h4>
+        <p style="font-size: 13px; margin-bottom: 10px;">Три подряд! Твой промокод:</p>
+        <div class="game-win-code">ILOVETHEASIANSWEETSSHOP!</div>
+        <button type="button" class="copy" onclick="copyGamePromo('ILOVETHEASIANSWEETSSHOP!')" style="margin-top: 0;">Скопировать промокод</button>
+      </div>
+    </div>
+
+    <!-- Игра 3: Наполни колбу -->
+    <div class="card">
+      <h3>Наполни колбу</h3>
+      <p class="sub" style="margin-bottom: 16px;">Кликай как можно быстрее, чтобы заполнить колбу до верха и забрать промокод. Если остановишься — уровень упадёт!</p>
+
+      <div style="width: 64px; height: 210px; margin: 16px auto; border: 3px solid #3a3d45; border-radius: 32px; background: #141519; position: relative; overflow: hidden; box-shadow: inset 0 0 12px rgba(0,0,0,0.6);">
+        <div id="flask-fill" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; background: linear-gradient(180deg, #ff7043 0%, #ff5722 100%); transition: height 0.08s linear;"></div>
+        <div id="flask-percent" style="position: relative; z-index: 2; line-height: 210px; text-align: center; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); user-select: none;">0%</div>
+      </div>
+
+      <div id="flask-result" style="display: none; text-align: center; margin-bottom: 12px; padding: 12px; border-radius: 12px; background: rgba(255, 87, 34, 0.15); border: 1px solid #ff5722; color: #fff;">
+        <h4 style="margin: 0 0 6px;">Колба заполнена! 🧪</h4>
+        <p style="margin: 0 0 8px;">Твой промокод:</p>
+        <div id="flask-promo-code" style="font-weight: 700; font-size: 16px; letter-spacing: 1px; margin-bottom: 8px;">BOX</div>
+        <button type="button" class="copy" onclick="copyFlaskPromo()" style="margin-top: 0; border-color: #ff5722;">Скопировать промокод</button>
+      </div>
+
+      <button type="button" id="flask-btn" onclick="tapFlask()" style="width: 100%; padding: 14px; border: none; border-radius: 12px; background: #ff5722; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; touch-action: manipulation; user-select: none;">
+        Кликать!
+      </button>
     </div>
   </div>
 
@@ -405,58 +363,13 @@
 <div class="toast" id="toast">Скопировано</div>
 
 <script>
-  // === МАССИВ БАННЕРОВ ===
-const BANNERS = [
-  { img: "1.WEBP", query: "Свежая мята" },
-  { img: "2.WEBP", query: "Виноградный чай" },
-  { img: "3.WEBP", query: "Таро" },
-  { img: "4.WEBP", query: "Кислый микс" }
-];
-
-let bannerIdx = 0;
-
-function renderSideBanners() {
-  if (!BANNERS || BANNERS.length === 0) return;
-
-  const leftItem = BANNERS[bannerIdx % BANNERS.length];
-  const rightItem = BANNERS[(bannerIdx + 1) % BANNERS.length];
-
-  const leftSlots = [document.getElementById('ad-left-pc-inner'), document.getElementById('ad-left-mob')];
-  const rightSlots = [document.getElementById('ad-right-pc-inner'), document.getElementById('ad-right-mob')];
-
-  const fillSlot = (el, item) => {
-    if (!el) return;
-    el.innerHTML = `<img src="${item.img}" alt="" style="width:100%; height:100%; object-fit:cover; border-radius:12px; display:block; cursor:pointer;">`;
-    el.onclick = () => {
-      if (typeof switchTab === 'function') switchTab('menu');
-      const searchInput = document.querySelector('input[type="search"], input[placeholder*="Поиск"], input:not([type="password"])');
-      if (searchInput) {
-        searchInput.value = item.query;
-        searchInput.dispatchEvent(new Event('input'));
-        searchInput.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-  };
-
-  leftSlots.forEach(el => fillSlot(el, leftItem));
-  rightSlots.forEach(el => fillSlot(el, rightItem));
-
-  bannerIdx = (bannerIdx + 2) % BANNERS.length;
-}
-
-renderSideBanners();
-setInterval(renderSideBanners, 5000);
-
-
-
-
-
   const STOCK_VERSION = "v1";
   const STOCK_KEY = 'snack_shop_stock_v1_' + STOCK_VERSION;
 
   var PROMOCODES = {
-    "START": { type: "percent", value: 10, minSum: 0, onlyBox: false },
-    "BOX":   { type: "percent", value: 5, minSum: 0, onlyBox: true },
+    "START": { type: "percent", value: 5, minSum: 0, onlyBox: false },
+    "ILOVETHEASIANSWEETSSHOP!": { type: "percent", value: 10, minSum: 0, onlyBox: false },
+    "BOX":   { type: "percent", value: 2, minSum: 0, onlyBox: true },
     "MORE":  { type: "gift",    value: 0,  minSum: 0, onlyBox: false }
   };
 
@@ -489,28 +402,28 @@ setInterval(renderSideBanners, 5000);
     {id:77, name:"Лапша без бульона Indomie «Mi Goreng»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:7},
     {id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", cat:"К", type:"Лапша (Варёная)", price:"1,50", qty:8},
     {id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:9},
-    {id:9, name:"Соевая говядина в соусе Shengye", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
-    {id:10, name:"Соевое мясо Lezizi «Корейская говядина» (36 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:1},
-    {id:23, name:"Палочка латяо Maila Bang (32 г)", cat:"Б", type:"Соевое мясо", price:"1,00", qty:2},
-    {id:26, name:"Нити латяо Bawangsi «Взрывная острота» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,90", qty:4},
-    {id:28, name:"Палочки латяо Li Xiaopeng", cat:"Б", type:"Соевое мясо", price:"0,50", qty:10},
-    {id:29, name:"Латяо Weilong «Классический острый» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:2},
-    {id:30, name:"Латяо Weilong «Сычуаньский мала» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:2},
-    {id:31, name:"Латяо Xiangmei «Кусочки Ласаньсянь»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:1},
-    {id:32, name:"Латяо Xiangmei «Барбекю» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:2},
-    {id:33, name:"Латяо Xiangmei «Ароматный чили» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:2},
-    {id:34, name:"Хрустящий конжак «Король Демонов — Огненная курица» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:2},
-    {id:35, name:"Латяю Xiangmei «Жилки Ласаньсянь» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
-    {id:36, name:"Палочки латяю Xian Ge (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
-    {id:37, name:"Латяю «Вкус вонючего тофу» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
-    {id:39, name:"Плотный тофу в соусе Jinzai (20 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
-    {id:40, name:"Хрустящие палочки латяю Xian Ge «Сяосяоцуй» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:1},
-    {id:41, name:"Латяю Weilong «Инопланетянин» (16 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:1},
-    {id:42, name:"Латяю «Король Мала» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:1},
-    {id:80, name:"Латяю Weilong «Xiao Huatou»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:5},
-    {id:81, name:"Двойное латяю «Сычуань и Хунань» (2 полоски)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:5},
-    {id:82, name:"Большое двойное латяю «Сычуань и Хунань» (68 г)", cat:"К", type:"Соевое мясо", price:"1,20", qty:5},
-    {id:83, name:"Пластины латяю Shuangzai «Хунаньский вкус» (70 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:2},
+    {id:9, name:"Соевая говядина в соусе Shengye", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:10, name:"Соевое мясо Lezizi «Корейская говядина» (36 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:0},
+    {id:23, name:"Палочка латяо Maila Bang (32 г)", cat:"Б", type:"Соевое мясо", price:"1,00", qty:0},
+    {id:26, name:"Нити латяо Bawangsi «Взрывная острота» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,90", qty:0},
+    {id:28, name:"Палочки латяо Li Xiaopeng", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
+    {id:29, name:"Латяо Weilong «Классический острый» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
+    {id:30, name:"Латяо Weilong «Сычуаньский мала» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:31, name:"Латяо Xiangmei «Кусочки Ласаньсянь»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
+    {id:32, name:"Латяо Xiangmei «Барбекю» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:0},
+    {id:33, name:"Латяо Xiangmei «Ароматный чили» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:0},
+    {id:34, name:"Хрустящий конжак «Король Демонов — Огненная курица» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:35, name:"Латяю Xiangmei «Жилки Ласаньсянь» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
+    {id:36, name:"Палочки латяю Xian Ge (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
+    {id:37, name:"Латяю «Вкус вонючего тофу» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:39, name:"Плотный тофу в соусе Jinzai (20 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:40, name:"Хрустящие палочки латяю Xian Ge «Сяосяоцуй» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
+    {id:41, name:"Латяю Weilong «Инопланетянин» (16 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
+    {id:42, name:"Латяю «Король Мала» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
+    {id:80, name:"Латяю Weilong «Xiao Huatou»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
+    {id:81, name:"Двойное латяю «Сычуань и Хунань» (2 полоски)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
+    {id:82, name:"Большое двойное латяю «Сычуань и Хунань» (68 г)", cat:"К", type:"Соевое мясо", price:"1,20", qty:0},
+    {id:83, name:"Пластины латяю Shuangzai «Хунаньский вкус» (70 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:0},
     {id:5, name:"Чипсы Copico «Солёные» (30 г)", cat:"К", type:"Чипсы", price:"1,80", qty:1},
     {id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", cat:"К", type:"Чипсы", price:"2,20", qty:1},
     {id:7, name:"Чипсы Copico «Садовый томат» (30 г)", cat:"К", type:"Чипсы", price:"2,00", qty:1},
@@ -526,7 +439,7 @@ setInterval(renderSideBanners, 5000);
     {id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", cat:"К", type:"Хрустящие снеки", price:"1,10", qty:2},
     {id:19, name:"Мармелад Trolli «Бутылочки колы»", cat:"Б", type:"Мармелад", price:"0,60", qty:3},
     {id:51, name:"Жевательный мармелад «Сладкая кукуруза»", cat:"Б", type:"Мармелад", price:"0,30", qty:2},
-    {id:66, name:"Мармелад на палочке Dr. Bear «Белый персик»", cat:"Б", type:"Мармелад", price:"0,50", qty:4},
+    {id:66, name:"Мармелад на палочке Dr. Bear «Белый персик»", cat:"Б", type:"Мармелад", price:"0,50", qty:2},
     {id:67, name:"Мармелад на палочке Dr. Bear «Кола»", cat:"Б", type:"Мармелад", price:"0,50", qty:4},
     {id:99, name:"Мармелад Want Want QQ «Апельсин» (20 г)", cat:"Б", type:"Мармелад", price:"0,70", qty:2},
     {id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", cat:"Б", type:"Мармелад", price:"0,80", qty:2},
@@ -555,7 +468,7 @@ setInterval(renderSideBanners, 5000);
     {id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:3},
     {id:52, name:"Пирожное моти «Tapo»", cat:"Б", type:"Моти", price:"0,60", qty:5},
     {id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:4},
-    {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", cat:"Б", type:"Жевательные резинки", price:"0,90", qty:1},
+    {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", cat:"Б", type:"Жевательные резинки", price:"0,90", qty:0},
     {id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", cat:"К", type:"Жевательные резинки", price:"1,10", qty:1},
     {id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:16},
     {id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:15},
@@ -592,7 +505,7 @@ setInterval(renderSideBanners, 5000);
     {id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", cat:"К", type:"Закуски", price:"1,10", qty:1},
     {id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", cat:"К", type:"Закуски", price:"1,30", qty:1},
     {id:38, name:"Пряные кубики «Бразильское барбекю» (22 г)", cat:"Б", type:"Закуски", price:"0,70", qty:2},
-    {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", cat:"Б", price:"0,90", qty:2}
+    {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", cat:"Б", price:"0,90", qty:0}
   ];
 
   function loadStockFromStorage() {
@@ -1097,10 +1010,14 @@ setInterval(renderSideBanners, 5000);
     const isBox = tab === 'box';
     const isMenu = tab === 'menu';
     const isInfo = tab === 'info';
+    const isGames = tab === 'games';
 
     document.getElementById('tabBtnBox').classList.toggle('active', isBox);
     document.getElementById('tabBtnMenu').classList.toggle('active', isMenu);
     document.getElementById('tabBtnInfo').classList.toggle('active', isInfo);
+    if(document.getElementById('tabBtnGames')) {
+      document.getElementById('tabBtnGames').classList.toggle('active', isGames);
+    }
 
     document.getElementById('panelBox').classList.toggle('active', isBox);
     
@@ -1109,6 +1026,9 @@ setInterval(renderSideBanners, 5000);
 
     const infoPanel = document.getElementById('panelInfo');
     if (infoPanel) infoPanel.classList.toggle('active', isInfo);
+
+    const gamesPanel = document.getElementById('panelGames');
+    if (gamesPanel) gamesPanel.classList.toggle('active', isGames);
 
     window.scrollTo(0, 0);
   }
@@ -1232,95 +1152,184 @@ setInterval(renderSideBanners, 5000);
     document.body.removeChild(ta);
   }
 
+  // === ЛОГИКА ИГР ===
+  var adGameActive = false;
+  var adGameClosed = 0;
+  var adGameTotal = 7;
   
-    // === ИНИЦИАЛИЗАЦИЯ БАННЕРОВ ===
-  function renderBanners() {
-    // Копируем и перемешиваем массив
-    var shuffled = BANNERS.slice().sort(function() { return 0.5 - Math.random(); });
+  function startAdGame() {
+    var area = document.getElementById('ad-game-area');
+    area.innerHTML = '';
+    adGameActive = true;
+    adGameClosed = 0;
+    document.getElementById('ad-game-win').style.display = 'none';
     
-    var leftBanner = shuffled[0] || { src: "", search: "" };
-    var rightBanner = shuffled[1] || { src: "", search: "" };
-
-    function createBannerHtml(banner, index) {
-      // Если src есть — показываем картинку
-      if (banner && banner.src && banner.src.trim() !== "") {
-        return '<img src="' + banner.src + '" alt="Реклама ' + (index + 1) + '">';
-      } 
-      // Если src нет — показываем красивую заглушку без тега <img>
-      else {
-        return '<div class="ad-empty">Обзор продукта ' + (index + 1) + '<br>(3:4)</div>';
-      }
-    }
-
-    // ПК баннеры
-    var leftPcInner = document.getElementById('ad-left-pc-inner');
-    var rightPcInner = document.getElementById('ad-right-pc-inner');
-    
-    if (leftPcInner) {
-      leftPcInner.innerHTML = createBannerHtml(leftBanner, 0);
-      leftPcInner.onclick = function() { handleBannerClick(leftBanner); };
-    }
-    if (rightPcInner) {
-      rightPcInner.innerHTML = createBannerHtml(rightBanner, 1);
-      rightPcInner.onclick = function() { handleBannerClick(rightBanner); };
-    }
-
-    // Мобильные баннеры
-    var leftMob = document.getElementById('ad-left-mob');
-    var rightMob = document.getElementById('ad-right-mob');
-    
-    if (leftMob) {
-      leftMob.innerHTML = createBannerHtml(leftBanner, 0);
-      leftMob.onclick = function() { handleBannerClick(leftBanner); };
-    }
-    if (rightMob) {
-      rightMob.innerHTML = createBannerHtml(rightBanner, 1);
-      rightMob.onclick = function() { handleBannerClick(rightBanner); };
+    for (var i = 0; i < adGameTotal; i++) {
+      (function(index) {
+        setTimeout(function() {
+          if (!adGameActive) return;
+          var ad = document.createElement('div');
+          ad.style.position = 'absolute';
+          var positions = [
+            { top: '10px', left: '10px' },
+            { top: '10px', right: '10px' },
+            { bottom: '10px', left: '10px' },
+            { bottom: '10px', right: '10px' },
+            { top: '50%', left: '10px', transform: 'translateY(-50%)' },
+            { top: '50%', right: '10px', transform: 'translateY(-50%)' },
+            { top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }
+          ];
+          var pos = positions[index % positions.length];
+          
+          ad.style.top = pos.top || 'auto';
+          ad.style.left = pos.left || 'auto';
+          ad.style.right = pos.right || 'auto';
+          ad.style.bottom = pos.bottom || 'auto';
+          ad.style.transform = pos.transform || 'none';
+          
+          ad.style.background = '#ff5e3a';
+          ad.style.color = '#fff';
+          ad.style.padding = '10px';
+          ad.style.borderRadius = '8px';
+          ad.style.fontSize = '12px';
+          ad.style.fontWeight = 'bold';
+          ad.style.boxShadow = '0 4px 12px rgba(0,0,0,0.5)';
+          ad.style.display = 'flex';
+          ad.style.alignItems = 'center';
+          ad.style.gap = '10px';
+          ad.style.zIndex = 20 + index;
+          
+          ad.innerHTML = '🔥 Мега скидка! <button type="button" style="background:#111; color:#fff; border:none; border-radius:50%; width:20px; height:20px; cursor:pointer; font-weight:bold; display:flex; align-items:center; justify-content:center; font-size:12px;">✕</button>';
+          
+          ad.querySelector('button').onclick = function(e) {
+            e.stopPropagation();
+            ad.remove();
+            adGameClosed++;
+            if (adGameClosed === adGameTotal) {
+              adGameActive = false;
+              document.getElementById('ad-game-win').style.display = 'block';
+            }
+          };
+          
+          area.appendChild(ad);
+        }, index * 300);
+      })(i);
     }
   }
 
-  // Инициализация при загрузке
+  var isSpinning = false;
+  var slotEmojis = ['💅', '💎', '♠', '💰', '💯', '⭐'];
+  
+  function spinSlots() {
+    if (isSpinning) return;
+    
+    isSpinning = true;
+    var btn = document.getElementById('slot-game-start');
+    btn.disabled = true;
+    btn.textContent = 'Крутим...';
+    document.getElementById('slot-game-win').style.display = 'none';
+    
+    var s1 = document.getElementById('slot1');
+    var s2 = document.getElementById('slot2');
+    var s3 = document.getElementById('slot3');
+    
+    var spinCount = 0;
+    var spinInterval = setInterval(function() {
+      s1.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+      s2.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+      s3.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+      spinCount++;
+      
+      if (spinCount > 15) {
+        clearInterval(spinInterval);
+        s1.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+        s2.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+        s3.textContent = slotEmojis[Math.floor(Math.random() * slotEmojis.length)];
+        
+        if (s1.textContent === s2.textContent && s2.textContent === s3.textContent) {
+          document.getElementById('slot-game-win').style.display = 'block';
+          btn.style.display = 'none';
+        } else {
+          showToast('Не повезло, крути ещё!', true);
+          btn.disabled = false;
+          btn.textContent = 'Крутить ещё раз';
+        }
+        isSpinning = false;
+      }
+    }, 100);
+  }
+
+  function copyGamePromo(code) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(function() {
+        showToast('Промокод ' + code + ' скопирован!');
+      }).catch(function() {
+        fallbackCopy(code);
+      });
+    } else {
+      fallbackCopy(code);
+    }
+  }
+
+  // === ИГРА 3: НАПОЛНИ КОЛБУ ===
+  const FLASK_PROMO = "BOX";
+  let flaskLevel = 0;
+  let flaskWon = false;
+  let flaskTimer = null;
+
+  function tapFlask() {
+    if (flaskWon) return;
+
+    if (!flaskTimer) {
+      flaskTimer = setInterval(() => {
+        if (flaskWon) return;
+        const drop = 1.2 + (flaskLevel / 45);
+        flaskLevel = Math.max(0, flaskLevel - drop);
+        updateFlaskUI();
+      }, 50);
+    }
+
+    flaskLevel = Math.min(100, flaskLevel + 6.5);
+    updateFlaskUI();
+
+    if (flaskLevel >= 100) {
+      flaskWon = true;
+      clearInterval(flaskTimer);
+      const btn = document.getElementById('flask-btn');
+      const res = document.getElementById('flask-result');
+      const codeEl = document.getElementById('flask-promo-code');
+      if (codeEl) codeEl.textContent = FLASK_PROMO;
+      if (btn) {
+        btn.textContent = "Готово!";
+        btn.style.background = "#2e7d32";
+        btn.disabled = true;
+      }
+      if (res) res.style.display = "block";
+    }
+  }
+
+  function updateFlaskUI() {
+    const fill = document.getElementById('flask-fill');
+    const pct = document.getElementById('flask-percent');
+    if (fill) fill.style.height = flaskLevel + '%';
+    if (pct) pct.textContent = Math.round(flaskLevel) + '%';
+  }
+
+  function copyFlaskPromo() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(FLASK_PROMO).then(function() {
+        showToast('Промокод ' + FLASK_PROMO + ' скопирован!');
+      }).catch(function() {
+        fallbackCopy(FLASK_PROMO);
+      });
+    } else {
+      fallbackCopy(FLASK_PROMO);
+    }
+  }
+
   loadStockFromStorage();
-  renderBanners();
   render();
   renderCatalog();
-
-  // === СИСТЕМА ВХОДА ===
-  // Пароль хранится в localStorage, чтобы не вводить его каждый раз при обновлении страницы.
-  // Если хочешь, чтобы окно появлялось каждый раз, удали строчки с localStorage в функции checkPassword.
-  
-  const SECRET_PASSWORD = "1436547124658865"; // <--- ИЗМЕНИ ПАРОЛЬ ЗДЕСЬ
-
-  function checkPassword() {
-    var input = document.getElementById('pass-input').value;
-    var errorDiv = document.getElementById('auth-error');
-    
-    if (input === SECRET_PASSWORD) {
-      // Пароль верный — сохраняем в память браузера и скрываем экран
-      try { localStorage.setItem('shop_auth', 'true'); } catch(e) {}
-      
-      document.getElementById('auth-screen').style.display = 'none';
-      document.body.style.overflow = ''; // Возвращаем прокрутку
-    } else {
-      // Пароль неверный — показываем ошибку
-      errorDiv.style.display = 'block';
-      document.getElementById('pass-input').value = '';
-      document.getElementById('pass-input').focus();
-    }
-  }
-
-  // Проверяем, заходил ли пользователь ранее (чтобы не мучить его паролем при каждом F5)
-  try {
-    if (localStorage.getItem('shop_auth') === 'true') {
-      document.getElementById('auth-screen').style.display = 'none';
-      document.body.style.overflow = '';
-    } else {
-      document.body.style.overflow = 'hidden'; // Блокируем прокрутку, пока не введут пароль
-      document.getElementById('pass-input').focus();
-    }
-  } catch(e) {
-    document.body.style.overflow = 'hidden';
-  }
 </script>
 </body>
 </html>
