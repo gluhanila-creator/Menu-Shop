@@ -137,6 +137,7 @@
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Ультра-бокс', '30,00 BYN')"><b>Ультра-бокс</b><span class="price">30,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Божественный-бокс', '40,00 BYN')"><b>Божественный-бокс</b><span class="price">40,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Галактический-бокс', '50,00 BYN')"><b>Галактический-бокс</b><span class="price">50,00 BYN</span></button>
+        <button type="button" class="btn-tier" onclick="pickTier(this, 'Финальный-бокс', '10,00 BYN')"><b>Финальный-бокс</b><span class="price">10,00 BYN</span></button>
       </div>
     </div>
 
@@ -154,8 +155,6 @@
         <button type="button" class="tag" onclick="toggleTag(this)">Жевательные резинки</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Леденцы</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Конфеты</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Закуски</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Сюрприз</button>
       </div>
       <input id="name" placeholder="Твоё имя и фамилия (Например: Саша Лин)" oninput="render()" autocomplete="off">
       <input id="no" placeholder="Чего не надо класть (Например: без острого)" oninput="render()" autocomplete="off">
@@ -198,32 +197,28 @@
 
       <div class="filter-switch">
         <button type="button" class="fs-btn active" id="fs-price" onclick="setFilterMode('price')">По цене (Б/К/П)</button>
-        <button type="button" class="fs-btn" id="fs-type" onclick="setFilterMode('type')">По 13 отделениям</button>
+        <button type="button" class="fs-btn" id="fs-type" onclick="setFilterMode('type')">По 12 отделениям</button>
       </div>
 
       <div class="tags" id="cat-filters-price" style="margin-bottom:12px;">
-        <button type="button" class="tag active" onclick="setCatFilter(this, 'ALL')">Все (124)</button>
-        <button type="button" class="tag" onclick="setCatFilter(this, 'Б')">Б (77)</button>
-        <button type="button" class="tag" onclick="setCatFilter(this, 'К')">К (43)</button>
-        <button type="button" class="tag" onclick="setCatFilter(this, 'П')">П (4)</button>
+        <button type="button" class="tag active" onclick="setCatFilter(this, 'ALL')">Все</button>
         <button type="button" class="tag" style="border-color:#ff5e3a; color:#ff9800;" onclick="setFilterMode('one')">🔥 Осталась 1 шт. (<span id="one-left-count">0</span>)</button>
       </div>
 
       <div class="tags" id="cat-filters-type" style="margin-bottom:12px; display:none;">
         <button type="button" class="tag active" onclick="setTypeFilter(this, 'ALL')">Все</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Готовая)')">Лапша Готовая (7)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Варёная)')">Лапша Варёная (14)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Соевое мясо')">Соевое мясо (0)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Чипсы')">Чипсы (6)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Хрустящие снеки')">Снеки (7)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Мармелад')">Мармелад (9)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Кислый мармелад')">Кислый мармелад (6)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Желе')">Желе (13)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Моти')">Моти (3)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Жевательные резинки')">Жвачки (12)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Леденцы')">Леденцы (6)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Конфеты')">Конфеты (13)</button>
-        <button type="button" class="tag" onclick="setTypeFilter(this, 'Закуски')">Закуски (5)</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Готовая)')">Лапша готовая</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Лапша (Варёная)')">Лапша варёная</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Соевое мясо')">Соевое мясо</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Чипсы')">Чипсы</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Хрустящие снеки')">Снеки</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Мармелад')">Мармелад</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Кислый мармелад')">Кислый мармелад</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Желе')">Желе</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Моти')">Моти</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Жевательные резинки')">Жвачки</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Леденцы')">Леденцы</button>
+        <button type="button" class="tag" onclick="setTypeFilter(this, 'Конфеты')">Конфеты</button>
       </div>
 
       <div id="catalog-list" style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto; padding-right:4px; -webkit-overflow-scrolling: touch;"></div>
@@ -266,7 +261,7 @@
         <button type="button" class="send" id="ad-game-start" onclick="startAdGame()" style="margin: 0; z-index: 10; padding: 10px 20px; width: auto;">Запустить игру</button>
       </div>
       <div id="ad-game-win" class="game-win-box">
-        <h4 style="color: #22c55e; margin: 0 0 10px;">Ты справился! </h4>
+        <h4 style="color: #22c55e; margin: 0 0 10px;">Ты справился. </h4>
         <div class="game-win-code">START</div>
         <button type="button" class="copy" onclick="copyGamePromo('START')" style="margin-top: 0;">Скопировать промокод</button>
       </div>
@@ -276,7 +271,7 @@
     <div class="card">
       <h3>Слот-машина</h3>
       <p style="font-size: 13px; color: #9aa4b2; margin-bottom: 16px;">
-        Крути слоты, пока не выпадут три одинаковых подряд. Удача улыбнётся — забирай промокод!
+        Крути слоты, пока не выпадут три одинаковых подряд. Удача улыбнётся — забирай промокод.
       </p>
       
       <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 16px;">
@@ -288,8 +283,8 @@
       <button type="button" class="send" id="slot-game-start" onclick="spinSlots()" style="margin-top: 0;">Крутить слоты</button>
       
       <div id="slot-game-win" class="game-win-box">
-        <h4 style="color: #22c55e; margin: 0 0 10px;">Джекпот! 🎰</h4>
-        <p style="font-size: 13px; margin-bottom: 10px;">Три подряд! Твой промокод:</p>
+        <h4 style="color: #22c55e; margin: 0 0 10px;">Джекпот!</h4>
+        <p style="font-size: 13px; margin-bottom: 10px;">Три подряд. Твой промокод:</p>
         <div class="game-win-code">ILOVETHEASIANSWEETSSHOP!</div>
         <button type="button" class="copy" onclick="copyGamePromo('ILOVETHEASIANSWEETSSHOP!')" style="margin-top: 0;">Скопировать промокод</button>
       </div>
@@ -306,7 +301,7 @@
       </div>
 
       <div id="flask-result" style="display: none; text-align: center; margin-bottom: 12px; padding: 12px; border-radius: 12px; background: rgba(255, 87, 34, 0.15); border: 1px solid #ff5722; color: #fff;">
-        <h4 style="margin: 0 0 6px;">Колба заполнена! 🧪</h4>
+        <h4 style="margin: 0 0 6px;">Колба заполнена. 🧪</h4>
         <p style="margin: 0 0 8px;">Твой промокод:</p>
         <div id="flask-promo-code" style="font-weight: 700; font-size: 16px; letter-spacing: 1px; margin-bottom: 8px;">BOX</div>
         <button type="button" class="copy" onclick="copyFlaskPromo()" style="margin-top: 0; border-color: #ff5722;">Скопировать промокод</button>
@@ -367,10 +362,10 @@
   const STOCK_KEY = 'snack_shop_stock_v1_' + STOCK_VERSION;
 
   var PROMOCODES = {
-    "START": { type: "percent", value: 5, minSum: 0, onlyBox: false },
-    "ILOVETHEASIANSWEETSSHOP!": { type: "percent", value: 10, minSum: 0, onlyBox: false },
-    "BOX":   { type: "percent", value: 2, minSum: 0, onlyBox: true },
-    "MORE":  { type: "gift",    value: 0,  minSum: 0, onlyBox: false }
+    "START": { type: "percent", value: 4, minSum: 0, onlyBox: false },
+    "ILOVETHEASIANSWEETSSHOP!": { type: "percent", value: 8, minSum: 0, onlyBox: false },
+    "BOX":   { type: "percent", value: 1, minSum: 0, onlyBox: true },
+    "END":   { type: "percent", value: 15, minSum: 0, onlyBox: true },
   };
 
   var currentFilterMode = 'price';
@@ -381,131 +376,143 @@
   var promoCart = { code: "", discount: 0, active: false, isGift: false };
 
   var CATALOG = [
-    {id:8, name:"Хрустящая лапша с соевым мясом (45 г)", cat:"К", type:"Лапша (Готовая)", price:"1,50", qty:1},
-    {id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", cat:"К", type:"Лапша (Готовая)", price:"1,80", qty:4},
-    {id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", cat:"Б", type:"Лапша (Готовая)", price:"1,00", qty:3},
-    {id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", cat:"К", type:"Лапша (Готовая)", price:"1,20", qty:4},
-    {id:18, name:"Хрустящие кубики рамена «Говядина и перец»", cat:"Б", type:"Лапша (Готовая)", price:"1,00", qty:2},
-    {id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", cat:"Б", type:"Лапша (Готовая)", price:"0,60", qty:3},
-    {id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", cat:"Б", type:"Лапша (Готовая)", price:"0,70", qty:4},
-    {id:1, name:"Лапша Master Kong «Классическая»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
-    {id:2, name:"Лапша Master Kong «Острая»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:0},
-    {id:68, name:"Лапша без бульона Baixiang «Острые раки мала»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:2},
-    {id:69, name:"Лапша без бульона JML «Острые раки мала» (106 г)", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:3},
-    {id:70, name:"Лапша без бульона JML «Корейская огненная курица» (110 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:1},
-    {id:71, name:"Лапша без бульона Uni-President «Огненная курица» (98 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:2},
-    {id:72, name:"Рисовая лапша Chen Cun «Кисло-острая говядина» (100 г)", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
-    {id:73, name:"Лапша Kang Shi Fu «Говядина с капустой Лаотань»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
-    {id:74, name:"Лапша Kang Shi Fu «Креветки и морепродукты»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:0},
-    {id:75, name:"Лапша Kang Shi Fu «Курица с грибами шиитаке»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:1},
-    {id:76, name:"Лапша Baixiang «Куриный бульон»", cat:"К", type:"Лапша (Варёная)", price:"2,80", qty:6},
-    {id:77, name:"Лапша без бульона Indomie «Mi Goreng»", cat:"К", type:"Лапша (Варёная)", price:"2,50", qty:7},
-    {id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", cat:"К", type:"Лапша (Варёная)", price:"1,50", qty:8},
-    {id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", cat:"К", type:"Лапша (Варёная)", price:"3,00", qty:9},
-    {id:9, name:"Соевая говядина в соусе Shengye", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:10, name:"Соевое мясо Lezizi «Корейская говядина» (36 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:0},
-    {id:23, name:"Палочка латяо Maila Bang (32 г)", cat:"Б", type:"Соевое мясо", price:"1,00", qty:0},
-    {id:26, name:"Нити латяо Bawangsi «Взрывная острота» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,90", qty:0},
-    {id:28, name:"Палочки латяо Li Xiaopeng", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
-    {id:29, name:"Латяо Weilong «Классический острый» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
-    {id:30, name:"Латяо Weilong «Сычуаньский мала» (24 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:31, name:"Латяо Xiangmei «Кусочки Ласаньсянь»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
-    {id:32, name:"Латяо Xiangmei «Барбекю» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:0},
-    {id:33, name:"Латяо Xiangmei «Ароматный чили» (15 г)", cat:"Б", type:"Соевое мясо", price:"0,40", qty:0},
-    {id:34, name:"Хрустящий конжак «Король Демонов — Огненная курица» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:35, name:"Латяю Xiangmei «Жилки Ласаньсянь» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
-    {id:36, name:"Палочки латяю Xian Ge (30 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
-    {id:37, name:"Латяю «Вкус вонючего тофу» (30 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:39, name:"Плотный тофу в соусе Jinzai (20 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:40, name:"Хрустящие палочки латяю Xian Ge «Сяосяоцуй» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,80", qty:0},
-    {id:41, name:"Латяю Weilong «Инопланетянин» (16 г)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
-    {id:42, name:"Латяю «Король Мала» (18 г)", cat:"Б", type:"Соевое мясо", price:"0,70", qty:0},
-    {id:80, name:"Латяю Weilong «Xiao Huatou»", cat:"Б", type:"Соевое мясо", price:"0,50", qty:0},
-    {id:81, name:"Двойное латяю «Сычуань и Хунань» (2 полоски)", cat:"Б", type:"Соевое мясо", price:"0,60", qty:0},
-    {id:82, name:"Большое двойное латяю «Сычуань и Хунань» (68 г)", cat:"К", type:"Соевое мясо", price:"1,20", qty:0},
-    {id:83, name:"Пластины латяю Shuangzai «Хунаньский вкус» (70 г)", cat:"К", type:"Соевое мясо", price:"1,40", qty:0},
-    {id:5, name:"Чипсы Copico «Солёные» (30 г)", cat:"К", type:"Чипсы", price:"1,80", qty:1},
-    {id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", cat:"К", type:"Чипсы", price:"2,20", qty:1},
-    {id:7, name:"Чипсы Copico «Садовый томат» (30 г)", cat:"К", type:"Чипсы", price:"2,00", qty:1},
-    {id:16, name:"Креветочные чипсы Oishi", cat:"Б", type:"Чипсы", price:"0,80", qty:4},
-    {id:84, name:"Чипсы Dian Er Wa «Сладко-острый» (32 г)", cat:"К", type:"Чипсы", price:"1,10", qty:0},
-    {id:85, name:"Чипсы Dian Er Wa «Острый мала» (32 г)", cat:"К", type:"Чипсы", price:"1,30", qty:1},
-    {id:17, name:"Кукурузные рожки «Говядина в соусе»", cat:"Б", type:"Хрустящие снеки", price:"0,90", qty:1},
-    {id:25, name:"Хрустящая соломка «Мими — Креветка» (20 г)", cat:"Б", type:"Хрустящие снеки", price:"0,70", qty:4},
-    {id:44, name:"Печенье с молочным кремом YG «Ouli Cup»", cat:"Б", type:"Хрустящие снеки", price:"1,00", qty:4},
-    {id:61, name:"Луковые кольца Qinqin (15 г)", cat:"Б", type:"Хрустящие снеки", price:"0,80", qty:1},
-    {id:86, name:"Снеки-рыбки Qinqin «Водоросли нори» (18 г)", cat:"Б", type:"Хрустящие снеки", price:"0,80", qty:2},
-    {id:87, name:"Луковые кольца Oishi «Onion Rings» (30 г)", cat:"К", type:"Хрустящие снеки", price:"1,20", qty:2},
-    {id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", cat:"К", type:"Хрустящие снеки", price:"1,10", qty:2},
-    {id:19, name:"Мармелад Trolli «Бутылочки колы»", cat:"Б", type:"Мармелад", price:"0,60", qty:3},
-    {id:51, name:"Жевательный мармелад «Сладкая кукуруза»", cat:"Б", type:"Мармелад", price:"0,30", qty:2},
-    {id:66, name:"Мармелад на палочке Dr. Bear «Белый персик»", cat:"Б", type:"Мармелад", price:"0,50", qty:2},
-    {id:67, name:"Мармелад на палочке Dr. Bear «Кола»", cat:"Б", type:"Мармелад", price:"0,50", qty:4},
-    {id:99, name:"Мармелад Want Want QQ «Апельсин» (20 г)", cat:"Б", type:"Мармелад", price:"0,70", qty:2},
-    {id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", cat:"Б", type:"Мармелад", price:"0,80", qty:2},
-    {id:101, name:"Мармелад Want Want QQ «Экзотический личи» (20 г)", cat:"Б", type:"Мармелад", price:"1,00", qty:2},
-    {id:102, name:"Мармелад Want Want QQ «Голубика» (20 г)", cat:"Б", type:"Мармелад", price:"0,90", qty:2},
-    {id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", cat:"Б", type:"Мармелад", price:"0,60", qty:18},
-    {id:20, name:"Мармелад Trolli «Кислые червячки»", cat:"Б", type:"Кислый мармелад", price:"0,80", qty:3},
-    {id:24, name:"Кислый мармелад Chupa Chups «Мини-радуга» (3,2 г)", cat:"Б", type:"Кислый мармелад", price:"0,80", qty:7},
-    {id:89, name:"Кислый мармелад Chupa Chups «Радужные ленты» (57,6 г)", cat:"К", type:"Кислый мармелад", price:"3,00", qty:1},
-    {id:90, name:"Кислая лента Chupa Chups «Радуга» (10,5 г)", cat:"Б", type:"Кислый мармелад", price:"0,60", qty:4},
-    {id:91, name:"Кислые трубочки с начинкой Chupa Chups «Mini»", cat:"Б", type:"Кислый мармелад", price:"1,00", qty:2},
-    {id:92, name:"Большой кислый мармелад Chupa Chups «Мини-радуга» (53 г)", cat:"К", type:"Кислый мармелад", price:"2,00", qty:2},
-    {id:45, name:"Желе-стик «Клубника»", cat:"Б", type:"Желе", price:"0,60", qty:1},
-    {id:46, name:"Желе-стик «Зелёное яблоко»", cat:"Б", type:"Желе", price:"0,60", qty:1},
-    {id:48, name:"Конжаковое желе с йогуртом «Клубника»", cat:"Б", type:"Желе", price:"0,70", qty:2},
-    {id:49, name:"Конжаковое желе «Розовая гуава»", cat:"Б", type:"Желе", price:"0,80", qty:2},
-    {id:50, name:"Конжаковое желе с йогуртом «Зелёное яблоко»", cat:"Б", type:"Желе", price:"0,60", qty:1},
-    {id:53, name:"Желе Xizhilang «Персик»", cat:"Б", type:"Желе", price:"0,80", qty:2},
-    {id:54, name:"Желе Xizhilang «Манго и персик»", cat:"Б", type:"Желе", price:"0,60", qty:2},
-    {id:55, name:"Молочное желе Xizhilang «Tapo»", cat:"Б", type:"Желе", price:"0,70", qty:2},
-    {id:121, name:"Питьевое желе Xizhilang Cici «Апельсин» (135 г)", cat:"Б", type:"Желе", price:"1,00", qty:2},
-    {id:122, name:"Питьевое желе Xizhilang Cici «Клубника / Личи» (135 г)", cat:"К", type:"Желе", price:"1,10", qty:1},
-    {id:123, name:"Питьевое желе Xizhilang Cici «Виноград» (135 г)", cat:"К", type:"Желе", price:"1,20", qty:1},
-    {id:124, name:"Десертное желе Xizhilang «Груша и мушмула» (150 г)", cat:"К", type:"Желе", price:"1,40", qty:1},
-    {id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", cat:"К", type:"Желе", price:"1,50", qty:2},
-    {id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:3},
-    {id:52, name:"Пирожное моти «Tapo»", cat:"Б", type:"Моти", price:"0,60", qty:5},
-    {id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", cat:"Б", type:"Моти", price:"0,80", qty:4},
-    {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", cat:"Б", type:"Жевательные резинки", price:"0,90", qty:0},
-    {id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", cat:"К", type:"Жевательные резинки", price:"1,10", qty:1},
-    {id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:16},
-    {id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:15},
-    {id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", cat:"К", type:"Жевательные резинки", price:"2,00", qty:2},
-    {id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", cat:"К", type:"Жевательные резинки", price:"3,00", qty:2},
-    {id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", cat:"К", type:"Жевательные резинки", price:"2,50", qty:2},
-    {id:111, name:"Жвачка Wrigley's Doublemint «Мята» (5 пластинок)", cat:"К", type:"Жевательные резинки", price:"1,20", qty:0},
-    {id:116, name:"Жвачка Big Babol «Клубника»", cat:"Б", type:"Жевательные резинки", price:"0,20", qty:5},
-    {id:117, name:"Жвачка Big Babol «Кола»", cat:"Б", type:"Жевательные резинки", price:"0,15", qty:5},
-    {id:118, name:"Жвачка Big Babol «Арбуз»", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:5},
-    {id:119, name:"Жвачка Big Babol «Виноград»", cat:"Б", type:"Жевательные резинки", price:"0,30", qty:5},
-    {id:120, name:"Жвачка Big Babol «Черника»", cat:"Б", type:"Жевательные резинки", price:"0,20", qty:5},
-    {id:22, name:"Леденец «Кола» со взрывной карамелью (8 г)", cat:"Б", type:"Леденцы", price:"0,80", qty:0},
-    {id:27, name:"Взрывная карамель «Кола» (6 г)", cat:"Б", type:"Леденцы", price:"0,60", qty:3},
-    {id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", cat:"Б", type:"Леденцы", price:"0,60", qty:5},
-    {id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,50", qty:4},
-    {id:106, name:"Леденец Alpenliebe «Клубника со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,50", qty:5},
-    {id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", cat:"Б", type:"Леденцы", price:"0,40", qty:5},
-    {id:21, name:"Шоколадные шарики Mylikes (25 г)", cat:"К", type:"Конфеты", price:"1,10", qty:2},
-    {id:56, name:"Жевательные конфеты Mini Mentos «Neon»", cat:"Б", type:"Конфеты", price:"0,80", qty:2},
-    {id:57, name:"Жевательные конфеты Mini Mentos «Фруктовый микс»", cat:"Б", type:"Конфеты", price:"0,60", qty:3},
-    {id:93, name:"Драже Skittles «Классический фруктовый» (40 г)", cat:"К", type:"Конфеты", price:"2,00", qty:3},
-    {id:94, name:"Драже Skittles «Нежный йогурт» (40 г)", cat:"П", type:"Конфеты", price:"3,00", qty:5},
-    {id:95, name:"Драже Skittles «Кислый микс» (40 г)", cat:"П", type:"Конфеты", price:"3,50", qty:3},
-    {id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", cat:"К", type:"Конфеты", price:"2,00", qty:5},
-    {id:109, name:"Жевательные конфеты Mentos Mini «Кола» (10,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:2},
-    {id:110, name:"Жевательные конфеты Mentos Mini «Виноград» (10,5 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:2},
-    {id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:5},
-    {id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", cat:"Б", type:"Конфеты", price:"0,60", qty:5},
-    {id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:5},
-    {id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", cat:"Б", type:"Конфеты", price:"0,50", qty:5},
-    {id:3, name:"Кунжутный бифштекс (142 г)", cat:"П", type:"Закуски", price:"4,00", qty:1},
-    {id:4, name:"Пряная лепёшка (80 г)", cat:"П", type:"Закуски", price:"3,50", qty:1},
-    {id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", cat:"К", type:"Закуски", price:"1,10", qty:1},
-    {id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", cat:"К", type:"Закуски", price:"1,30", qty:1},
-    {id:38, name:"Пряные кубики «Бразильское барбекю» (22 г)", cat:"Б", type:"Закуски", price:"0,70", qty:2},
-    {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", cat:"Б", price:"0,90", qty:0}
+{id:8, name:"Хрустящая лапша с соевым мясом (45 г)", type:"Лапша (Готовая)", price:"1,50", qty:1},
+{id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", type:"Лапша (Готовая)", price:"1,80", qty:3},
+{id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", type:"Лапша (Готовая)", price:"1,00", qty:3},
+{id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", type:"Лапша (Готовая)", price:"1,20", qty:4},
+{id:18, name:"Хрустящие кубики рамена «Говядина и перец»", type:"Лапша (Готовая)", price:"1,00", qty:1},
+{id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", type:"Лапша (Готовая)", price:"0,60", qty:3},
+{id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", type:"Лапша (Готовая)", price:"0,70", qty:4},
+
+{id:1, name:"Лапша Master Kong «Классическая»", type:"Лапша (Варёная)", price:"2,50", qty:0},
+{id:2, name:"Лапша Master Kong «Острая»", type:"Лапша (Варёная)", price:"2,80", qty:0},
+{id:68, name:"Лапша без бульона Baixiang «Острые раки мала»", type:"Лапша (Варёная)", price:"2,80", qty:1},
+{id:69, name:"Лапша без бульона JML «Острые раки мала» (106 г)", type:"Лапша (Варёная)", price:"2,80", qty:1},
+{id:70, name:"Лапша без бульона JML «Корейская огненная курица» (110 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
+{id:71, name:"Лапша без бульона Uni-President «Огненная курица» (98 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
+{id:72, name:"Рисовая лапша Chen Cun «Кисло-острая говядина» (100 г)", type:"Лапша (Варёная)", price:"2,50", qty:1},
+{id:73, name:"Лапша Kang Shi Fu «Говядина с капустой Лаотань»", type:"Лапша (Варёная)", price:"2,50", qty:1},
+{id:74, name:"Лапша Kang Shi Fu «Креветки и морепродукты»", type:"Лапша (Варёная)", price:"2,50", qty:0},
+{id:75, name:"Лапша Kang Shi Fu «Курица с грибами шиитаке»", type:"Лапша (Варёная)", price:"2,50", qty:0},
+{id:76, name:"Лапша Baixiang «Куриный бульон»", type:"Лапша (Варёная)", price:"2,80", qty:0},
+{id:77, name:"Лапша без бульона Indomie «Mi Goreng»", type:"Лапша (Варёная)", price:"2,50", qty:0},
+{id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", type:"Лапша (Варёная)", price:"1,50", qty:4},
+{id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
+
+{id:9, name:"Соевая говядина в соусе Shengye", type:"Соевое мясо", price:"0,80", qty:0},
+{id:10, name:"Соевое мясо Lezizi «Корейская говядина» (36 г)", type:"Соевое мясо", price:"1,40", qty:0},
+{id:23, name:"Палочка латяо Maila Bang (32 г)", type:"Соевое мясо", price:"1,00", qty:0},
+{id:26, name:"Нити латяо Bawangsi «Взрывная острота» (18 г)", type:"Соевое мясо", price:"0,90", qty:0},
+{id:28, name:"Палочки латяо Li Xiaopeng", type:"Соевое мясо", price:"0,50", qty:0},
+{id:29, name:"Латяо Weilong «Классический острый» (24 г)", type:"Соевое мясо", price:"0,60", qty:0},
+{id:30, name:"Латяо Weilong «Сычуаньский мала» (24 г)", type:"Соевое мясо", price:"0,80", qty:0},
+{id:31, name:"Латяо Xiangmei «Кусочки Ласаньсянь»", type:"Соевое мясо", price:"0,50", qty:0},
+{id:32, name:"Латяо Xiangmei «Барбекю» (15 г)", type:"Соевое мясо", price:"0,40", qty:0},
+{id:33, name:"Латяо Xiangmei «Ароматный чили» (15 г)", type:"Соевое мясо", price:"0,40", qty:0},
+{id:34, name:"Хрустящий конжак «Король Демонов — Огненная курица» (18 г)", type:"Соевое мясо", price:"0,80", qty:0},
+{id:35, name:"Латяю Xiangmei «Жилки Ласаньсянь» (30 г)", type:"Соевое мясо", price:"0,70", qty:0},
+{id:36, name:"Палочки латяю Xian Ge (30 г)", type:"Соевое мясо", price:"0,70", qty:0},
+{id:37, name:"Латяю «Вкус вонючего тофу» (30 г)", type:"Соевое мясо", price:"0,80", qty:0},
+{id:39, name:"Плотный тофу в соусе Jinzai (20 г)", type:"Соевое мясо", price:"0,80", qty:0},
+{id:40, name:"Хрустящие палочки латяю Xian Ge «Сяосяоцуй» (18 г)", type:"Соевое мясо", price:"0,80", qty:0},
+{id:41, name:"Латяю Weilong «Инопланетянин» (16 г)", type:"Соевое мясо", price:"0,60", qty:0},
+{id:42, name:"Латяю «Король Мала» (18 г)", type:"Соевое мясо", price:"0,70", qty:0},
+{id:80, name:"Латяю Weilong «Xiao Huatou»", type:"Соевое мясо", price:"0,50", qty:0},
+{id:81, name:"Двойное латяю «Сычуань и Хунань» (2 полоски)", type:"Соевое мясо", price:"0,60", qty:0},
+{id:82, name:"Большое двойное латяю «Сычуань и Хунань» (68 г)", type:"Соевое мясо", price:"1,20", qty:0},
+{id:83, name:"Пластины латяю Shuangzai «Хунаньский вкус» (70 г)", type:"Соевое мясо", price:"1,40", qty:0},
+{id:3, name:"Кунжутный бифштекс (142 г)", type:"Соевое мясо", price:"4,00", qty:0},
+{id:4, name:"Пряная лепёшка (80 г)", type:"Соевое мясо", price:"3,50", qty:0},
+{id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", type:"Соевое мясо", price:"0,90", qty:0},
+
+{id:5, name:"Чипсы Copico «Солёные» (30 г)", type:"Чипсы", price:"1,80", qty:1},
+{id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", type:"Чипсы", price:"2,20", qty:1},
+{id:7, name:"Чипсы Copico «Садовый томат» (30 г)", type:"Чипсы", price:"2,00", qty:0},
+{id:16, name:"Креветочные чипсы Oishi", type:"Чипсы", price:"0,80", qty:0},
+{id:84, name:"Чипсы Dian Er Wa «Сладко-острый» (32 г)", type:"Чипсы", price:"1,10", qty:0},
+{id:85, name:"Чипсы Dian Er Wa «Острый мала» (32 г)", type:"Чипсы", price:"1,30", qty:0},
+
+{id:17, name:"Кукурузные рожки «Говядина в соусе»", type:"Хрустящие снеки", price:"0,90", qty:0},
+{id:25, name:"Хрустящая соломка «Мими — Креветка» (20 г)", type:"Хрустящие снеки", price:"0,70", qty:0},
+{id:61, name:"Луковые кольца Qinqin (15 г)", type:"Хрустящие снеки", price:"0,80", qty:0},
+{id:86, name:"Снеки-рыбки Qinqin «Водоросли нори» (18 г)", type:"Хрустящие снеки", price:"0,80", qty:1},
+{id:87, name:"Луковые кольца Oishi «Onion Rings» (30 г)", type:"Хрустящие снеки", price:"1,20", qty:0},
+{id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", type:"Хрустящие снеки", price:"1,10", qty:1},
+{id:38, name:"Пряные кубики «Бразильское барбекю» (22 г)", type:"Хрустящие снеки", price:"0,70", qty:0},
+{id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", type:"Хрустящие снеки", price:"1,10", qty:1},
+{id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", type:"Хрустящие снеки", price:"1,30", qty:1},
+
+{id:19, name:"Мармелад Trolli «Бутылочки колы»", type:"Мармелад", price:"0,60", qty:0},
+{id:51, name:"Жевательный мармелад «Сладкая кукуруза»", type:"Мармелад", price:"0,30", qty:0},
+{id:66, name:"Мармелад на палочке Dr. Bear «Белый персик»", type:"Мармелад", price:"0,50", qty:1},
+{id:67, name:"Мармелад на палочке Dr. Bear «Кола»", type:"Мармелад", price:"0,50", qty:3},
+{id:99, name:"Мармелад Want Want QQ «Апельсин» (20 г)", type:"Мармелад", price:"0,70", qty:0},
+{id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", type:"Мармелад", price:"0,80", qty:1},
+{id:101, name:"Мармелад Want Want QQ «Экзотический личи» (20 г)", type:"Мармелад", price:"1,00", qty:0},
+{id:102, name:"Мармелад Want Want QQ «Голубика» (20 г)", type:"Мармелад", price:"0,90", qty:0},
+{id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", type:"Мармелад", price:"0,60", qty:12},
+
+{id:20, name:"Мармелад Trolli «Кислые червячки»", type:"Кислый мармелад", price:"0,80", qty:1},
+{id:24, name:"Кислый мармелад Chupa Chups «Мини-радуга» (3,2 г)", type:"Кислый мармелад", price:"0,80", qty:1},
+{id:89, name:"Кислый мармелад Chupa Chups «Радужные ленты» (57,6 г)", type:"Кислый мармелад", price:"3,00", qty:0},
+{id:90, name:"Кислая лента Chupa Chups «Радуга» (10,5 г)", type:"Кислый мармелад", price:"0,60", qty:2},
+{id:91, name:"Кислые трубочки с начинкой Chupa Chups «Mini»", type:"Кислый мармелад", price:"1,00", qty:0},
+{id:92, name:"Большой кислый мармелад Chupa Chups «Мини-радуга» (53 г)", type:"Кислый мармелад", price:"2,00", qty:1},
+
+{id:45, name:"Желе-стик «Клубника»", type:"Желе", price:"0,60", qty:0},
+{id:46, name:"Желе-стик «Зелёное яблоко»", type:"Желе", price:"0,60", qty:0},
+{id:48, name:"Конжаковое желе с йогуртом «Клубника»", type:"Желе", price:"0,70", qty:1},
+{id:49, name:"Конжаковое желе «Розовая гуава»", type:"Желе", price:"0,80", qty:1},
+{id:50, name:"Конжаковое желе с йогуртом «Зелёное яблоко»", type:"Желе", price:"0,60", qty:0},
+{id:53, name:"Желе Xizhilang «Персик»", type:"Желе", price:"0,80", qty:0},
+{id:54, name:"Желе Xizhilang «Манго и персик»", type:"Желе", price:"0,60", qty:1},
+{id:55, name:"Десертное желе Xizhilang «Tapo»", type:"Желе", price:"0,70", qty:2},
+{id:121, name:"Питьевое желе Xizhilang Cici «Апельсин» (135 г)", type:"Желе", price:"1,00", qty:2},
+{id:122, name:"Питьевое желе Xizhilang Cici «Клубника» (150 г)", type:"Желе", price:"1,50", qty:0},
+{id:123, name:"Питьевое желе Xizhilang Cici «Виноград» (135 г)", type:"Желе", price:"1,20", qty:1},
+{id:124, name:"Десертное желе Xizhilang «Груша и мушмула» (150 г)", type:"Желе", price:"1,40", qty:1},
+{id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", type:"Желе", price:"1,50", qty:2},
+
+
+{id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", type:"Моти", price:"0,80", qty:3},
+{id:52, name:"Пирожное моти «Tapo»", type:"Моти", price:"0,60", qty:3},
+{id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", type:"Моти", price:"0,80", qty:4},
+
+{id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", type:"Жевательные резинки", price:"0,90", qty:0},
+{id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", type:"Жевательные резинки", price:"1,10", qty:0},
+{id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:10},
+{id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:6},
+{id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", type:"Жевательные резинки", price:"2,00", qty:2},
+{id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", type:"Жевательные резинки", price:"3,00", qty:2},
+{id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", type:"Жевательные резинки", price:"2,50", qty:2},
+{id:111, name:"Жвачка Wrigley's Doublemint «Мята» (5 пластинок)", type:"Жевательные резинки", price:"1,20", qty:0},
+{id:116, name:"Жвачка Big Babol «Клубника»", type:"Жевательные резинки", price:"0,20", qty:0},
+{id:117, name:"Жвачка Big Babol «Кола»", type:"Жевательные резинки", price:"0,15", qty:0},
+{id:118, name:"Жвачка Big Babol «Арбуз»", type:"Жевательные резинки", price:"0,30", qty:3},
+{id:119, name:"Жвачка Big Babol «Виноград»", type:"Жевательные резинки", price:"0,30", qty:1},
+{id:120, name:"Жвачка Big Babol «Черника»", type:"Жевательные резинки", price:"0,20", qty:3},
+
+{id:22, name:"Леденец «Кола» со взрывной карамелью (8 г)", type:"Леденцы", price:"0,80", qty:0},
+{id:27, name:"Взрывная карамель «Кола» (6 г)", type:"Леденцы", price:"0,60", qty:0},
+{id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", type:"Леденцы", price:"0,60", qty:3},
+{id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:3},
+{id:106, name:"Леденец Alpenliebe «Клубника со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:4},
+{id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", type:"Леденцы", price:"0,40", qty:2},
+
+{id:21, name:"Шоколадные шарики Mylikes (25 г)", type:"Конфеты", price:"1,10", qty:1},
+{id:44, name:"Печенье с молочным кремом YG «Ouli Cup»", type:"Конфеты", price:"1,00", qty:1},
+{id:56, name:"Жевательные конфеты Mini Mentos «Neon»", type:"Конфеты", price:"0,80", qty:0},
+{id:57, name:"Жевательные конфеты Mini Mentos «Фруктовый микс»", type:"Конфеты", price:"0,60", qty:0},
+{id:93, name:"Драже Skittles «Классический фруктовый» (40 г)", type:"Конфеты", price:"2,00", qty:0},
+{id:94, name:"Драже Skittles «Нежный йогурт» (40 г)", type:"Конфеты", price:"3,00", qty:3},
+{id:95, name:"Драже Skittles «Кислый микс» (40 г)", type:"Конфеты", price:"3,50", qty:0},
+{id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", type:"Конфеты", price:"2,00", qty:2},
+{id:109, name:"Жевательные конфеты Mentos Mini «Кола» (10,5 г)", type:"Конфеты", price:"0,50", qty:0},
+{id:110, name:"Жевательные конфеты Mentos Mini «Виноград» (10,5 г)", type:"Конфеты", price:"0,60", qty:0},
+{id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", type:"Конфеты", price:"0,60", qty:5},
+{id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", type:"Конфеты", price:"0,60", qty:2},
+{id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:2},
+{id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:3},
   ];
 
   function loadStockFromStorage() {
@@ -1283,7 +1290,7 @@
     if (!flaskTimer) {
       flaskTimer = setInterval(() => {
         if (flaskWon) return;
-        const drop = 1.2 + (flaskLevel / 45);
+        const drop = 0.5 + (flaskLevel / 90);
         flaskLevel = Math.max(0, flaskLevel - drop);
         updateFlaskUI();
       }, 50);
@@ -1331,10 +1338,161 @@
   render();
   renderCatalog();
 </script>
- <style>
-  .ad-slot, .ad-banner, .ad-banner img {
+<style>
+  .side-ad-fixed {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 210px;
+    height: 280px;
+    z-index: 90;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+  .side-ad-fixed.left { left: 16px; }
+  .side-ad-fixed.right { right: 16px; }
+  .side-ad-fixed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     border-radius: 0 !important;
   }
+  .top-ad-mobile { display: none; }
+  @media (max-width: 1150px) {
+    .side-ad-fixed { display: none; }
+    .top-ad-mobile {
+      display: flex;
+      gap: 10px;
+      max-width: 680px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+    .top-ad-mobile img {
+      width: 50%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      border-radius: 0 !important;
+      cursor: pointer;
+    }
+  }
 </style>
+<!-- ВОЗВРАТ ПРЯМОУГОЛЬНЫХ БАННЕРОВ -->
+<style>
+  .side-ad-fixed {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 210px;
+    height: 280px;
+    z-index: 90;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+  .side-ad-fixed.left { left: 16px; }
+  .side-ad-fixed.right { right: 16px; }
+  .side-ad-fixed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0 !important;
+  }
+  .top-ad-mobile { display: none; }
+  @media (max-width: 1150px) {
+    .side-ad-fixed { display: none; }
+    .top-ad-mobile {
+      display: flex;
+      gap: 10px;
+      max-width: 680px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+    .top-ad-mobile img {
+      width: 50%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      border-radius: 0 !important;
+      cursor: pointer;
+    }
+  }
+</style>
+
+<div class="side-ad-fixed left" id="pc-ad-left"></div>
+<div class="side-ad-fixed right" id="pc-ad-right"></div>
+
+<script>
+  (function() {
+       const AD_LIST = [
+      { img: "1.WEBP", query: "Свежая мята" },
+      { img: "2.WEBP", query: "Виноградный чай" },
+      { img: "3.WEBP", query: "Таро" },
+      { img: "4.WEBP", query: "Кислый микс" },
+      { img: "5.WEBP", query: "Радужные ленты" },
+      { img: "6.WEBP", query: "Xizhilang Cici" },
+      { img: "7.WEBP", query: "Огненная курица" },
+      { img: "8.WEBP", query: "Большой Бургер" }
+    ];
+
+
+    const headerCard = document.querySelector('.box .card');
+    let mobRow = null;
+    if (headerCard) {
+      mobRow = document.createElement('div');
+      mobRow.className = 'top-ad-mobile';
+      mobRow.innerHTML = '<img id="mob-ad-left" alt=""><img id="mob-ad-right" alt="">';
+      headerCard.insertAdjacentElement('afterend', mobRow);
+    }
+
+    let idx = 0;
+    function updateAds() {
+      const leftItem = AD_LIST[idx % AD_LIST.length];
+      const rightItem = AD_LIST[(idx + 1) % AD_LIST.length];
+
+      const clickAction = (query) => {
+        if (typeof switchTab === 'function') switchTab('menu');
+        const input = document.querySelector('input[type="search"], input[placeholder*="Поиск"], input:not([type="password"])');
+        if (input) {
+          input.value = query;
+          input.dispatchEvent(new Event('input'));
+          input.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      const pcL = document.getElementById('pc-ad-left');
+      const pcR = document.getElementById('pc-ad-right');
+      if (pcL) {
+        pcL.innerHTML = `<img src="${leftItem.img}" alt="">`;
+        pcL.onclick = () => clickAction(leftItem.query);
+      }
+      if (pcR) {
+        pcR.innerHTML = `<img src="${rightItem.img}" alt="">`;
+        pcR.onclick = () => clickAction(rightItem.query);
+      }
+
+      const mobL = document.getElementById('mob-ad-left');
+      const mobR = document.getElementById('mob-ad-right');
+      if (mobL) {
+        mobL.src = leftItem.img;
+        mobL.onclick = () => clickAction(leftItem.query);
+      }
+      if (mobR) {
+        mobR.src = rightItem.img;
+        mobR.onclick = () => clickAction(rightItem.query);
+      }
+
+      idx = (idx + 2) % AD_LIST.length;
+    }
+
+    updateAds();
+    setInterval(updateAds, 10000);
+  })();
+</script>
 </body>
 </html>
