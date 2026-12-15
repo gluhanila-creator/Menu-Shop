@@ -8,9 +8,9 @@
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
-  body { background: #111318; color: #f3f5f8; margin: 0; padding: 16px; padding-bottom: env(safe-area-inset-bottom, 16px); display: flex; justify-content: center; }
-  .box { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
-  .card { background: #1a1e26; border: 1px solid #2e3545; border-radius: 14px; padding: 16px; }
+  body { background: #111318; color: #f3f5f8; margin: 0; padding: 16px; padding-bottom: env(safe-area-inset-bottom, 16px); display: flex; justify-content: center; transition: background 0.4s; }
+  .box { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+  .card { background: #1a1e26; border: 1px solid #2e3545; border-radius: 14px; padding: 16px; transition: background 0.4s, border-color 0.4s; }
   h1 { margin: 0 0 6px; font-size: 22px; text-align: center; }
   p.sub { margin: 0; color: #9aa4b2; font-size: 13px; text-align: center; }
   h3 { margin: 0 0 10px; font-size: 15px; }
@@ -30,7 +30,7 @@
 
   /* Вкладки */
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tab-btn { flex: 1; min-width: 80px; background: #1a1e26; border: 2px solid #2e3545; color: #9aa4b2; border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; transition: all 0.15s; touch-action: manipulation; -webkit-appearance: none; }
+  .tab-btn { flex: 1; min-width: 70px; background: #1a1e26; border: 2px solid #2e3545; color: #9aa4b2; border-radius: 12px; padding: 12px 6px; cursor: pointer; font-size: 13px; font-weight: bold; text-align: center; transition: all 0.15s; touch-action: manipulation; -webkit-appearance: none; position: relative; }
   .tab-btn:hover { border-color: #3b4458; color: #f3f5f8; }
   .tab-btn.active { background: #2f2020; border-color: #ff5e3a; color: #fff; }
   .tab-panel { display: none; flex-direction: column; gap: 14px; }
@@ -109,19 +109,263 @@
   /* Игры */
   .game-win-box { display: none; text-align: center; margin-top: 16px; background: #182e24; border: 2px solid #22c55e; padding: 16px; border-radius: 12px; }
   .game-win-code { font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; background: #1a1e26; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+
+  /* Бейдж корзины на вкладке */
+  .cart-badge {
+    position: absolute; top: -6px; right: -6px;
+    background: #ff5e3a; color: #fff; border-radius: 999px;
+    min-width: 20px; height: 20px; padding: 0 5px;
+    font-size: 11px; font-weight: bold;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .cart-badge.show { display: flex; }
+
+  /* Счётчик выбранных тегов */
+  .tag-counter { font-size: 12px; color: #9aa4b2; margin-top: 8px; }
+
+  /* Отзывы */
+  .reviews-summary {
+    display: flex; align-items: center; gap: 12px;
+    background: #12151b; border: 1px dashed #3b4458;
+    border-radius: 10px; padding: 12px; margin-bottom: 12px;
+  }
+  .reviews-avg { font-size: 32px; font-weight: bold; color: #ff9800; line-height: 1; }
+  .reviews-stars { color: #ffc107; font-size: 16px; letter-spacing: 1px; }
+  .reviews-count { font-size: 12px; color: #9aa4b2; margin-top: 4px; }
+  .review-card {
+    background: #242a36; border: 1px solid #323a4b;
+    border-radius: 10px; padding: 12px; margin-bottom: 8px;
+  }
+  .review-card:last-child { margin-bottom: 0; }
+  .review-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 6px;
+  }
+  .review-author { font-size: 13px; font-weight: bold; color: #f3f5f8; }
+  .review-date { font-size: 11px; color: #9aa4b2; white-space: nowrap; }
+  .review-stars { color: #ffc107; font-size: 13px; letter-spacing: 1px; margin-bottom: 4px; }
+  .review-text { font-size: 13px; color: #cbd5e1; line-height: 1.45; word-break: break-word; }
+  .review-order { font-size: 11px; color: #9aa4b2; margin-top: 6px; }
+  .review-badge {
+    display: inline-block; background: #182e24; color: #86efac;
+    border: 1px solid #22c55e; border-radius: 999px;
+    font-size: 10px; padding: 2px 7px; margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Рейтинг в шапке */
+  .header-rating {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #242a36; border: 1px solid #323a4b;
+    border-radius: 999px; padding: 4px 10px;
+    font-size: 12px; color: #ffc107; margin-top: 8px;
+  }
+  .header-rating .hr-count { color: #9aa4b2; }
+
+  /* Форма отзыва */
+  .review-form { margin-top: 14px; border-top: 1px solid #323a4b; padding-top: 14px; }
+  .review-form h4 { margin: 0 0 8px; font-size: 14px; color: #f3f5f8; }
+  .star-picker { display: flex; gap: 4px; margin-top: 4px; }
+  .star-picker button {
+    background: none; border: none; font-size: 24px; cursor: pointer;
+    color: #4a5568; padding: 0 2px; line-height: 1; touch-action: manipulation;
+    -webkit-appearance: none;
+  }
+  .star-picker button.on { color: #ffc107; }
+  .review-form .row { margin-top: 8px; }
+  .review-form .mini-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .review-form .mini-actions .send,
+  .review-form .mini-actions .copy { margin-top: 0; flex: 1; padding: 11px 10px; font-size: 14px; }
+
+  /* Часто заказывают вместе */
+  .freq-block { margin-top: 14px; border-top: 1px solid #323a4b; padding-top: 14px; }
+  .freq-block h4 { margin: 0 0 8px; font-size: 14px; color: #f3f5f8; }
+  .freq-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a3140; font-size: 13px; }
+  .freq-item:last-child { border-bottom: none; }
+  .freq-item .freq-name { flex: 1; min-width: 0; }
+  .freq-item .freq-price { color: #ff9800; font-weight: bold; white-space: nowrap; font-size: 12px; }
+  .freq-item .freq-add { background: #2f2020; border: 1px solid #ff5e3a; color: #ff5e3a; border-radius: 6px; padding: 5px 9px; font-size: 12px; font-weight: bold; cursor: pointer; touch-action: manipulation; -webkit-appearance: none; }
+  .freq-item .freq-add:hover { background: #ff5e3a; color: #fff; }
+  .freq-item .freq-add:disabled { background: #323a4b; border-color: #323a4b; color: #6b7a8f; }
+
+  /* Баннеры */
+  .side-ad-fixed {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 210px;
+    height: 280px;
+    z-index: 90;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+  .side-ad-fixed.left { left: 16px; }
+  .side-ad-fixed.right { right: 16px; }
+  .side-ad-fixed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0 !important;
+  }
+  .top-ad-mobile { display: none; }
+  @media (max-width: 1150px) {
+    .side-ad-fixed { display: none; }
+    .top-ad-mobile {
+      display: flex;
+      gap: 10px;
+      max-width: 680px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+    .top-ad-mobile img {
+      width: 50%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      object-fit: cover;
+      border-radius: 0 !important;
+      cursor: pointer;
+    }
+  }
+
+  /* === НОВОГОДНЯЯ ТЕМА === */
+  body.newyear {
+    background: linear-gradient(180deg, #0b1e2d 0%, #112b3f 45%, #0b1e2d 100%);
+  }
+  body.newyear .card {
+    background: rgba(20, 40, 58, 0.92);
+    border-color: #24506e;
+  }
+  body.newyear .product-card,
+  body.newyear .review-card,
+  body.newyear .btn-tier,
+  body.newyear .tag,
+  body.newyear input,
+  body.newyear textarea,
+  body.newyear .promo-input,
+  body.newyear .copy,
+  body.newyear .tab-btn,
+  body.newyear .freq-item .freq-add {
+    background: #17324a;
+    border-color: #24506e;
+  }
+  body.newyear .tab-btn.active,
+  body.newyear .btn-tier.active {
+    background: #2a1f3a;
+    border-color: #ff5e3a;
+  }
+  body.newyear .header-rating {
+    background: #17324a;
+    border-color: #24506e;
+  }
+
+  /* Снежинки */
+  .snow-layer {
+    display: none;
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  body.newyear .snow-layer { display: block; }
+  .snow {
+    position: absolute; top: -10px;
+    color: #e8f4ff; opacity: 0.85;
+    font-size: 14px;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 6px rgba(200,230,255,0.6);
+  }
+  @keyframes snowfall {
+    0% { transform: translateY(-10px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* Гирлянда (GIF) */
+  .garland {
+    display: none;
+    position: fixed;
+    top: -0; left: 0; right: 0;
+    height: 56px;
+    z-index: 95;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .garland::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("garland.gif"); /* <-- имя твоего GIF-файла */
+    background-repeat: repeat-x;
+    background-position: top center;
+    background-size: auto 100%;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+  }
+  /* запасной вариант, если GIF не найден */
+  .garland.no-img::before {
+    background-image: none;
+    background: repeating-linear-gradient(90deg,
+      #ff3b3b 0 14px,
+      #ffd23b 14px 28px,
+      #3bff6b 28px 42px,
+      #3b8bff 42px 56px);
+    height: 0px;
+    top: 0;
+  }
+  body.newyear .garland { display: block; }
+
+  /* Переключатель темы */
+  .theme-switch {
+    position: fixed; right: 12px; bottom: 12px; z-index: 120;
+    background: #242a36; border: 1px solid #323a4b; color: #fff;
+    border-radius: 999px; padding: 10px 14px; font-size: 13px; font-weight: bold;
+    cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    touch-action: manipulation; -webkit-appearance: none;
+  }
+  body.newyear .theme-switch { background: #2a1f3a; border-color: #ff5e3a; }
+
+  /* Новогодняя ёлка слева на фоне */
+  .xmas-tree {
+    display: none;
+    position: fixed;
+    left: 24px;
+    bottom: 0;
+    width: 190px;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.45));
+  }
+  body.newyear .xmas-tree { display: block; }
+
+  /* На узких экранах прячем/уменьшаем, чтобы не мешала */
+  @media (max-width: 1150px) {
+    .xmas-tree { display: none !important; }
+  }
+  @media (min-width: 1151px) and (max-width: 1400px) {
+    .xmas-tree { width: 140px; left: 10px; opacity: 0.9; }
+  }
+
 </style>
 </head>
 <body>
+<div class="snow-layer" id="snow-layer"></div>
+<div class="garland" id="garland"></div>
+<img class="xmas-tree" src="tree.gif" alt="" aria-hidden="true">
+
 <div class="box">
   <div class="card">
     <h1>Магазинчик азиатских сладостей</h1>
     <p class="sub">Низкие цены и вкусные позиции • Собираем набор под твой вкус</p>
+    <div style="text-align:center;">
+      <span class="header-rating" id="header-rating" style="display:none;"></span>
+    </div>
   </div>
 
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tabBtnBox" onclick="switchTab('box')">Боксы</button>
-    <button type="button" class="tab-btn" id="tabBtnMenu" onclick="switchTab('menu')">Меню</button>
+    <button type="button" class="tab-btn" id="tabBtnMenu" onclick="switchTab('menu')">Меню<span class="cart-badge" id="menu-cart-badge">0</span></button>
     <button type="button" class="tab-btn" id="tabBtnGames" onclick="switchTab('games')">Игры</button>
+    <button type="button" class="tab-btn" id="tabBtnReviews" onclick="switchTab('reviews')">Отзывы</button>
     <button type="button" class="tab-btn" id="tabBtnInfo" onclick="switchTab('info')">Правила</button>
   </div>
 
@@ -143,7 +387,7 @@
 
     <div class="card">
       <h3>Что положить внутрь?</h3>
-      <div class="tags">
+      <div class="tags" id="box-tags">
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Готовая)</button>
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Варёная)</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Чипсы</button>
@@ -156,6 +400,7 @@
         <button type="button" class="tag" onclick="toggleTag(this)">Леденцы</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Конфеты</button>
       </div>
+      <div class="tag-counter" id="tag-counter"></div>
       <input id="name" placeholder="Твоё имя и фамилия (Например: Саша Лин)" oninput="render()" autocomplete="off">
       <input id="no" placeholder="Чего не надо класть (Например: без острого)" oninput="render()" autocomplete="off">
       <textarea id="note" rows="2" placeholder="Пожелания к боксу" oninput="render()"></textarea>
@@ -203,6 +448,9 @@
       <div class="tags" id="cat-filters-price" style="margin-bottom:12px;">
         <button type="button" class="tag active" onclick="setCatFilter(this, 'ALL')">Все</button>
         <button type="button" class="tag" style="border-color:#ff5e3a; color:#ff9800;" onclick="setFilterMode('one')">🔥 Осталась 1 шт. (<span id="one-left-count">0</span>)</button>
+        <button type="button" class="tag" onclick="setPriceRange(this, 0, 1)">До 1 BYN</button>
+        <button type="button" class="tag" onclick="setPriceRange(this, 1, 2)">1–2 BYN</button>
+        <button type="button" class="tag" onclick="setPriceRange(this, 2, 999)">2+ BYN</button>
       </div>
 
       <div class="tags" id="cat-filters-type" style="margin-bottom:12px; display:none;">
@@ -242,6 +490,12 @@
 
       <div class="rules">
         <b>Правила:</b> Оплата при получении. При неоплате или отказе от заказа имя временно попадает в чёрный список и назначается штраф.
+      </div>
+
+      <!-- Часто заказывают вместе -->
+      <div class="freq-block" id="freq-block" style="display:none;">
+        <h4>Часто заказывают вместе</h4>
+        <div id="freq-list"></div>
       </div>
 
       <a class="send" id="cart-tg" href="#" onclick="submitCartOrder(event)">Отправить заказ в Telegram</a>
@@ -310,6 +564,36 @@
       <button type="button" id="flask-btn" onclick="tapFlask()" style="width: 100%; padding: 14px; border: none; border-radius: 12px; background: #ff5722; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; touch-action: manipulation; user-select: none;">
         Кликать!
       </button>
+      <button type="button" id="flask-reset" onclick="resetFlaskGame()" style="width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #323a4b; border-radius: 12px; background: #242a36; color: #9aa4b2; font-size: 13px; cursor: pointer; touch-action: manipulation; display: none;">
+        Сбросить игру
+      </button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА: ОТЗЫВЫ -->
+  <div class="tab-panel" id="panelReviews">
+    <div class="card">
+      <h3>Отзывы покупателей</h3>
+      <div class="reviews-summary" id="reviews-summary"></div>
+      <div id="reviews-list"></div>
+
+      <!-- Форма отзыва -->
+      <div class="review-form" id="review-form">
+        <h4>Оставить отзыв</h4>
+        <input id="review-name" placeholder="Твоё имя (Например: Саша Л.)" autocomplete="off" oninput="saveReviewDraft()">
+        <div class="star-picker" id="star-picker">
+          <button type="button" data-star="1" onclick="pickStar(1)">★</button>
+          <button type="button" data-star="2" onclick="pickStar(2)">★</button>
+          <button type="button" data-star="3" onclick="pickStar(3)">★</button>
+          <button type="button" data-star="4" onclick="pickStar(4)">★</button>
+          <button type="button" data-star="5" onclick="pickStar(5)">★</button>
+        </div>
+        <textarea id="review-text" rows="3" placeholder="Текст отзыва" oninput="saveReviewDraft()"></textarea>
+        <div class="mini-actions">
+          <a class="send" id="review-tg" href="#" target="_blank" rel="noopener" onclick="clearReviewDraft()">Отправить в Telegram</a>
+          <button type="button" class="copy" onclick="copyReviewText()">Скопировать</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -357,9 +641,16 @@
 
 <div class="toast" id="toast">Скопировано</div>
 
+<div class="side-ad-fixed left" id="pc-ad-left"></div>
+<div class="side-ad-fixed right" id="pc-ad-right"></div>
+
+<button type="button" class="theme-switch" id="theme-switch" onclick="toggleTheme()">🎄 Новогодняя тема</button>
+
 <script>
   const STOCK_VERSION = "v1";
   const STOCK_KEY = 'snack_shop_stock_v1_' + STOCK_VERSION;
+  const REVIEW_DRAFT_KEY = 'snack_shop_review_draft_v1';
+  const THEME_KEY = 'snack_shop_theme_v1';
 
   var PROMOCODES = {
     "START": { type: "percent", value: 4, minSum: 0, onlyBox: false },
@@ -371,23 +662,37 @@
   var currentFilterMode = 'price';
   var currentCat = 'ALL';
   var currentType = 'ALL';
+  var currentPriceRange = null;
   var cart = {};
   var promoBox = { code: "", discount: 0, active: false, isGift: false };
   var promoCart = { code: "", discount: 0, active: false, isGift: false };
 
+  /* === ОТЗЫВЫ ===
+     Добавляй сюда новые отзывы. Поля:
+     name — имя (как показывать),
+     rating — 1..5,
+     date — дата в формате ДД.ММ.ГГГГ,
+     text — текст отзыва,
+     order — что заказывал (необязательно),
+     verified — true/false (бейдж «Проверенный покупатель»)
+  */
+  var REVIEWS = [
+    { name: "Твоё имя и фамилия", rating: 0, date: "Например: 12.03.2026", text: "И твой текст", order: "Твоя позиция", verified: true },
+  ];
+
   var CATALOG = [
 {id:8, name:"Хрустящая лапша с соевым мясом (45 г)", type:"Лапша (Готовая)", price:"1,50", qty:1},
-{id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", type:"Лапша (Готовая)", price:"1,80", qty:3},
-{id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", type:"Лапша (Готовая)", price:"1,00", qty:3},
+{id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", type:"Лапша (Готовая)", price:"1,80", qty:0},
+{id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", type:"Лапша (Готовая)", price:"1,00", qty:2},
 {id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", type:"Лапша (Готовая)", price:"1,20", qty:4},
 {id:18, name:"Хрустящие кубики рамена «Говядина и перец»", type:"Лапша (Готовая)", price:"1,00", qty:1},
-{id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", type:"Лапша (Готовая)", price:"0,60", qty:2},
-{id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", type:"Лапша (Готовая)", price:"0,70", qty:4},
+{id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", type:"Лапша (Готовая)", price:"0,60", qty:3},
+{id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", type:"Лапша (Готовая)", price:"0,70", qty:3},
 
 {id:1, name:"Лапша Master Kong «Классическая»", type:"Лапша (Варёная)", price:"2,50", qty:0},
 {id:2, name:"Лапша Master Kong «Острая»", type:"Лапша (Варёная)", price:"2,80", qty:0},
 {id:68, name:"Лапша без бульона Baixiang «Острые раки мала»", type:"Лапша (Варёная)", price:"2,80", qty:0},
-{id:69, name:"Лапша без бульона JML «Острые раки мала» (106 г)", type:"Лапша (Варёная)", price:"2,80", qty:1},
+{id:69, name:"Лапша без бульона JML «Острые раки мала» (106 г)", type:"Лапша (Варёная)", price:"2,80", qty:0},
 {id:70, name:"Лапша без бульона JML «Корейская огненная курица» (110 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
 {id:71, name:"Лапша без бульона Uni-President «Огненная курица» (98 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
 {id:72, name:"Рисовая лапша Chen Cun «Кисло-острая говядина» (100 г)", type:"Лапша (Варёная)", price:"2,50", qty:0},
@@ -396,7 +701,7 @@
 {id:75, name:"Лапша Kang Shi Fu «Курица с грибами шиитаке»", type:"Лапша (Варёная)", price:"2,50", qty:0},
 {id:76, name:"Лапша Baixiang «Куриный бульон»", type:"Лапша (Варёная)", price:"2,80", qty:0},
 {id:77, name:"Лапша без бульона Indomie «Mi Goreng»", type:"Лапша (Варёная)", price:"2,50", qty:0},
-{id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", type:"Лапша (Варёная)", price:"1,50", qty:3},
+{id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", type:"Лапша (Варёная)", price:"1,50", qty:4},
 {id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
 
 {id:9, name:"Соевая говядина в соусе Shengye", type:"Соевое мясо", price:"0,80", qty:0},
@@ -425,7 +730,7 @@
 {id:4, name:"Пряная лепёшка (80 г)", type:"Соевое мясо", price:"3,50", qty:0},
 {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", type:"Соевое мясо", price:"0,90", qty:0},
 
-{id:5, name:"Чипсы Copico «Солёные» (30 г)", type:"Чипсы", price:"1,80", qty:1},
+{id:5, name:"Чипсы Copico «Солёные» (30 г)", type:"Чипсы", price:"1,80", qty:0},
 {id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", type:"Чипсы", price:"2,20", qty:1},
 {id:7, name:"Чипсы Copico «Садовый томат» (30 г)", type:"Чипсы", price:"2,00", qty:0},
 {id:16, name:"Креветочные чипсы Oishi", type:"Чипсы", price:"0,80", qty:0},
@@ -435,12 +740,12 @@
 {id:17, name:"Кукурузные рожки «Говядина в соусе»", type:"Хрустящие снеки", price:"0,90", qty:0},
 {id:25, name:"Хрустящая соломка «Мими — Креветка» (20 г)", type:"Хрустящие снеки", price:"0,70", qty:0},
 {id:61, name:"Луковые кольца Qinqin (15 г)", type:"Хрустящие снеки", price:"0,80", qty:0},
-{id:86, name:"Снеки-рыбки Qinqin «Водоросли нори» (18 г)", type:"Хрустящие снеки", price:"0,80", qty:1},
+{id:86, name:"Снеки-рыбки Qinqin «Водоросли нори» (18 г)", type:"Хрустящие снеки", price:"0,80", qty:0},
 {id:87, name:"Луковые кольца Oishi «Onion Rings» (30 г)", type:"Хрустящие снеки", price:"1,20", qty:0},
-{id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", type:"Хрустящие снеки", price:"1,10", qty:1},
+{id:88, name:"Рулетики Gouya'er «Pizza Rolls Барбекю» (35 г)", type:"Хрустящие снеки", price:"1,10", qty:0},
 {id:38, name:"Пряные кубики «Бразильское барбекю» (22 г)", type:"Хрустящие снеки", price:"0,70", qty:0},
-{id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", type:"Хрустящие снеки", price:"1,10", qty:1},
-{id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", type:"Хрустящие снеки", price:"1,30", qty:1},
+{id:12, name:"Снеки-осьминожки «Мясо в соусе» (40 г)", type:"Хрустящие снеки", price:"1,10", qty:0},
+{id:13, name:"Снеки-осьминожки «Острая мала» (40 г)", type:"Хрустящие снеки", price:"1,30", qty:0},
 
 {id:19, name:"Мармелад Trolli «Бутылочки колы»", type:"Мармелад", price:"0,60", qty:0},
 {id:51, name:"Жевательный мармелад «Сладкая кукуруза»", type:"Мармелад", price:"0,30", qty:0},
@@ -450,14 +755,14 @@
 {id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", type:"Мармелад", price:"0,80", qty:0},
 {id:101, name:"Мармелад Want Want QQ «Экзотический личи» (20 г)", type:"Мармелад", price:"1,00", qty:0},
 {id:102, name:"Мармелад Want Want QQ «Голубика» (20 г)", type:"Мармелад", price:"0,90", qty:0},
-{id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", type:"Мармелад", price:"0,60", qty:8},
+{id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", type:"Мармелад", price:"0,60", qty:4},
 
-{id:20, name:"Мармелад Trolli «Кислые червячки»", type:"Кислый мармелад", price:"0,80", qty:1},
+{id:20, name:"Мармелад Trolli «Кислые червячки»", type:"Кислый мармелад", price:"0,80", qty:0},
 {id:24, name:"Кислый мармелад Chupa Chups «Мини-радуга» (3,2 г)", type:"Кислый мармелад", price:"0,80", qty:0},
 {id:89, name:"Кислый мармелад Chupa Chups «Радужные ленты» (57,6 г)", type:"Кислый мармелад", price:"3,00", qty:0},
-{id:90, name:"Кислая лента Chupa Chups «Радуга» (32 г)", type:"Кислый мармелад", price:"0,80", qty:1},
+{id:90, name:"Кислая лента Chupa Chups «Радуга» (32 г)", type:"Кислый мармелад", price:"0,80", qty:0},
 {id:91, name:"Кислые трубочки с начинкой Chupa Chups «Mini»", type:"Кислый мармелад", price:"1,00", qty:0},
-{id:92, name:"Большой кислый мармелад Chupa Chups «Мини-радуга» (53 г)", type:"Кислый мармелад", price:"2,00", qty:1},
+{id:92, name:"Большой кислый мармелад Chupa Chups «Мини-радуга» (53 г)", type:"Кислый мармелад", price:"2,00", qty:0},
 
 {id:45, name:"Желе-стик «Клубника»", type:"Желе", price:"0,60", qty:0},
 {id:46, name:"Желе-стик «Зелёное яблоко»", type:"Желе", price:"0,60", qty:0},
@@ -473,44 +778,43 @@
 {id:124, name:"Десертное желе Xizhilang «Груша и мушмула» (150 г)", type:"Желе", price:"1,40", qty:1},
 {id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", type:"Желе", price:"1,50", qty:2},
 
-
-{id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", type:"Моти", price:"0,80", qty:3},
-{id:52, name:"Пирожное моти «Tapo»", type:"Моти", price:"0,60", qty:2},
-{id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", type:"Моти", price:"0,80", qty:4},
+{id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", type:"Моти", price:"0,80", qty:2},
+{id:52, name:"Пирожное моти «Tapo»", type:"Моти", price:"0,60", qty:1},
+{id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", type:"Моти", price:"0,80", qty:3},
 
 {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", type:"Жевательные резинки", price:"0,90", qty:0},
 {id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", type:"Жевательные резинки", price:"1,10", qty:0},
-{id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:9},
-{id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:6},
-{id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", type:"Жевательные резинки", price:"2,00", qty:2},
-{id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", type:"Жевательные резинки", price:"3,00", qty:2},
-{id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", type:"Жевательные резинки", price:"2,50", qty:2},
+{id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:0},
+{id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:0},
+{id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", type:"Жевательные резинки", price:"2,00", qty:1},
+{id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", type:"Жевательные резинки", price:"3,00", qty:1},
+{id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", type:"Жевательные резинки", price:"2,50", qty:1},
 {id:111, name:"Жвачка Wrigley's Doublemint «Мята» (5 пластинок)", type:"Жевательные резинки", price:"1,20", qty:0},
 {id:116, name:"Жвачка Big Babol «Клубника»", type:"Жевательные резинки", price:"0,20", qty:0},
 {id:117, name:"Жвачка Big Babol «Кола»", type:"Жевательные резинки", price:"0,15", qty:0},
-{id:118, name:"Жвачка Big Babol «Арбуз»", type:"Жевательные резинки", price:"0,30", qty:3},
-{id:119, name:"Жвачка Big Babol «Виноград»", type:"Жевательные резинки", price:"0,30", qty:1},
-{id:120, name:"Жвачка Big Babol «Черника»", type:"Жевательные резинки", price:"0,20", qty:3},
+{id:118, name:"Жвачка Big Babol «Арбуз»", type:"Жевательные резинки", price:"0,30", qty:0},
+{id:119, name:"Жвачка Big Babol «Виноград»", type:"Жевательные резинки", price:"0,30", qty:0},
+{id:120, name:"Жвачка Big Babol «Черника»", type:"Жевательные резинки", price:"0,20", qty:0},
 
 {id:22, name:"Леденец «Кола» со взрывной карамелью (8 г)", type:"Леденцы", price:"0,80", qty:0},
 {id:27, name:"Взрывная карамель «Кола» (6 г)", type:"Леденцы", price:"0,60", qty:0},
-{id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", type:"Леденцы", price:"0,60", qty:1},
-{id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:2},
-{id:106, name:"Леденец Alpenliebe «Клубника со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:2},
-{id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", type:"Леденцы", price:"0,40", qty:1},
+{id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", type:"Леденцы", price:"0,60", qty:0},
+{id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:0},
+{id:106, name:"Леденец Alpenliebe «Личи со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:1},
+{id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", type:"Леденцы", price:"0,40", qty:0},
 
 {id:21, name:"Шоколадные шарики Mylikes (25 г)", type:"Конфеты", price:"1,10", qty:0},
 {id:44, name:"Печенье с молочным кремом YG «Ouli Cup»", type:"Конфеты", price:"1,00", qty:0},
 {id:56, name:"Жевательные конфеты Mini Mentos «Neon»", type:"Конфеты", price:"0,80", qty:0},
 {id:57, name:"Жевательные конфеты Mini Mentos «Фруктовый микс»", type:"Конфеты", price:"0,60", qty:0},
 {id:93, name:"Драже Skittles «Классический фруктовый» (40 г)", type:"Конфеты", price:"2,00", qty:0},
-{id:94, name:"Драже Skittles «Нежный йогурт» (40 г)", type:"Конфеты", price:"3,00", qty:2},
+{id:94, name:"Драже Skittles «Нежный йогурт» (40 г)", type:"Конфеты", price:"3,00", qty:0},
 {id:95, name:"Драже Skittles «Кислый микс» (40 г)", type:"Конфеты", price:"3,50", qty:0},
-{id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", type:"Конфеты", price:"2,00", qty:1},
+{id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", type:"Конфеты", price:"2,00", qty:0},
 {id:109, name:"Жевательные конфеты Mentos Mini «Кола» (10,5 г)", type:"Конфеты", price:"0,50", qty:0},
 {id:110, name:"Жевательные конфеты Mentos Mini «Виноград» (10,5 г)", type:"Конфеты", price:"0,60", qty:0},
 {id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", type:"Конфеты", price:"0,60", qty:3},
-{id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", type:"Конфеты", price:"0,60", qty:2},
+{id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", type:"Конфеты", price:"0,60", qty:1},
 {id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:1},
 {id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:1},
   ];
@@ -653,9 +957,11 @@
     msg.textContent = '';
     if (target === 'box') {
       promoBox.active = false;
+      promoBox.discount = 0;
       render();
     } else {
       promoCart.active = false;
+      promoCart.discount = 0;
       renderCart();
     }
   }
@@ -672,11 +978,13 @@
         msg.className = 'promo-msg';
       }
       promoState.active = false;
+      promoState.discount = 0;
       return;
     }
 
     if (!PROMOCODES[code]) {
       promoState.active = false;
+      promoState.discount = 0;
       msg.className = 'promo-msg error';
       msg.textContent = 'Промокод не найден';
       return;
@@ -686,6 +994,7 @@
     
     if (promo.onlyBox && target !== 'box') {
       promoState.active = false;
+      promoState.discount = 0;
       msg.className = 'promo-msg error';
       msg.textContent = 'Этот промокод действует только на бокс-кастомайзер';
       return;
@@ -693,6 +1002,7 @@
     
     if (sum < promo.minSum) {
       promoState.active = false;
+      promoState.discount = 0;
       msg.className = 'promo-msg error';
       msg.textContent = 'Действует от ' + promo.minSum.toFixed(2).replace('.', ',') + ' BYN';
       return;
@@ -731,10 +1041,20 @@
       el.classList.add('active');
     } else {
       currentFilterMode = 'price';
+      currentCat = cat;
+      currentPriceRange = null;
       document.querySelectorAll('#cat-filters-price .tag').forEach(function(b) { b.classList.remove('active'); });
       el.classList.add('active');
-      currentCat = cat;
     }
+    renderCatalog();
+  }
+
+  function setPriceRange(el, min, max) {
+    currentFilterMode = 'price';
+    currentCat = 'ALL';
+    currentPriceRange = { min: min, max: max };
+    document.querySelectorAll('#cat-filters-price .tag').forEach(function(b) { b.classList.remove('active'); });
+    el.classList.add('active');
     renderCatalog();
   }
 
@@ -749,6 +1069,10 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  function getPriceNum(item) {
+    return parseFloat(item.price.replace(',', '.'));
+  }
+
   function renderCatalog() {
     var q = (document.getElementById('menu-search').value || '').toLowerCase().trim();
     var list = document.getElementById('catalog-list');
@@ -756,7 +1080,12 @@
       if (currentFilterMode === 'one') {
         if (item.qty !== 1) return false;
       } else if (currentFilterMode === 'price') {
-        if (currentCat !== 'ALL' && item.cat !== currentCat) return false;
+        if (currentPriceRange) {
+          var p = getPriceNum(item);
+          if (p < currentPriceRange.min || p >= currentPriceRange.max) return false;
+        } else if (currentCat !== 'ALL' && item.cat !== currentCat) {
+          return false;
+        }
       } else if (currentFilterMode === 'type') {
         if (currentType !== 'ALL' && item.type !== currentType) return false;
       }
@@ -794,11 +1123,12 @@
       }
 
       var typeStr = item.type ? item.type : '—';
+      var catStr = item.cat ? ('Кат. ' + item.cat + ' • ') : '';
 
       return '<div class="product-card">' +
         '<div class="product-info">' +
         '<div class="product-name">' + escapeHtml(item.name) + '</div>' +
-        '<div class="product-meta">#' + item.id + ' • <span style="color:#ff9800;">' + typeStr + '</span> • Кат. ' + item.cat + ' • <span style="color:' + qtyColor + '; font-weight: ' + (item.qty === 1 ? 'bold' : 'normal') + ';">' + qtyText + '</span></div>' +
+        '<div class="product-meta">#' + item.id + ' • <span style="color:#ff9800;">' + typeStr + '</span> • ' + catStr + '<span style="color:' + qtyColor + '; font-weight: ' + (item.qty === 1 ? 'bold' : 'normal') + ';">' + qtyText + '</span></div>' +
         btnHtml +
         '</div>' +
         '<div class="product-price">' + item.price + ' BYN</div>' +
@@ -820,10 +1150,58 @@
     updateCartUI();
   }
 
+  function updateCartBadge() {
+    var badge = document.getElementById('menu-cart-badge');
+    if (!badge) return;
+    var count = 0;
+    for (var id in cart) count += cart[id];
+    if (count > 0) {
+      badge.textContent = count;
+      badge.classList.add('show');
+    } else {
+      badge.classList.remove('show');
+    }
+  }
+
+  function renderFreqBlock() {
+    var block = document.getElementById('freq-block');
+    var list = document.getElementById('freq-list');
+    if (!block || !list) return;
+
+    var cartIds = {};
+    for (var id in cart) cartIds[id] = true;
+
+    var candidates = CATALOG.filter(function(item) {
+      return item.qty > 0 && !cartIds[item.id];
+    });
+
+    if (!candidates.length) {
+      block.style.display = 'none';
+      list.innerHTML = '';
+      return;
+    }
+
+    candidates = candidates.slice().sort(function() { return 0.5 - Math.random(); }).slice(0, 3);
+
+    var html = '';
+    for (var i = 0; i < candidates.length; i++) {
+      var item = candidates[i];
+      html += '<div class="freq-item">' +
+        '<span class="freq-name">' + escapeHtml(item.name) + '</span>' +
+        '<span class="freq-price">' + item.price + ' BYN</span>' +
+        '<button type="button" class="freq-add" onclick="addToCart(' + item.id + ')">+</button>' +
+        '</div>';
+    }
+    list.innerHTML = html;
+    block.style.display = 'block';
+  }
+
   function updateCartUI() {
     validatePromo('cart');
     renderCatalog();
     renderCart();
+    updateCartBadge();
+    renderFreqBlock();
     
     var cartBlock = document.getElementById('cart-block');
     if (Object.keys(cart).length > 0) {
@@ -831,6 +1209,7 @@
     } else {
       cartBlock.classList.remove('active');
       promoCart.active = false;
+      promoCart.discount = 0;
       document.getElementById('cart-promo-input').value = '';
       document.getElementById('cart-promo-msg').className = 'promo-msg';
     }
@@ -841,7 +1220,7 @@
     for (var id in cart) {
       var item = CATALOG.find(function(i) { return i.id == id; });
       if (item) {
-        var price = parseFloat(item.price.replace(',', '.'));
+        var price = getPriceNum(item);
         total += price * cart[id];
       }
     }
@@ -870,7 +1249,7 @@
       if (item) {
         html += '<div class="cart-item">' +
           '<span>' + escapeHtml(item.name) + ' <b>× ' + cart[id] + '</b></span>' +
-          '<span style="color:#ff9800; font-weight:bold;">' + (parseFloat(item.price.replace(',', '.')) * cart[id]).toFixed(2).replace('.', ',') + ' BYN</span>' +
+          '<span style="color:#ff9800; font-weight:bold;">' + (getPriceNum(item) * cart[id]).toFixed(2).replace('.', ',') + ' BYN</span>' +
           '</div>';
       }
     }
@@ -939,12 +1318,12 @@
       return;
     }
 
-    var shuffled = availableItems.sort(function() { return 0.5 - Math.random(); });
+    var shuffled = availableItems.slice().sort(function() { return 0.5 - Math.random(); });
     
     while (attempts < maxAttempts) {
       attempts++;
       var item = shuffled[Math.floor(Math.random() * shuffled.length)];
-      var price = parseFloat(item.price.replace(',', '.'));
+      var price = getPriceNum(item);
       
       if (currentSum + price <= budget + 0.0001) {
         var currentQtyInCart = cart[item.id] || 0;
@@ -1018,12 +1397,16 @@
     const isMenu = tab === 'menu';
     const isInfo = tab === 'info';
     const isGames = tab === 'games';
+    const isReviews = tab === 'reviews';
 
     document.getElementById('tabBtnBox').classList.toggle('active', isBox);
     document.getElementById('tabBtnMenu').classList.toggle('active', isMenu);
     document.getElementById('tabBtnInfo').classList.toggle('active', isInfo);
     if(document.getElementById('tabBtnGames')) {
       document.getElementById('tabBtnGames').classList.toggle('active', isGames);
+    }
+    if(document.getElementById('tabBtnReviews')) {
+      document.getElementById('tabBtnReviews').classList.toggle('active', isReviews);
     }
 
     document.getElementById('panelBox').classList.toggle('active', isBox);
@@ -1037,6 +1420,9 @@
     const gamesPanel = document.getElementById('panelGames');
     if (gamesPanel) gamesPanel.classList.toggle('active', isGames);
 
+    const reviewsPanel = document.getElementById('panelReviews');
+    if (reviewsPanel) reviewsPanel.classList.toggle('active', isReviews);
+
     window.scrollTo(0, 0);
   }
 
@@ -1049,8 +1435,17 @@
     render();
   }
 
+  function updateTagCounter() {
+    var counter = document.getElementById('tag-counter');
+    if (!counter) return;
+    var active = document.querySelectorAll('#box-tags .tag.active').length;
+    var total = document.querySelectorAll('#box-tags .tag').length;
+    counter.textContent = 'Выбрано: ' + active + ' из ' + total;
+  }
+
   function toggleTag(el) {
     el.classList.toggle('active');
+    updateTagCounter();
     render();
   }
 
@@ -1070,7 +1465,7 @@
 
   function getText() {
     const items = [];
-    document.querySelectorAll('#panelBox .tag.active').forEach(function(t) { items.push(t.textContent); });
+    document.querySelectorAll('#box-tags .tag.active').forEach(function(t) { items.push(t.textContent); });
     const n = document.getElementById('name').value.trim() || 'Не указано';
     const no = document.getElementById('no').value.trim();
     const note = document.getElementById('note').value.trim();
@@ -1108,6 +1503,7 @@
     }
     
     document.getElementById('tg').href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(txt);
+    updateTagCounter();
   }
 
   function copyOrder() {
@@ -1157,6 +1553,139 @@
     }
     
     document.body.removeChild(ta);
+  }
+
+  // === ОТЗЫВЫ ===
+  function starsString(rating) {
+    var full = Math.round(rating);
+    var s = '';
+    for (var i = 0; i < 5; i++) s += (i < full ? '★' : '☆');
+    return s;
+  }
+
+  function renderHeaderRating() {
+    var el = document.getElementById('header-rating');
+    if (!el) return;
+    if (!REVIEWS.length) { el.style.display = 'none'; return; }
+    var total = 0;
+    for (var i = 0; i < REVIEWS.length; i++) total += Number(REVIEWS[i].rating) || 0;
+    var avg = total / REVIEWS.length;
+    el.innerHTML = '⭐ ' + avg.toFixed(1).replace('.', ',') + ' <span class="hr-count">· ' + REVIEWS.length + ' отзыв(ов)</span>';
+    el.style.display = 'inline-flex';
+  }
+
+  function renderReviews() {
+    var list = document.getElementById('reviews-list');
+    var summary = document.getElementById('reviews-summary');
+    if (!list || !summary) return;
+
+    if (!REVIEWS.length) {
+      summary.innerHTML = '';
+      list.innerHTML = '<div style="text-align:center; padding:16px; color:#9aa4b2; font-size:13px;">Пока нет отзывов</div>';
+      renderHeaderRating();
+      return;
+    }
+
+    var total = 0;
+    for (var i = 0; i < REVIEWS.length; i++) total += Number(REVIEWS[i].rating) || 0;
+    var avg = total / REVIEWS.length;
+
+    summary.innerHTML = '<div class="reviews-avg">' + avg.toFixed(1).replace('.', ',') + '</div>' +
+      '<div>' +
+      '<div class="reviews-stars">' + starsString(avg) + '</div>' +
+      '<div class="reviews-count">' + REVIEWS.length + ' отзыв(ов)</div>' +
+      '</div>';
+
+    var html = '';
+    for (var j = 0; j < REVIEWS.length; j++) {
+      var r = REVIEWS[j];
+      var badge = r.verified ? '<span class="review-badge">Проверенный покупатель</span>' : '';
+      html += '<div class="review-card">' +
+        '<div class="review-head">' +
+        '<span class="review-author">' + escapeHtml(r.name || 'Аноним') + badge + '</span>' +
+        '<span class="review-date">' + escapeHtml(r.date || '') + '</span>' +
+        '</div>' +
+        '<div class="review-stars">' + starsString(Number(r.rating) || 0) + '</div>' +
+        '<div class="review-text">' + escapeHtml(r.text || '') + '</div>' +
+        (r.order ? '<div class="review-order">Заказ: ' + escapeHtml(r.order) + '</div>' : '') +
+        '</div>';
+    }
+    list.innerHTML = html;
+    renderHeaderRating();
+    updateReviewTgLink();
+  }
+
+  // === ФОРМА ОТЗЫВА ===
+  var reviewRating = 0;
+
+  function pickStar(n) {
+    reviewRating = n;
+    var buttons = document.querySelectorAll('#star-picker button');
+    buttons.forEach(function(b) {
+      var v = Number(b.getAttribute('data-star'));
+      b.classList.toggle('on', v <= n);
+    });
+    saveReviewDraft();
+    updateReviewTgLink();
+  }
+
+  function getReviewText() {
+    var name = (document.getElementById('review-name').value || '').trim() || 'Аноним';
+    var text = (document.getElementById('review-text').value || '').trim();
+    return 'Отзыв о магазине азиатских сладостей\nИмя: ' + name + '\nОценка (1-5): ' + (reviewRating || '—') + '\nТекст: ' + (text || '—');
+  }
+
+  function updateReviewTgLink() {
+    var tg = document.getElementById('review-tg');
+    if (!tg) return;
+    tg.href = 'https://t.me/' + TG_USERNAME + '?text=' + encodeURIComponent(getReviewText());
+  }
+
+  function saveReviewDraft() {
+    try {
+      var draft = {
+        name: document.getElementById('review-name').value,
+        rating: reviewRating,
+        text: document.getElementById('review-text').value
+      };
+      localStorage.setItem(REVIEW_DRAFT_KEY, JSON.stringify(draft));
+    } catch (e) {}
+    updateReviewTgLink();
+  }
+
+  function loadReviewDraft() {
+    try {
+      var raw = localStorage.getItem(REVIEW_DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d) return;
+      if (d.name) document.getElementById('review-name').value = d.name;
+      if (d.text) document.getElementById('review-text').value = d.text;
+      if (d.rating) pickStar(Number(d.rating));
+    } catch (e) {}
+  }
+
+  function clearReviewDraft() {
+    try { localStorage.removeItem(REVIEW_DRAFT_KEY); } catch (e) {}
+    // Сбрасываем поля после отправки
+    setTimeout(function() {
+      document.getElementById('review-name').value = '';
+      document.getElementById('review-text').value = '';
+      reviewRating = 0;
+      document.querySelectorAll('#star-picker button').forEach(function(b) { b.classList.remove('on'); });
+      updateReviewTgLink();
+    }, 300);
+  }
+
+  function copyReviewText() {
+    var txt = getReviewText();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast('Текст отзыва скопирован!');
+      }).catch(function() { fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
   }
 
   // === ЛОГИКА ИГР ===
@@ -1302,6 +1831,7 @@
     if (flaskLevel >= 100) {
       flaskWon = true;
       clearInterval(flaskTimer);
+      flaskTimer = null;
       const btn = document.getElementById('flask-btn');
       const res = document.getElementById('flask-result');
       const codeEl = document.getElementById('flask-promo-code');
@@ -1312,6 +1842,8 @@
         btn.disabled = true;
       }
       if (res) res.style.display = "block";
+      const resetBtn = document.getElementById('flask-reset');
+      if (resetBtn) resetBtn.style.display = "block";
     }
   }
 
@@ -1320,6 +1852,26 @@
     const pct = document.getElementById('flask-percent');
     if (fill) fill.style.height = flaskLevel + '%';
     if (pct) pct.textContent = Math.round(flaskLevel) + '%';
+  }
+
+  function resetFlaskGame() {
+    if (flaskTimer) {
+      clearInterval(flaskTimer);
+      flaskTimer = null;
+    }
+    flaskWon = false;
+    flaskLevel = 0;
+    updateFlaskUI();
+    const btn = document.getElementById('flask-btn');
+    const res = document.getElementById('flask-result');
+    if (btn) {
+      btn.textContent = "Кликать!";
+      btn.style.background = "#ff5722";
+      btn.disabled = false;
+    }
+    if (res) res.style.display = "none";
+    const resetBtn = document.getElementById('flask-reset');
+    if (resetBtn) resetBtn.style.display = "none";
   }
 
   function copyFlaskPromo() {
@@ -1334,102 +1886,64 @@
     }
   }
 
+  // === НОВОГОДНЯЯ ТЕМА ===
+  function buildSnow() {
+    var layer = document.getElementById('snow-layer');
+    if (!layer) return;
+    layer.innerHTML = '';
+    var count = 40;
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('div');
+      s.className = 'snow';
+      s.textContent = '❄';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.fontSize = (10 + Math.random() * 14) + 'px';
+      s.style.animationDuration = (6 + Math.random() * 8) + 's';
+      s.style.animationDelay = (Math.random() * 8) + 's';
+      s.style.opacity = (0.5 + Math.random() * 0.5);
+      layer.appendChild(s);
+    }
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'newyear') {
+      document.body.classList.add('newyear');
+      document.getElementById('theme-switch').textContent = '☀️ Обычная тема';
+    } else {
+      document.body.classList.remove('newyear');
+      document.getElementById('theme-switch').textContent = '🎄 Новогодняя тема';
+    }
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    var isNY = document.body.classList.contains('newyear');
+    applyTheme(isNY ? 'default' : 'newyear');
+  }
+
+  function loadTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY);
+      if (t === 'newyear') applyTheme('newyear');
+    } catch (e) {}
+  }
+
   loadStockFromStorage();
+  updateTagCounter();
   render();
   renderCatalog();
+  updateCartBadge();
+  renderReviews();
+  renderFreqBlock();
+  loadReviewDraft();
+  buildSnow();
+  loadTheme();
+  updateReviewTgLink();
 </script>
-<style>
-  .side-ad-fixed {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 210px;
-    height: 280px;
-    z-index: 90;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-    border-radius: 0 !important;
-    overflow: hidden;
-  }
-  .side-ad-fixed.left { left: 16px; }
-  .side-ad-fixed.right { right: 16px; }
-  .side-ad-fixed img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 0 !important;
-  }
-  .top-ad-mobile { display: none; }
-  @media (max-width: 1150px) {
-    .side-ad-fixed { display: none; }
-    .top-ad-mobile {
-      display: flex;
-      gap: 10px;
-      max-width: 680px;
-      margin: 12px auto;
-      padding: 0 12px;
-    }
-    .top-ad-mobile img {
-      width: 50%;
-      aspect-ratio: 3 / 4;
-      height: auto;
-      object-fit: cover;
-      border-radius: 0 !important;
-      cursor: pointer;
-    }
-  }
-</style>
-<!-- ВОЗВРАТ ПРЯМОУГОЛЬНЫХ БАННЕРОВ -->
-<style>
-  .side-ad-fixed {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 210px;
-    height: 280px;
-    z-index: 90;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-    border-radius: 0 !important;
-    overflow: hidden;
-  }
-  .side-ad-fixed.left { left: 16px; }
-  .side-ad-fixed.right { right: 16px; }
-  .side-ad-fixed img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 0 !important;
-  }
-  .top-ad-mobile { display: none; }
-  @media (max-width: 1150px) {
-    .side-ad-fixed { display: none; }
-    .top-ad-mobile {
-      display: flex;
-      gap: 10px;
-      max-width: 680px;
-      margin: 12px auto;
-      padding: 0 12px;
-    }
-    .top-ad-mobile img {
-      width: 50%;
-      aspect-ratio: 3 / 4;
-      height: auto;
-      object-fit: cover;
-      border-radius: 0 !important;
-      cursor: pointer;
-    }
-  }
-</style>
-
-<div class="side-ad-fixed left" id="pc-ad-left"></div>
-<div class="side-ad-fixed right" id="pc-ad-right"></div>
 
 <script>
   (function() {
-       const AD_LIST = [
+    const AD_LIST = [
       { img: "1.WEBP", query: "Свежая мята" },
       { img: "2.WEBP", query: "Виноградный чай" },
       { img: "3.WEBP", query: "Таро" },
@@ -1439,7 +1953,6 @@
       { img: "7.WEBP", query: "Огненная курица" },
       { img: "8.WEBP", query: "Большой Бургер" }
     ];
-
 
     const headerCard = document.querySelector('.box .card');
     let mobRow = null;
@@ -1457,7 +1970,7 @@
 
       const clickAction = (query) => {
         if (typeof switchTab === 'function') switchTab('menu');
-        const input = document.querySelector('input[type="search"], input[placeholder*="Поиск"], input:not([type="password"])');
+        const input = document.getElementById('menu-search');
         if (input) {
           input.value = query;
           input.dispatchEvent(new Event('input'));
@@ -1493,6 +2006,17 @@
     updateAds();
     setInterval(updateAds, 10000);
   })();
+
+  // Проверяем, загрузился ли GIF гирлянды, иначе включаем запасную полоску
+  (function() {
+    var g = document.getElementById('garland');
+    if (!g) return;
+    var test = new Image();
+    test.onload = function() { g.classList.remove('no-img'); };
+    test.onerror = function() { g.classList.add('no-img'); };
+    test.src = 'garland.gif';
+  })();
+
 </script>
 </body>
 </html>
