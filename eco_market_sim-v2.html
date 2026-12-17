@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ЭКО-МАРКЕТ v2 // СИМУЛЯТОР ПРОДАВЦА</title>
+<style>
+  :root {
+    --bg: #0f1712;
+    --panel: #18261e;
+    --panel-light: #22352a;
+    --accent: #3ddc84;
+    --gold: #ffd166;
+    --blue: #4cc9f0;
+    --danger: #ef476f;
+    --purple: #c77dff;
+    --text: #eef7f1;
+    --muted: #8fa899;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 500px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 72px;
+  }
+  .topbar {
+    background: var(--panel);
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--panel-light);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 5px;
+  }
+  .stat-pill {
+    background: var(--bg);
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid var(--panel-light);
+  }
+  .sign-btn {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+  }
+  .sign-open { background: rgba(61, 220, 132, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+  .sign-closed { background: rgba(239, 71, 111, 0.25); color: var(--danger); border: 1px solid var(--danger); }
+  .btn-icon {
+    background: var(--panel-light);
+    border: none;
+    color: var(--text);
+    padding: 5px 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .ticker {
+    background: #131e17;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--accent);
+    text-align: center;
+    border-bottom: 1px solid var(--panel-light);
+    font-weight: 600;
+  }
+  .section { display: none; padding: 10px; flex: 1; flex-direction: column; gap: 10px; }
+  .section.active { display: flex; }
+
+  .quick-bar { display: flex; gap: 6px; }
+  .quick-btn {
+    flex: 1;
+    background: var(--panel-light);
+    border: 1px solid #355241;
+    color: var(--text);
+    padding: 7px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Витрина */
+  .shelves-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .shelf-card {
+    background: var(--panel);
+    border: 2px solid var(--panel-light);
+    border-radius: 13px;
+    padding: 7px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+  .shelf-card.locked { opacity: 0.75; border-style: dashed; }
+  .shelf-card.empty { border-color: #2f4739; }
+  .shelf-emoji { font-size: 26px; margin: 2px 0; }
+  .shelf-name { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.1; }
+  .shelf-stock { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .shelf-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 4px;
+    width: 100%;
+  }
+  .price-btn {
+    background: var(--panel-light);
+    border: none;
+    color: var(--text);
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .price-tag { font-size: 11px; font-weight: 800; color: var(--gold); min-width: 36px; }
+  .demand-badge {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 5px;
+  }
+  .demand-high { background: rgba(61, 220, 132, 0.2); color: var(--accent); }
+  .demand-norm { background: rgba(255, 209, 102, 0.2); color: var(--gold); }
+  .demand-low { background: rgba(239, 71, 111, 0.2); color: var(--danger); }
+
+  /* Покупатели */
+  .customers-box {
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 10px;
+    border: 1px solid var(--panel-light);
+  }
+  .box-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .customer-list { display: flex; flex-direction: column; gap: 7px; }
+  .customer-card {
+    background: var(--bg);
+    border: 1px solid var(--panel-light);
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .customer-card.vip { border-color: var(--gold); background: rgba(255, 209, 102, 0.06); }
+  .customer-card.inspector { border-color: var(--blue); background: rgba(76, 201, 240, 0.08); }
+  .cust-info { display: flex; align-items: center; gap: 8px; }
+  .cust-avatar { font-size: 25px; }
+  .cust-text { font-size: 12px; }
+  .cust-want { font-weight: 700; color: var(--text); }
+  .cust-offer { font-size: 11px; color: var(--gold); font-weight: 700; }
+  .cust-timer {
+    height: 4px;
+    background: var(--panel-light);
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+    width: 85px;
+  }
+  .cust-timer-fill { height: 100%; background: var(--accent); transition: width 0.2s linear; }
+  .sell-btn {
+    background: var(--accent);
+    color: #071a0e;
+    border: none;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .sell-btn:disabled { background: var(--panel-light); color: var(--muted); cursor: not-allowed; }
+
+  /* Списки */
+  .item-row {
+    background: var(--panel);
+    border: 1px solid var(--panel-light);
+    border-radius: 13px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .item-left { display: flex; align-items: center; gap: 9px; }
+  .item-icon { font-size: 26px; }
+  .item-title { font-size: 13px; font-weight: 800; }
+  .item-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .buy-actions { display: flex; gap: 5px; }
+  .btn-buy {
+    background: var(--panel-light);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 6px 8px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-buy:disabled { border-color: #2c3e33; color: var(--muted); opacity: 0.55; }
+
+  .navbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    background: var(--panel);
+    border-top: 2px solid var(--panel-light);
+    display: flex;
+    justify-content: space-around;
+    padding: 7px 2px;
+    z-index: 30;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 9px;
+  }
+  .nav-btn.active { color: var(--accent); background: rgba(61, 220, 132, 0.12); }
+  .nav-btn span:first-child { font-size: 17px; }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--panel);
+    border: 2px solid var(--panel-light);
+    border-radius: 16px;
+    padding: 15px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  textarea {
+    width: 100%;
+    height: 85px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--panel-light);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 11px;
+    resize: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="stat-pill" style="color:var(--gold)">🪙 <span id="ui-money">150</span></div>
+  <div class="stat-pill" style="color:var(--blue)">⭐ <span id="ui-lvl">1</span> (<span id="ui-xp">0</span>/<span id="ui-nextxp">50</span>)</div>
+  <div class="stat-pill" style="color:var(--accent)">🔥 <span id="ui-rep">100%</span></div>
+  <button id="sign-toggle" class="sign-btn sign-open" onclick="toggleShopOpen()">🟢 ОТКРЫТО</button>
+  <button class="btn-icon" onclick="openSaveModal()">💾</button>
+</div>
+
+<div class="ticker" id="ui-ticker">Магазин открыт! Нажми на вывеску «ОТКРЫТО», чтобы закрыться на закупку.</div>
+
+<!-- 1. ЗАЛ -->
+<div class="section active" id="tab-shop">
+  <div class="quick-bar">
+    <button class="quick-btn" onclick="restockAllShelves()">📦 Пополнить полки</button>
+    <button class="quick-btn" onclick="inviteCustomer()">📣 Зазвать клиента</button>
+    <button class="quick-btn" onclick="cleanShop()">🧹 Уборка (<span id="clean-bonus">чисто</span>)</button>
+  </div>
+
+  <div class="shelves-grid" id="shelves-container"></div>
+
+  <div class="customers-box">
+    <div class="box-title">
+      <span>🧍 Очередь (<span id="cust-count">0</span>/<span id="cust-max">3</span>)</span>
+      <span id="cashier-status" style="color:var(--accent)">Ручная касса</span>
+    </div>
+    <div class="customer-list" id="customers-container"></div>
+  </div>
+</div>
+
+<!-- 2. ЗАКУПКА -->
+<div class="section" id="tab-market">
+  <div class="box-title">
+    <span>🚚 Оптовая база <span id="sale-badge" style="color:var(--accent)"></span></span>
+    <span style="color:var(--gold)">Склад: <span id="warehouse-total">0</span> шт.</span>
+  </div>
+  <div id="market-container" style="display:flex;flex-direction:column;gap:7px;"></div>
+</div>
+
+<!-- 3. ФАСОВКА (ЭКО-НАБОРЫ) -->
+<div class="section" id="tab-craft">
+  <div class="box-title">
+    <span>🎁 Фасовочный стол (подарочные Эко-Наборы)</span>
+  </div>
+  <div style="font-size:11px;color:var(--muted);margin-top:-6px;">Собирай наборы из товаров со склада и продавай их в 2 раза дороже через витрину!</div>
+  <div id="craft-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+
+<!-- 4. ЗАКАЗЫ РЕСТОРАНОВ -->
+<div class="section" id="tab-orders">
+  <div class="box-title">
+    <span>📋 Оптовые контракты (отгрузка со склада)</span>
+    <button class="btn-buy" onclick="refreshContracts()">🔄 Обновить</button>
+  </div>
+  <div id="orders-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+
+<!-- 5. ПРОКАЧКА -->
+<div class="section" id="tab-upgrades">
+  <div class="box-title"><span>🛠 Улучшения и персонал</span></div>
+  <div id="upgrades-container" style="display:flex;flex-direction:column;gap:7px;"></div>
+</div>
+
+<div class="navbar">
+  <button class="nav-btn active" onclick="switchTab('shop', this)"><span>🏪</span><span>Зал</span></button>
+  <button class="nav-btn" onclick="switchTab('market', this)"><span>🚚</span><span>Закупка</span></button>
+  <button class="nav-btn" onclick="switchTab('craft', this)"><span>🎁</span><span>Наборы</span></button>
+  <button class="nav-btn" onclick="switchTab('orders', this)"><span>📋</span><span>Заказы</span></button>
+  <button class="nav-btn" onclick="switchTab('upgrades', this)"><span>🛠</span><span>Прокачка</span></button>
+</div>
+
+<div class="modal" id="save-modal">
+  <div class="modal-box">
+    <div style="font-weight:800;font-size:15px;">💾 Сохранение и перенос</div>
+    <div style="font-size:11px;color:var(--muted);">Вставь свой код сохранения из прошлой версии — он подхватится автоматически!</div>
+    <textarea id="save-code-box" readonly></textarea>
+    <div style="display:flex;gap:8px;">
+      <button class="sell-btn" style="flex:1" onclick="copySave()">📋 Скопировать</button>
+      <button class="quick-btn" style="flex:1" onclick="importSave()">📥 Загрузить код</button>
+    </div>
+    <textarea id="load-code-box" placeholder="Вставь сюда код сохранения (из v1 или v2)..."></textarea>
+    <button class="btn-icon" onclick="closeSaveModal()">Закрыть</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  { id: 'apple', name: 'Ферм. яблоки', emoji: '🍎', baseCost: 10, recPrice: 18, unlockLvl: 1, isCraft: false },
+  { id: 'berries', name: 'Лесные ягоды', emoji: '🍓', baseCost: 22, recPrice: 38, unlockLvl: 2, isCraft: false },
+  { id: 'honey', name: 'Липовый мёд', emoji: '🍯', baseCost: 45, recPrice: 78, unlockLvl: 4, isCraft: false },
+  { id: 'juice', name: 'Фреш-смузи', emoji: '🧃', baseCost: 85, recPrice: 145, unlockLvl: 7, isCraft: false },
+  { id: 'cheese', name: 'Эко-сыр', emoji: '🧀', baseCost: 160, recPrice: 270, unlockLvl: 11, isCraft: false },
+  { id: 'mango', name: 'Спелое манго', emoji: '🥭', baseCost: 310, recPrice: 520, unlockLvl: 16, isCraft: false },
+  { id: 'truffle', name: 'Чёрный трюфель', emoji: '🍄', baseCost: 650, recPrice: 1100, unlockLvl: 22, isCraft: false },
+  { id: 'elixir', name: 'Золотой нектар', emoji: '🏺', baseCost: 1400, recPrice: 2400, unlockLvl: 30, isCraft: false },
+  { id: 'orchid', name: 'Радужный чай', emoji: '🌺', baseCost: 3200, recPrice: 5500, unlockLvl: 40, isCraft: false },
+  // Крафтовые наборы
+  { id: 'box_berry', name: 'Ягодный микс', emoji: '🧺', baseCost: 0, recPrice: 165, unlockLvl: 3, isCraft: true, recipe: { apple: 2, berries: 2 } },
+  { id: 'box_breakfast', name: 'Эко-завтрак', emoji: '🎁', baseCost: 0, recPrice: 540, unlockLvl: 8, isCraft: true, recipe: { honey: 2, cheese: 1, juice: 1 } },
+  { id: 'box_royal', name: 'Царская корзина', emoji: '👑', baseCost: 0, recPrice: 4400, unlockLvl: 25, isCraft: true, recipe: { mango: 2, truffle: 1, elixir: 1 } }
+];
+
+const AVATARS = ['🧑', '👩', '🧔', '👵', '👱‍♀️', '🧑‍🎓', '👨‍🍳', '👩‍💼', '🏃'];
+
+let state = {
+  isOpen: true,
+  dirt: 0,
+  wholesaleSaleId: null,
+  money: 150,
+  xp: 0,
+  level: 1,
+  rep: 100,
+  warehouse: { apple: 6, berries: 0, honey: 0, juice: 0, cheese: 0, mango: 0, truffle: 0, elixir: 0, orchid: 0, box_berry: 0, box_breakfast: 0, box_royal: 0 },
+  shelves: [
+    { id: 0, unlocked: true, cost: 0, prodId: 'apple', stock: 4, price: 18 },
+    { id: 1, unlocked: true, cost: 0, prodId: null, stock: 0, price: 0 },
+    { id: 2, unlocked: false, cost: 250, prodId: null, stock: 0, price: 0 },
+    { id: 3, unlocked: false, cost: 700, prodId: null, stock: 0, price: 0 },
+    { id: 4, unlocked: false, cost: 1800, prodId: null, stock: 0, price: 0 },
+    { id: 5, unlocked: false, cost: 4500, prodId: null, stock: 0, price: 0 },
+    { id: 6, unlocked: false, cost: 11000, prodId: null, stock: 0, price: 0 },
+    { id: 7, unlocked: false, cost: 28000, prodId: null, stock: 0, price: 0 },
+    { id: 8, unlocked: false, cost: 70000, prodId: null, stock: 0, price: 0 },
+    { id: 9, unlocked: false, cost: 150000, prodId: null, stock: 0, price: 0 },
+    { id: 10, unlocked: false, cost: 320000, prodId: null, stock: 0, price: 0 },
+    { id: 11, unlocked: false, cost: 750000, prodId: null, stock: 0, price: 0 }
+  ],
+  upgrades: {
+    shelfCap: 0,
+    cashier: 0,
+    merchandiser: 0,
+    ads: 0,
+    discount: 0,
+    vipChance: 0
+  },
+  customers: [],
+  contracts: [],
+  trendId: 'apple',
+  trendTimer: 50
+};
+
+const UPGRADE_DEFS = [
+  { key: 'shelfCap', name: 'Глубокие витрины', icon: '🗄', baseCost: 180, mult: 2.1, max: 12, desc: '+5 мест на каждой полке' },
+  { key: 'ads', name: 'Яркая вывеска', icon: '📢', baseCost: 220, mult: 2.2, max: 10, desc: 'Покупатели приходят быстрее и чаще' },
+  { key: 'discount', name: 'Оптовый договор', icon: '🤝', baseCost: 350, mult: 2.3, max: 10, desc: 'Скидка 4% на закупку товаров за ур.' },
+  { key: 'vipChance', name: 'Премиум-интерьер', icon: '✨', baseCost: 600, mult: 2.4, max: 8, desc: 'Чаще приходят VIP-гости (оплата x2!)' },
+  { key: 'cashier', name: 'Робот-кассир', icon: '🤖', baseCost: 800, mult: 2.5, max: 6, desc: 'Сам обслуживает очередь на кассе' },
+  { key: 'merchandiser', name: 'Мерчендайзер', icon: '📦', baseCost: 1200, mult: 2.6, max: 6, desc: 'Сам пополняет пустые полки со склада' }
+];
+
+function getNextXp() { return Math.floor(50 * Math.pow(1.22, state.level - 1)); }
+function getShelfMax() { return 10 + state.upgrades.shelfCap * 5; }
+function getMaxCustomers() { return 3 + Math.floor(state.upgrades.ads / 2); }
+
+function getWholesalePrice(prod) {
+  const disc = Math.min(0.45, state.upgrades.discount * 0.04);
+  const saleMult = prod.id === state.wholesaleSaleId ? 0.7 : 1;
+  return Math.max(1, Math.round(prod.baseCost * (1 - disc) * saleMult));
+}
+
+function addXp(amount) {
+  state.xp += amount;
+  while (state.xp >= getNextXp()) {
+    state.xp -= getNextXp();
+    state.level++;
+    showTicker(`🎉 Новый уровень ${state.level}! Проверь новые товары и рецепты.`);
+  }
+}
+
+function showTicker(msg) {
+  document.getElementById('ui-ticker').textContent = msg;
+}
+
+function toggleShopOpen() {
+  state.isOpen = !state.isOpen;
+  if (!state.isOpen) {
+    state.customers = [];
+    showTicker('🔴 МАГАЗИН ЗАКРЫТ. Клиенты не идут — можно спокойно закупиться и расставить цены.');
+  } else {
+    showTicker('🟢 МАГАЗИН ОТКРЫТ! Покупатели снова заходят в торговый зал.');
+  }
+  renderTop();
+  renderCustomers();
+}
+
+function cleanShop() {
+  if (state.dirt <= 0) {
+    showTicker('✨ В зале уже идеальная чистота!');
+    return;
+  }
+  const bonus = state.dirt * 3;
+  state.dirt = 0;
+  state.rep = Math.min(100, state.rep + 2);
+  addXp(bonus);
+  showTicker(`🧹 Зал вымыт до блеска! +${bonus} XP и рост репутации.`);
+  renderAll();
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+  renderAll();
+}
+
+function unlockShelf(idx) {
+  const s = state.shelves[idx];
+  if (s.unlocked || state.money < s.cost) return;
+  state.money -= s.cost;
+  s.unlocked = true;
+  showTicker(`✅ Открыта новая витрина #${idx + 1}!`);
+  renderAll();
+}
+
+function cycleShelfProduct(idx) {
+  const s = state.shelves[idx];
+  if (!s.unlocked) return unlockShelf(idx);
+  const available = PRODUCTS.filter(p => p.unlockLvl <= state.level);
+  if (s.stock > 0 && s.prodId) {
+    state.warehouse[s.prodId] = (state.warehouse[s.prodId] || 0) + s.stock;
+    s.stock = 0;
+  }
+  const curIdx = available.findIndex(p => p.id === s.prodId);
+  const nextProd = available[(curIdx + 1) % available.length];
+  s.prodId = nextProd.id;
+  s.price = nextProd.recPrice;
+  fillShelf(idx);
+  renderAll();
+}
+
+function fillShelf(idx) {
+  const s = state.shelves[idx];
+  if (!s.unlocked || !s.prodId) return;
+  const max = getShelfMax();
+  const need = max - s.stock;
+  const inWh = state.warehouse[s.prodId] || 0;
+  if (need > 0 && inWh > 0) {
+    const take = Math.min(need, inWh);
+    state.warehouse[s.prodId] -= take;
+    s.stock += take;
+  }
+}
+
+function restockAllShelves() {
+  let moved = 0;
+  state.shelves.forEach((s, i) => {
+    const before = s.stock;
+    fillShelf(i);
+    moved += (s.stock - before);
+  });
+  showTicker(moved > 0 ? `📦 Выставлено на полки: ${moved} шт.` : 'На складе пусто или полки уже полные.');
+  renderAll();
+}
+
+function changePrice(idx, delta, e) {
+  e.stopPropagation();
+  const s = state.shelves[idx];
+  if (!s.prodId) return;
+  const prod = PRODUCTS.find(p => p.id === s.prodId);
+  const step = Math.max(1, Math.round(prod.recPrice * 0.1));
+  s.price = Math.max(1, s.price + delta * step);
+  renderShelves();
+}
+
+function getDemandInfo(shelf) {
+  if (!shelf.prodId) return { label: '', cls: '', mult: 1 };
+  const prod = PRODUCTS.find(p => p.id === shelf.prodId);
+  const ratio = shelf.price / prod.recPrice;
+  const isTrend = prod.id === state.trendId;
+  if (ratio <= 0.9 || (isTrend && ratio <= 1.25)) return { label: 'ХИТ 🔥', cls: 'demand-high', mult: 1.5 };
+  if (ratio <= 1.2) return { label: 'НОРМ', cls: 'demand-norm', mult: 1.0 };
+  if (ratio <= 1.5) return { label: 'ДОРОГО', cls: 'demand-low', mult: 0.5 };
+  return { label: 'ГРАБЁЖ', cls: 'demand-low', mult: 0.15 };
+}
+
+function spawnCustomer(forced = false) {
+  if (!state.isOpen) return;
+  if (state.customers.length >= getMaxCustomers()) return;
+  const activeShelves = state.shelves.filter(s => s.unlocked && s.prodId && s.stock > 0);
+  if (activeShelves.length === 0) return;
+
+  let pool = [];
+  activeShelves.forEach(s => {
+    const d = getDemandInfo(s);
+    const weight = Math.max(1, Math.round(d.mult * 10));
+    for (let i = 0; i < weight; i++) pool.push(s);
+  });
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const prod = PRODUCTS.find(p => p.id === chosen.prodId);
+  const maxQty = Math.min(chosen.stock, 1 + Math.floor(Math.random() * 3));
+  const isTrend = prod.id === state.trendId;
+
+  // Типы покупателей: normal, vip (x2 оплата), inspector (проверка чистоты и репутации)
+  let type = 'normal';
+  const roll = Math.random();
+  const vipProb = 0.08 + state.upgrades.vipChance * 0.03;
+  if (roll < vipProb) type = 'vip';
+  else if (roll < vipProb + 0.07 && state.level >= 3) type = 'inspector';
+
+  state.customers.push({
+    id: Date.now() + Math.random(),
+    type: type,
+    avatar: type === 'vip' ? '🤵' : (type === 'inspector' ? '🕵️' : AVATARS[Math.floor(Math.random() * AVATARS.length)]),
+    shelfId: chosen.id,
+    prodId: prod.id,
+    qty: type === 'inspector' ? 1 : maxQty,
+    unitPrice: chosen.price,
+    isTrend: isTrend,
+    patience: 100
+  });
+  if (forced) renderCustomers();
+}
+
+function inviteCustomer() {
+  if (!state.isOpen) {
+    showTicker('🔴 Магазин закрыт! Открой вывеску вверху, чтобы зазывать клиентов.');
+    return;
+  }
+  if (state.customers.length >= getMaxCustomers()) {
+    showTicker('Очередь уже заполнена!');
+    return;
+  }
+  const active = state.shelves.filter(s => s.unlocked && s.prodId && s.stock > 0);
+  if (active.length === 0) {
+    showTicker('Сначала закупи товар на Базе и выложи на полку!');
+    return;
+  }
+  spawnCustomer(true);
+}
+
+function serveCustomer(custId) {
+  const idx = state.customers.findIndex(c => c.id === custId);
+  if (idx === -1) return;
+  const c = state.customers[idx];
+  const shelf = state.shelves[c.shelfId];
+
+  if (!shelf || shelf.prodId !== c.prodId || shelf.stock < c.qty) {
+    showTicker('❌ Не хватает товара на полке! Пополни витрину со склада.');
+    return;
+  }
+
+  shelf.stock -= c.qty;
+  state.dirt = Math.min(10, state.dirt + 1);
+
+  let mult = c.isTrend ? 1.25 : 1;
+  if (c.type === 'vip') mult *= 2;
+  const total = Math.round(c.unitPrice * c.qty * mult);
+  state.money += total;
+
+  if (c.type === 'inspector') {
+    if (state.dirt <= 4) {
+      state.rep = Math.min(100, state.rep + 8);
+      const grant = 150 * state.level;
+      state.money += grant;
+      showTicker(`🕵️ Ревизор доволен чистотой! Премия +${grant}🪙 и +8% репутации!`);
+    } else {
+      state.rep = Math.max(10, state.rep - 10);
+      showTicker('🕵️ Ревизор заметил грязь в зале! Репутация -10%. Сделай уборку!');
+    }
+  } else {
+    state.rep = Math.min(100, state.rep + 1);
+    showTicker(`💰 Продано! +${total}🪙 ${c.type === 'vip' ? '(VIP x2!)' : (c.isTrend ? '(Тренд!)' : '')}`);
+  }
+
+  addXp(Math.max(4, Math.round(total * 0.12)));
+  state.customers.splice(idx, 1);
+  renderAll();
+}
+
+function buyWholesale(prodId, qty) {
+  const prod = PRODUCTS.find(p => p.id === prodId);
+  const cost = getWholesalePrice(prod) * qty;
+  if (state.money < cost) return;
+  state.money -= cost;
+  state.warehouse[prodId] = (state.warehouse[prodId] || 0) + qty;
+  state.shelves.forEach((s, i) => {
+    if (s.prodId === prodId) fillShelf(i);
+  });
+  showTicker(`🚚 Куплено: ${prod.name} (${qty} шт.) за ${cost}🪙`);
+  renderAll();
+}
+
+function craftBundle(prodId) {
+  const prod = PRODUCTS.find(p => p.id === prodId);
+  if (!prod || !prod.isCraft) return;
+  for (const [ingId, needQty] of Object.entries(prod.recipe)) {
+    if ((state.warehouse[ingId] || 0) < needQty) return;
+  }
+  for (const [ingId, needQty] of Object.entries(prod.recipe)) {
+    state.warehouse[ingId] -= needQty;
+  }
+  state.warehouse[prodId] = (state.warehouse[prodId] || 0) + 1;
+  state.shelves.forEach((s, i) => {
+    if (s.prodId === prodId) fillShelf(i);
+  });
+  addXp(15);
+  showTicker(`🎁 Собран набор: ${prod.name}! Выстави его на витрину.`);
+  renderAll();
+}
+
+function generateContract() {
+  const avail = PRODUCTS.filter(p => p.unlockLvl <= state.level && !p.isCraft);
+  const pick = avail[Math.floor(Math.random() * avail.length)];
+  const qty = 6 + Math.floor(Math.random() * 10);
+  const reward = Math.round(pick.recPrice * qty * 1.45);
+  const xpReward = Math.round(reward * 0.25);
+  return { id: Date.now() + Math.random(), prodId: pick.id, qty, reward, xpReward };
+}
+
+function refreshContracts() {
+  state.contracts = [generateContract(), generateContract(), generateContract()];
+  renderOrders();
+}
+
+function completeContract(cId) {
+  const idx = state.contracts.findIndex(c => c.id === cId);
+  if (idx === -1) return;
+  const c = state.contracts[idx];
+  if ((state.warehouse[c.prodId] || 0) < c.qty) return;
+  state.warehouse[c.prodId] -= c.qty;
+  state.money += c.reward;
+  addXp(c.xpReward);
+  state.contracts.splice(idx, 1);
+  state.contracts.push(generateContract());
+  showTicker(`📋 Контракт выполнен! +${c.reward}🪙 и +${c.xpReward} XP!`);
+  renderAll();
+}
+
+function buyUpgrade(key) {
+  const def = UPGRADE_DEFS.find(u => u.key === key);
+  const lvl = state.upgrades[key];
+  if (lvl >= def.max) return;
+  const cost = Math.round(def.baseCost * Math.pow(def.mult, lvl));
+  if (state.money < cost) return;
+  state.money -= cost;
+  state.upgrades[key]++;
+  showTicker(`⭐ Улучшено: ${def.name} (Ур. ${state.upgrades[key]})`);
+  renderAll();
+}
+
+function renderShelves() {
+  const container = document.getElementById('shelves-container');
+  container.innerHTML = '';
+  state.shelves.forEach((s, idx) => {
+    const div = document.createElement('div');
+    if (!s.unlocked) {
+      div.className = 'shelf-card locked';
+      div.innerHTML = `
+        <div class="shelf-emoji">🔒</div>
+        <div class="shelf-name">Витрина #${idx + 1}</div>
+        <div class="shelf-stock" style="color:var(--gold);font-weight:700;margin-top:5px;">${s.cost.toLocaleString('ru-RU')} 🪙</div>
+      `;
+      div.onclick = () => unlockShelf(idx);
+    } else if (!s.prodId) {
+      div.className = 'shelf-card empty';
+      div.innerHTML = `
+        <div class="shelf-emoji">➕</div>
+        <div class="shelf-name">Выбрать товар</div>
+        <div class="shelf-stock">Нажми для смены</div>
+      `;
+      div.onclick = () => cycleShelfProduct(idx);
+    } else {
+      const prod = PRODUCTS.find(p => p.id === s.prodId);
+      const demand = getDemandInfo(s);
+      div.className = 'shelf-card';
+      div.innerHTML = `
+        <span class="demand-badge ${demand.cls}">${demand.label}</span>
+        <div class="shelf-emoji">${prod.emoji}</div>
+        <div class="shelf-name">${prod.name}</div>
+        <div class="shelf-stock">Полка: <b>${s.stock}</b>/${getShelfMax()}</div>
+        <div class="shelf-price-row">
+          <button class="price-btn" onclick="changePrice(${idx}, -1, event)">-</button>
+          <span class="price-tag">${s.price}🪙</span>
+          <button class="price-btn" onclick="changePrice(${idx}, 1, event)">+</button>
+        </div>
+      `;
+      div.onclick = () => cycleShelfProduct(idx);
+    }
+    container.appendChild(div);
+  });
+}
+
+function renderCustomers() {
+  const container = document.getElementById('customers-container');
+  document.getElementById('cust-count').textContent = state.customers.length;
+  document.getElementById('cust-max').textContent = getMaxCustomers();
+  document.getElementById('cashier-status').textContent = state.upgrades.cashier > 0 ? `🤖 Кассир Ур.${state.upgrades.cashier}` : 'Ручная касса';
+
+  if (!state.isOpen) {
+    container.innerHTML = `<div style="font-size:12px;color:var(--danger);text-align:center;padding:12px;font-weight:700;">🔴 Двери закрыты. Нажми «ЗАКРЫТО» вверху, чтобы снова принимать гостей.</div>`;
+    return;
+  }
+
+  if (state.customers.length === 0) {
+    container.innerHTML = `<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">Покупатели скоро подойдут к витринам...</div>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  state.customers.forEach(c => {
+    const prod = PRODUCTS.find(p => p.id === c.prodId);
+    const shelf = state.shelves[c.shelfId];
+    const canSell = shelf && shelf.prodId === c.prodId && shelf.stock >= c.qty;
+    let mult = c.isTrend ? 1.25 : 1;
+    if (c.type === 'vip') mult *= 2;
+    const total = Math.round(c.unitPrice * c.qty * mult);
+
+    const tag = c.type === 'vip' ? '<span style="color:var(--gold)">[VIP x2]</span>' : (c.type === 'inspector' ? '<span style="color:var(--blue)">[РЕВИЗОР]</span>' : '');
+    const row = document.createElement('div');
+    row.className = 'customer-card ' + (c.type !== 'normal' ? c.type : '');
+    row.innerHTML = `
+      <div class="cust-info">
+        <div class="cust-avatar">${c.avatar}</div>
+        <div class="cust-text">
+          <div class="cust-want">${prod.emoji} ${prod.name} ×${c.qty} ${tag}</div>
+          <div class="cust-offer">Оплата: +${total} 🪙 ${c.isTrend ? '🔥' : ''}</div>
+          <div class="cust-timer"><div class="cust-timer-fill" style="width:${c.patience}%;background:${c.patience < 30 ? 'var(--danger)' : 'var(--accent)'}"></div></div>
+        </div>
+      </div>
+      <button class="sell-btn" ${canSell ? '' : 'disabled'} onclick="serveCustomer(${c.id})">${canSell ? 'Продать' : 'Нету'}</button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderMarket() {
+  const container = document.getElementById('market-container');
+  const totalWh = Object.values(state.warehouse).reduce((a, b) => a + b, 0);
+  document.getElementById('warehouse-total').textContent = totalWh;
+
+  const saleProd = PRODUCTS.find(p => p.id === state.wholesaleSaleId);
+  document.getElementById('sale-badge').textContent = saleProd ? `(Акция -30%: ${saleProd.emoji} ${saleProd.name})` : '';
+
+  container.innerHTML = '';
+  PRODUCTS.filter(p => !p.isCraft).forEach(p => {
+    const locked = state.level < p.unlockLvl;
+    const wPrice = getWholesalePrice(p);
+    const inWh = state.warehouse[p.id] || 0;
+    const isTrend = p.id === state.trendId;
+    const isSale = p.id === state.wholesaleSaleId;
+
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    if (locked) {
+      row.style.opacity = '0.6';
+      row.innerHTML = `
+        <div class="item-left">
+          <div class="item-icon">🔒</div>
+          <div>
+            <div class="item-title">${p.name}</div>
+            <div class="item-sub">Откроется на ${p.unlockLvl} уровне</div>
+          </div>
+        </div>
+      `;
+    } else {
+      row.innerHTML = `
+        <div class="item-left">
+          <div class="item-icon">${p.emoji}</div>
+          <div>
+            <div class="item-title">${p.name} ${isTrend ? '<span style="color:var(--accent);font-size:10px;">[ТРЕНД]</span>' : ''} ${isSale ? '<span style="color:var(--purple);font-size:10px;">[-30%]</span>' : ''}</div>
+            <div class="item-sub">Опт: <b>${wPrice}🪙</b> | Рек: ${p.recPrice}🪙 | Склад: <b>${inWh}</b></div>
+          </div>
+        </div>
+        <div class="buy-actions">
+          <button class="btn-buy" ${state.money < wPrice ? 'disabled' : ''} onclick="buyWholesale('${p.id}', 1)">+1</button>
+          <button class="btn-buy" ${state.money < wPrice * 5 ? 'disabled' : ''} onclick="buyWholesale('${p.id}', 5)">+5</button>
+          <button class="btn-buy" ${state.money < wPrice * 20 ? 'disabled' : ''} onclick="buyWholesale('${p.id}', 20)">+20</button>
+        </div>
+      `;
+    }
+    container.appendChild(row);
+  });
+}
+
+function renderCraft() {
+  const container = document.getElementById('craft-container');
+  container.innerHTML = '';
+  PRODUCTS.filter(p => p.isCraft).forEach(p => {
+    const locked = state.level < p.unlockLvl;
+    const inWh = state.warehouse[p.id] || 0;
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    if (locked) {
+      row.style.opacity = '0.6';
+      row.innerHTML = `
+        <div class="item-left">
+          <div class="item-icon">🔒</div>
+          <div>
+            <div class="item-title">${p.name}</div>
+            <div class="item-sub">Откроется на ${p.unlockLvl} уровне</div>
+          </div>
+        </div>
+      `;
+    } else {
+      let canCraft = true;
+      const ingParts = Object.entries(p.recipe).map(([ingId, qty]) => {
+        const ing = PRODUCTS.find(x => x.id === ingId);
+        const have = state.warehouse[ingId] || 0;
+        if (have < qty) canCraft = false;
+        return `${ing.emoji} ${have}/${qty}`;
+      });
+      row.innerHTML = `
+        <div class="item-left">
+          <div class="item-icon">${p.emoji}</div>
+          <div>
+            <div class="item-title">${p.name} <span style="color:var(--gold);font-size:11px;">(Цена: ${p.recPrice}🪙)</span></div>
+            <div class="item-sub">Нужно: ${ingParts.join(' + ')} | Готово: <b>${inWh}</b></div>
+          </div>
+        </div>
+        <button class="sell-btn" ${canCraft ? '' : 'disabled'} onclick="craftBundle('${p.id}')">Собрать</button>
+      `;
+    }
+    container.appendChild(row);
+  });
+}
+
+function renderOrders() {
+  const container = document.getElementById('orders-container');
+  if (!state.contracts || state.contracts.length === 0) refreshContracts();
+  container.innerHTML = '';
+  state.contracts.forEach(c => {
+    const prod = PRODUCTS.find(p => p.id === c.prodId);
+    const have = state.warehouse[c.prodId] || 0;
+    const ready = have >= c.qty;
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${prod.emoji}</div>
+        <div>
+          <div class="item-title">Заказ: ${prod.name} ×${c.qty}</div>
+          <div class="item-sub">Награда: <b style="color:var(--gold)">${c.reward}🪙</b> + ${c.xpReward} XP | На складе: <b>${have}/${c.qty}</b></div>
+        </div>
+      </div>
+      <button class="sell-btn" ${ready ? '' : 'disabled'} onclick="completeContract(${c.id})">Отгрузить</button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderUpgrades() {
+  const container = document.getElementById('upgrades-container');
+  container.innerHTML = '';
+  UPGRADE_DEFS.forEach(u => {
+    const lvl = state.upgrades[u.key];
+    const maxed = lvl >= u.max;
+    const cost = Math.round(u.baseCost * Math.pow(u.mult, lvl));
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `
+      <div class="item-left">
+        <div class="item-icon">${u.icon}</div>
+        <div>
+          <div class="item-title">${u.name} <span style="color:var(--blue);font-size:11px;">(Ур. ${lvl}/${u.max})</span></div>
+          <div class="item-sub">${u.desc}</div>
+        </div>
+      </div>
+      <button class="btn-buy" ${maxed || state.money < cost ? 'disabled' : ''} onclick="buyUpgrade('${u.key}')">
+        ${maxed ? 'МАКС' : cost.toLocaleString('ru-RU') + ' 🪙'}
+      </button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderTop() {
+  document.getElementById('ui-money').textContent = state.money.toLocaleString('ru-RU');
+  document.getElementById('ui-lvl').textContent = state.level;
+  document.getElementById('ui-xp').textContent = state.xp;
+  document.getElementById('ui-nextxp').textContent = getNextXp();
+  document.getElementById('ui-rep').textContent = state.rep + '%';
+
+  const signBtn = document.getElementById('sign-toggle');
+  if (state.isOpen) {
+    signBtn.className = 'sign-btn sign-open';
+    signBtn.textContent = '🟢 ОТКРЫТО';
+  } else {
+    signBtn.className = 'sign-btn sign-closed';
+    signBtn.textContent = '🔴 ЗАКРЫТО';
+  }
+
+  const cleanEl = document.getElementById('clean-bonus');
+  if (cleanEl) cleanEl.textContent = state.dirt > 0 ? `грязь ${state.dirt}/10` : 'чисто';
+}
+
+function renderAll() {
+  renderTop();
+  renderShelves();
+  renderCustomers();
+  renderMarket();
+  renderCraft();
+  renderOrders();
+  renderUpgrades();
+}
+
+function migrateState(parsed) {
+  state.money = parsed.money ?? state.money;
+  state.xp = parsed.xp ?? state.xp;
+  state.level = parsed.level ?? state.level;
+  state.rep = parsed.rep ?? state.rep;
+  if (parsed.warehouse) state.warehouse = { ...state.warehouse, ...parsed.warehouse };
+  if (parsed.upgrades) state.upgrades = { ...state.upgrades, ...parsed.upgrades };
+  if (Array.isArray(parsed.shelves)) {
+    parsed.shelves.forEach((ps, i) => {
+      if (state.shelves[i]) state.shelves[i] = { ...state.shelves[i], ...ps };
+    });
+  }
+  state.trendId = parsed.trendId || state.trendId;
+  state.isOpen = parsed.isOpen !== undefined ? parsed.isOpen : true;
+  state.dirt = parsed.dirt || 0;
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem('eco_market_save_v2', JSON.stringify(state));
+  } catch (e) {}
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem('eco_market_save_v2') || localStorage.getItem('eco_market_save_v1');
+    if (raw) migrateState(JSON.parse(raw));
+  } catch (e) {}
+}
+
+function openSaveModal() {
+  document.getElementById('save-code-box').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  document.getElementById('save-modal').classList.add('open');
+}
+
+function closeSaveModal() { document.getElementById('save-modal').classList.remove('open'); }
+
+function copySave() {
+  const box = document.getElementById('save-code-box');
+  box.select();
+  document.execCommand('copy');
+  showTicker('📋 Код сохранения скопирован!');
+}
+
+function importSave() {
+  try {
+    const code = document.getElementById('load-code-box').value.trim();
+    if (!code) return;
+    const decoded = JSON.parse(decodeURIComponent(escape(atob(code))));
+    migrateState(decoded);
+    saveGame();
+    renderAll();
+    closeSaveModal();
+    showTicker('✅ Прогресс успешно перенесён в v2!');
+  } catch (e) {
+    alert('Неверный код сохранения!');
+  }
+}
+
+let tickCount = 0;
+setInterval(() => {
+  tickCount++;
+
+  state.trendTimer--;
+  if (state.trendTimer <= 0) {
+    state.trendTimer = 55;
+    const unlocked = PRODUCTS.filter(p => p.unlockLvl <= state.level && !p.isCraft);
+    const pick = unlocked[Math.floor(Math.random() * unlocked.length)];
+    state.trendId = pick.id;
+    const salePick = unlocked[Math.floor(Math.random() * unlocked.length)];
+    state.wholesaleSaleId = salePick.id;
+    showTicker(`🔥 Тренд: ${pick.emoji} ${pick.name} (+25%) | Скидка -30% на базе: ${salePick.emoji} ${salePick.name}!`);
+  }
+
+  if (state.isOpen) {
+    const spawnInterval = Math.max(2, 6 - Math.floor(state.upgrades.ads * 0.5));
+    if (tickCount % spawnInterval === 0) spawnCustomer(false);
+
+    for (let i = state.customers.length - 1; i >= 0; i--) {
+      state.customers[i].patience -= 4;
+      if (state.customers[i].patience <= 0) {
+        state.customers.splice(i, 1);
+        state.rep = Math.max(10, state.rep - 3);
+        showTicker('😠 Покупатель ушёл без покупки! Репутация -3%.');
+      }
+    }
+
+    if (state.upgrades.cashier > 0) {
+      const cSpeed = Math.max(1, 6 - state.upgrades.cashier);
+      if (tickCount % cSpeed === 0 && state.customers.length > 0) {
+        const ready = state.customers.find(c => {
+          const sh = state.shelves[c.shelfId];
+          return sh && sh.prodId === c.prodId && sh.stock >= c.qty;
+        });
+        if (ready) serveCustomer(ready.id);
+      }
+    }
+  }
+
+  if (state.upgrades.merchandiser > 0) {
+    const mSpeed = Math.max(2, 8 - state.upgrades.merchandiser);
+    if (tickCount % mSpeed === 0) {
+      state.shelves.forEach((s, i) => {
+        if (s.unlocked && s.prodId && s.stock < getShelfMax()) fillShelf(i);
+      });
+    }
+  }
+
+  renderTop();
+  renderCustomers();
+  if (tickCount % 3 === 0) {
+    renderShelves();
+    saveGame();
+  }
+}, 1000);
+
+loadGame();
+if (!state.contracts || state.contracts.length === 0) refreshContracts();
+renderAll();
+</script>
+</body>
+</html>

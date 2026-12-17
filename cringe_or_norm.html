@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>КРИНЖ ИЛИ НОРМ // ЛОКАЛЬНАЯ ПАПКА</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --card: #16161e;
+    --border: #262633;
+    --cringe: #ff3b5c;
+    --norm: #00e676;
+    --accent: #7c4dff;
+    --text: #f5f5fa;
+    --muted: #8e8ea0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .app {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px 16px;
+    gap: 10px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 6px;
+  }
+  .logo { font-weight: 900; font-size: 14px; letter-spacing: 0.4px; }
+  .pill-group { display: flex; gap: 6px; }
+  .folder-btn {
+    background: #20202b;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .folder-btn.trash span { color: var(--cringe); }
+  .folder-btn.notes span { color: var(--norm); }
+
+  .deck-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 430px;
+  }
+  .card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+    touch-action: none;
+    cursor: grab;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .card.dragging { transition: none; cursor: grabbing; }
+  .card-header {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .card-user { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #272736; display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .card-media {
+    flex: 1;
+    background: #101016;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .card-footer {
+    padding: 12px 14px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-caption { font-size: 14px; font-weight: 800; color: #e2e2ec; }
+  .card-tags { font-size: 11px; color: var(--accent); font-weight: 700; }
+
+  .stamp {
+    position: absolute;
+    top: 24px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border: 4px solid;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .stamp.cringe {
+    right: 20px;
+    color: var(--cringe);
+    border-color: var(--cringe);
+    transform: rotate(14deg);
+    background: rgba(11,11,15,0.75);
+  }
+  .stamp.norm {
+    left: 20px;
+    color: var(--norm);
+    border-color: var(--norm);
+    transform: rotate(-14deg);
+    background: rgba(11,11,15,0.75);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding-top: 4px;
+  }
+  .act-btn {
+    flex: 1;
+    max-width: 170px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 2px solid;
+    background: var(--card);
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s;
+  }
+  .act-btn:active { transform: scale(0.94); }
+  .btn-cringe { border-color: var(--cringe); color: var(--cringe); }
+  .btn-norm { border-color: var(--norm); color: var(--norm); }
+
+  .empty-state {
+    background: var(--card);
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+    padding: 22px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .reload-btn {
+    background: linear-gradient(135deg, #6200ea, #7c4dff);
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 50;
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 15px;
+  }
+  .modal-body {
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .saved-item {
+    background: #101016;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .saved-thumb {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background: #1c1c26;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .saved-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .saved-info { flex: 1; min-width: 0; }
+  .saved-title { font-size: 13px; font-weight: 700; }
+  .saved-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .mini-btn {
+    background: #232330;
+    border: none;
+    color: var(--text);
+    padding: 6px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  code {
+    background: #101016;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--norm);
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">⚡ КРИНЖ / НОРМ</div>
+    <div class="pill-group">
+      <button class="folder-btn trash" onclick="openFolder('trash')">🗑️ Мусор <span id="cnt-trash">0</span></button>
+      <button class="folder-btn notes" onclick="openFolder('notes')">📝 Заметки <span id="cnt-notes">0</span></button>
+    </div>
+  </div>
+
+  <div class="deck-area" id="deck">
+    <div class="empty-state">
+      <div style="font-size:36px;">⏳</div>
+      <div style="font-size:14px;font-weight:800;">Сканирую папку на фото 1, 2, 3...</div>
+    </div>
+  </div>
+
+  <div class="controls" id="controls-bar" style="display:none;">
+    <button class="act-btn btn-cringe" onclick="swipeCard('left')">🗑️ КРИНЖ</button>
+    <button class="act-btn btn-norm" onclick="swipeCard('right')">📝 НОРМ</button>
+  </div>
+</div>
+
+<!-- Модалка просмотра папок Мусор / Заметки -->
+<div class="modal" id="folder-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="folder-title">Папка</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" onclick="clearCurrentFolder()">Очистить</button>
+        <button class="mini-btn" onclick="closeModal('folder-modal')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="folder-list"></div>
+  </div>
+</div>
+
+<script>
+const MAX_PHOTOS = 50;
+// Добавил jfif первым в список проверки!
+const EXTENSIONS = ['jfif', 'jpg', 'png', 'jpeg', 'webp'];
+
+let deck = [];
+let trash = [];
+let notes = [];
+let currentFolderType = 'trash';
+
+function updateCounts() {
+  document.getElementById('cnt-trash').textContent = trash.length;
+  document.getElementById('cnt-notes').textContent = notes.length;
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function probeImage(num, extIndex = 0) {
+  return new Promise((resolve) => {
+    if (extIndex >= EXTENSIONS.length) {
+      resolve(null);
+      return;
+    }
+    const ext = EXTENSIONS[extIndex];
+    const filename = `${num}.${ext}`;
+    const img = new Image();
+    img.onload = () => resolve({ num, filename, ext });
+    img.onerror = () => resolve(probeImage(num, extIndex + 1));
+    img.src = filename;
+  });
+}
+
+async function scanLocalPhotos() {
+  deck = [];
+  for (let i = 1; i <= MAX_PHOTOS; i++) {
+    const found = await probeImage(i);
+    if (found) {
+      deck.push({
+        id: 'photo_' + found.num,
+        num: found.num,
+        filename: found.filename,
+        author: `@файл_${found.filename}`,
+        caption: `Фото #${found.num}`,
+        tags: `#${found.ext} #архив`
+      });
+    } else {
+      break;
+    }
+  }
+  renderDeck();
+}
+
+function renderDeck() {
+  const container = document.getElementById('deck');
+  const controls = document.getElementById('controls-bar');
+  container.innerHTML = '';
+
+  if (deck.length === 0) {
+    controls.style.display = 'none';
+    const total = trash.length + notes.length;
+
+    if (total === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:44px;">📁</div>
+          <div style="font-size:16px;font-weight:900;">Фото 1.jfif / 1.jpg не найдены</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.45;">
+            Положи свои картинки в <b>ту же папку</b>, где лежит этот HTML-файл, и назови их по порядку:<br><br>
+            <code>1.jfif</code>, <code>2.jfif</code>, <code>3.jpg</code>...<br><br>
+            Подходят форматы: <b>.jfif</b>, <b>.jpg</b>, <b>.png</b>, <b>.jpeg</b>, <b>.webp</b>
+          </div>
+          <button class="reload-btn" onclick="scanLocalPhotos()">🔄 Проверить папку снова</button>
+        </div>
+      `;
+    } else {
+      const ratio = notes.length / total;
+      let rank = 'Эталонный баланс ⚖️';
+      if (ratio >= 0.7) rank = 'Добрый вайб-ценитель ✨';
+      else if (ratio <= 0.3) rank = 'Безжалостный кринж-фильтр 🔥';
+
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:46px;">🏁</div>
+          <div style="font-size:18px;font-weight:900;">Все фото отсортированы!</div>
+          <div style="font-size:13px;color:var(--muted);">
+            Твой ранг: <b style="color:var(--norm)">${rank}</b><br>
+            🗑️ В мусоре: <b>${trash.length}</b> | 📝 В заметках: <b>${notes.length}</b>
+          </div>
+          <button class="reload-btn" onclick="restartAll()">🔄 Пройти фото заново</button>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  controls.style.display = 'flex';
+  const visible = deck.slice(0, 2).reverse();
+  visible.forEach((item, i) => {
+    const isTop = (i === visible.length - 1);
+    const card = document.createElement('div');
+    card.className = 'card';
+    if (!isTop) {
+      card.style.transform = 'scale(0.95) translateY(10px)';
+      card.style.opacity = '0.6';
+    }
+
+    card.innerHTML = `
+      <div class="stamp cringe">КРИНЖ</div>
+      <div class="stamp norm">НОРМ</div>
+      <div class="card-header">
+        <div class="card-user">
+          <div class="avatar">🖼️</div>
+          <span>${item.filename}</span>
+        </div>
+        <span style="color:var(--muted);font-size:11px;">Осталось: ${deck.length}</span>
+      </div>
+      <div class="card-media">
+        <img src="${item.filename}" alt="${item.filename}">
+      </div>
+      <div class="card-footer">
+        <div class="card-caption">${item.caption}</div>
+        <div class="card-tags">${item.tags}</div>
+      </div>
+    `;
+
+    if (isTop) attachSwipeEvents(card);
+    container.appendChild(card);
+  });
+}
+
+function attachSwipeEvents(card) {
+  let startX = 0, currentX = 0, isDragging = false;
+  const cringeStamp = card.querySelector('.stamp.cringe');
+  const normStamp = card.querySelector('.stamp.norm');
+
+  const onStart = (x) => {
+    startX = x;
+    isDragging = true;
+    card.classList.add('dragging');
+  };
+
+  const onMove = (x) => {
+    if (!isDragging) return;
+    currentX = x - startX;
+    card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.05}deg)`;
+    const intensity = Math.min(1, Math.abs(currentX) / 100);
+    if (currentX < 0) {
+      cringeStamp.style.opacity = intensity;
+      normStamp.style.opacity = 0;
+    } else {
+      normStamp.style.opacity = intensity;
+      cringeStamp.style.opacity = 0;
+    }
+  };
+
+  const onEnd = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    card.classList.remove('dragging');
+    if (currentX < -95) swipeCard('left');
+    else if (currentX > 95) swipeCard('right');
+    else {
+      card.style.transform = '';
+      cringeStamp.style.opacity = 0;
+      normStamp.style.opacity = 0;
+    }
+    currentX = 0;
+  };
+
+  card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+  card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+  card.addEventListener('touchend', onEnd);
+
+  card.addEventListener('mousedown', e => onStart(e.clientX));
+  window.addEventListener('mousemove', e => { if (isDragging) onMove(e.clientX); });
+  window.addEventListener('mouseup', () => { if (isDragging) onEnd(); });
+}
+
+function swipeCard(dir) {
+  if (deck.length === 0) return;
+  const topCardEl = document.querySelector('#deck .card:last-child');
+  const item = deck[0];
+
+  if (topCardEl) {
+    const stamp = topCardEl.querySelector(dir === 'left' ? '.stamp.cringe' : '.stamp.norm');
+    if (stamp) stamp.style.opacity = 1;
+    topCardEl.style.transition = 'transform 0.28s ease-out, opacity 0.28s ease-out';
+    topCardEl.style.transform = `translateX(${dir === 'left' ? -450 : 450}px) rotate(${dir === 'left' ? -25 : 25}deg)`;
+    topCardEl.style.opacity = '0';
+  }
+
+  setTimeout(() => {
+    deck.shift();
+    if (dir === 'left') trash.unshift(item);
+    else notes.unshift(item);
+    updateCounts();
+    renderDeck();
+  }, 220);
+}
+
+function openFolder(type) {
+  currentFolderType = type;
+  document.getElementById('folder-title').textContent = type === 'trash' ? `🗑️ Мусор (${trash.length})` : `📝 Заметки (${notes.length})`;
+  renderFolderList();
+  document.getElementById('folder-modal').classList.add('open');
+}
+
+function renderFolderList() {
+  const listEl = document.getElementById('folder-list');
+  const arr = currentFolderType === 'trash' ? trash : notes;
+  if (arr.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">Здесь пока пусто</div>`;
+    return;
+  }
+  listEl.innerHTML = '';
+  arr.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'saved-item';
+    row.innerHTML = `
+      <div class="saved-thumb"><img src="${item.filename}" alt="${item.filename}"></div>
+      <div class="saved-info">
+        <div class="saved-title">${item.filename}</div>
+        <div class="saved-sub">${item.caption}</div>
+      </div>
+      <button class="mini-btn" onclick="restoreItem(${idx})">↩️ В ленту</button>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+function restoreItem(idx) {
+  const arr = currentFolderType === 'trash' ? trash : notes;
+  const [item] = arr.splice(idx, 1);
+  deck.unshift(item);
+  updateCounts();
+  renderFolderList();
+  renderDeck();
+  document.getElementById('folder-title').textContent = currentFolderType === 'trash' ? `🗑️ Мусор (${trash.length})` : `📝 Заметки (${notes.length})`;
+}
+
+function clearCurrentFolder() {
+  if (currentFolderType === 'trash') trash = [];
+  else notes = [];
+  updateCounts();
+  renderFolderList();
+  document.getElementById('folder-title').textContent = currentFolderType === 'trash' ? `🗑️ Мусор (0)` : `📝 Заметки (0)`;
+}
+
+function restartAll() {
+  trash = [];
+  notes = [];
+  updateCounts();
+  scanLocalPhotos();
+}
+
+updateCounts();
+scanLocalPhotos();
+</script>
+</body>
+</html>
