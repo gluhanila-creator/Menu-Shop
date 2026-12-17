@@ -378,9 +378,6 @@
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Стандарт-бокс', '10,00 BYN')"><b>Стандарт-бокс</b><span class="price">10,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Большой-бокс', '15,00 BYN')"><b>Большой-бокс</b><span class="price">15,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Мега-бокс', '20,00 BYN')"><b>Мега-бокс</b><span class="price">20,00 BYN</span></button>
-        <button type="button" class="btn-tier" onclick="pickTier(this, 'Ультра-бокс', '30,00 BYN')"><b>Ультра-бокс</b><span class="price">30,00 BYN</span></button>
-        <button type="button" class="btn-tier" onclick="pickTier(this, 'Божественный-бокс', '40,00 BYN')"><b>Божественный-бокс</b><span class="price">40,00 BYN</span></button>
-        <button type="button" class="btn-tier" onclick="pickTier(this, 'Галактический-бокс', '50,00 BYN')"><b>Галактический-бокс</b><span class="price">50,00 BYN</span></button>
         <button type="button" class="btn-tier" onclick="pickTier(this, 'Финальный-бокс', '10,00 BYN')"><b>Финальный-бокс</b><span class="price">10,00 BYN</span></button>
       </div>
     </div>
@@ -390,14 +387,9 @@
       <div class="tags" id="box-tags">
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Готовая)</button>
         <button type="button" class="tag active" onclick="toggleTag(this)">Лапша (Варёная)</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Чипсы</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Хрустящие снеки</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Мармелад</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Кислый мармелад</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Желе</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Моти</button>
+        <button type="button" class="tag" onclick="toggleTag(this)">Желе</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Жевательные резинки</button>
-        <button type="button" class="tag" onclick="toggleTag(this)">Леденцы</button>
         <button type="button" class="tag" onclick="toggleTag(this)">Конфеты</button>
       </div>
       <div class="tag-counter" id="tag-counter"></div>
@@ -407,7 +399,7 @@
     </div>
 
     <div class="rules">
-      <b>Правила:</b> Оплата при получении. При неоплате или отказе от заказа имя временно попадает в чёрный список и назначается штраф.
+      <b>Правила:</b> Оплата при получении. При неоплате или отказе от заказа имя временно попадает в чёрный список и назначается штраф. Так же, просим прощения, но коробок больше не будет.
     </div>
 
     <div class="card">
@@ -653,10 +645,9 @@
   const THEME_KEY = 'snack_shop_theme_v1';
 
   var PROMOCODES = {
-    "START": { type: "percent", value: 4, minSum: 0, onlyBox: false },
-    "ILOVETHEASIANSWEETSSHOP!": { type: "percent", value: 8, minSum: 0, onlyBox: false },
+    "START": { type: "percent", value: 2, minSum: 0, onlyBox: false },
+    "ILOVETHEASIANSWEETSSHOP!": { type: "percent", value: 4, minSum: 0, onlyBox: false },
     "BOX":   { type: "percent", value: 1, minSum: 0, onlyBox: true },
-    "END":   { type: "percent", value: 15, minSum: 0, onlyBox: true },
   };
 
   var currentFilterMode = 'price';
@@ -681,13 +672,13 @@
   ];
 
   var CATALOG = [
-{id:8, name:"Хрустящая лапша с соевым мясом (45 г)", type:"Лапша (Готовая)", price:"1,50", qty:1},
+{id:8, name:"Хрустящая лапша с соевым мясом (45 г)", type:"Лапша (Готовая)", price:"1,50", qty:0},
 {id:11, name:"Хрустящая лапша «Огненная курица 2x Spicy» (45 г)", type:"Лапша (Готовая)", price:"1,80", qty:0},
-{id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", type:"Лапша (Готовая)", price:"1,00", qty:2},
-{id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", type:"Лапша (Готовая)", price:"1,20", qty:4},
-{id:18, name:"Хрустящие кубики рамена «Говядина и перец»", type:"Лапша (Готовая)", price:"1,00", qty:1},
-{id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", type:"Лапша (Готовая)", price:"0,60", qty:3},
-{id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", type:"Лапша (Готовая)", price:"0,70", qty:3},
+{id:14, name:"Хрустящая лапша «Маленький енот — Крабовая икра» (35 г)", type:"Лапша (Готовая)", price:"1,00", qty:0},
+{id:15, name:"Хрустящая лапша «Маленький енот — Острая курочка» (35 г)", type:"Лапша (Готовая)", price:"1,20", qty:3},
+{id:18, name:"Хрустящие кубики рамена «Говядина и перец»", type:"Лапша (Готовая)", price:"1,00", qty:0},
+{id:63, name:"Хрустящая мини-лапша Changji «Тушёная говядина»", type:"Лапша (Готовая)", price:"0,60", qty:1},
+{id:64, name:"Хрустящая мини-лапша Changji «Сычуаньская говядина»", type:"Лапша (Готовая)", price:"0,70", qty:1},
 
 {id:1, name:"Лапша Master Kong «Классическая»", type:"Лапша (Варёная)", price:"2,50", qty:0},
 {id:2, name:"Лапша Master Kong «Острая»", type:"Лапша (Варёная)", price:"2,80", qty:0},
@@ -701,7 +692,7 @@
 {id:75, name:"Лапша Kang Shi Fu «Курица с грибами шиитаке»", type:"Лапша (Варёная)", price:"2,50", qty:0},
 {id:76, name:"Лапша Baixiang «Куриный бульон»", type:"Лапша (Варёная)", price:"2,80", qty:0},
 {id:77, name:"Лапша без бульона Indomie «Mi Goreng»", type:"Лапша (Варёная)", price:"2,50", qty:0},
-{id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", type:"Лапша (Варёная)", price:"1,50", qty:4},
+{id:78, name:"Ретро-лапша Nanjiecun «Beijing Mala»", type:"Лапша (Варёная)", price:"1,50", qty:2},
 {id:79, name:"Широкая лапша Wamao «Огненная курица» (110 г)", type:"Лапша (Варёная)", price:"3,00", qty:0},
 
 {id:9, name:"Соевая говядина в соусе Shengye", type:"Соевое мясо", price:"0,80", qty:0},
@@ -731,7 +722,7 @@
 {id:62, name:"Палочки латяо Fan Tian Wa «Тушёная говядина»", type:"Соевое мясо", price:"0,90", qty:0},
 
 {id:5, name:"Чипсы Copico «Солёные» (30 г)", type:"Чипсы", price:"1,80", qty:0},
-{id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", type:"Чипсы", price:"2,20", qty:1},
+{id:6, name:"Чипсы Copico «Освежающий огурец» (30 г)", type:"Чипсы", price:"2,20", qty:0},
 {id:7, name:"Чипсы Copico «Садовый томат» (30 г)", type:"Чипсы", price:"2,00", qty:0},
 {id:16, name:"Креветочные чипсы Oishi", type:"Чипсы", price:"0,80", qty:0},
 {id:84, name:"Чипсы Dian Er Wa «Сладко-острый» (32 г)", type:"Чипсы", price:"1,10", qty:0},
@@ -755,7 +746,7 @@
 {id:100, name:"Мармелад Want Want QQ «Клубника» (20 г)", type:"Мармелад", price:"0,80", qty:0},
 {id:101, name:"Мармелад Want Want QQ «Экзотический личи» (20 г)", type:"Мармелад", price:"1,00", qty:0},
 {id:102, name:"Мармелад Want Want QQ «Голубика» (20 г)", type:"Мармелад", price:"0,90", qty:0},
-{id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", type:"Мармелад", price:"0,60", qty:4},
+{id:103, name:"Мармелад Trolli «Большой Бургер» (14 г)", type:"Мармелад", price:"0,60", qty:0},
 
 {id:20, name:"Мармелад Trolli «Кислые червячки»", type:"Кислый мармелад", price:"0,80", qty:0},
 {id:24, name:"Кислый мармелад Chupa Chups «Мини-радуга» (3,2 г)", type:"Кислый мармелад", price:"0,80", qty:0},
@@ -766,29 +757,29 @@
 
 {id:45, name:"Желе-стик «Клубника»", type:"Желе", price:"0,60", qty:0},
 {id:46, name:"Желе-стик «Зелёное яблоко»", type:"Желе", price:"0,60", qty:0},
-{id:48, name:"Конжаковое желе с йогуртом «Клубника»", type:"Желе", price:"0,70", qty:1},
-{id:49, name:"Конжаковое желе «Розовая гуава»", type:"Желе", price:"0,80", qty:1},
+{id:48, name:"Конжаковое желе с йогуртом «Клубника»", type:"Желе", price:"0,70", qty:0},
+{id:49, name:"Конжаковое желе «Розовая гуава»", type:"Желе", price:"0,80", qty:0},
 {id:50, name:"Конжаковое желе с йогуртом «Зелёное яблоко»", type:"Желе", price:"0,60", qty:0},
 {id:53, name:"Желе Xizhilang «Персик»", type:"Желе", price:"0,80", qty:0},
-{id:54, name:"Желе Xizhilang «Манго и персик»", type:"Желе", price:"0,60", qty:1},
-{id:55, name:"Десертное желе Xizhilang «Tapo»", type:"Желе", price:"0,70", qty:2},
+{id:54, name:"Желе Xizhilang «Манго и персик»", type:"Желе", price:"0,60", qty:0},
+{id:55, name:"Десертное желе Xizhilang «Tapo»", type:"Желе", price:"0,70", qty:0},
 {id:121, name:"Питьевое желе Xizhilang Cici «Апельсин» (135 г)", type:"Желе", price:"1,00", qty:2},
-{id:122, name:"Питьевое желе Xizhilang Cici «Клубника» (150 г)", type:"Желе", price:"1,50", qty:0},
-{id:123, name:"Питьевое желе Xizhilang Cici «Виноград» (135 г)", type:"Желе", price:"1,20", qty:1},
+{id:122, name:"Питьевое желе Xizhilang Cici «Личи» (150 г)", type:"Желе", price:"1,50", qty:0},
+{id:123, name:"Питьевое желе Xizhilang Cici «Виноград» (135 г)", type:"Желе", price:"1,20", qty:0},
 {id:124, name:"Десертное желе Xizhilang «Груша и мушмула» (150 г)", type:"Желе", price:"1,40", qty:1},
-{id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", type:"Желе", price:"1,50", qty:2},
+{id:125, name:"Десертное желе Xizhilang «Манго, помело и саго» (150 г)", type:"Желе", price:"1,50", qty:1},
 
-{id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", type:"Моти", price:"0,80", qty:2},
-{id:52, name:"Пирожное моти «Tapo»", type:"Моти", price:"0,60", qty:1},
-{id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", type:"Моти", price:"0,80", qty:3},
+{id:47, name:"Пирожные моти Seezeyu «Матча» (2 шт.)", type:"Моти", price:"0,80", qty:0},
+{id:52, name:"Пирожное моти «Tapo»", type:"Моти", price:"0,60", qty:0},
+{id:65, name:"Пирожные моти Seezeyu «Чёрный кунжут» (2 шт.)", type:"Моти", price:"0,80", qty:1},
 
 {id:43, name:"Жвачки-шарики ZED Candy «Fruit Pops» (7-9 шт.)", type:"Жевательные резинки", price:"0,90", qty:0},
 {id:58, name:"Жвачка Wrigley's Extra «Арбуз» (5 пластинок)", type:"Жевательные резинки", price:"1,10", qty:0},
 {id:59, name:"Жвачка Wrigley's Extra «Клубника» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:0},
 {id:60, name:"Жвачка Wrigley's Extra «Свежая мята» (2 подушечки)", type:"Жевательные резинки", price:"0,30", qty:0},
-{id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", type:"Жевательные резинки", price:"2,00", qty:1},
+{id:96, name:"Жвачка Wrigley's Doublemint «Ледяная мята» (20 г)", type:"Жевательные резинки", price:"2,00", qty:0},
 {id:97, name:"Жвачка Wrigley's Doublemint «Виноградный чай» (20 г)", type:"Жевательные резинки", price:"3,00", qty:1},
-{id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", type:"Жевательные резинки", price:"2,50", qty:1},
+{id:98, name:"Жвачка Wrigley's Doublemint «Белый персик и мята» (20 г)", type:"Жевательные резинки", price:"2,50", qty:0},
 {id:111, name:"Жвачка Wrigley's Doublemint «Мята» (5 пластинок)", type:"Жевательные резинки", price:"1,20", qty:0},
 {id:116, name:"Жвачка Big Babol «Клубника»", type:"Жевательные резинки", price:"0,20", qty:0},
 {id:117, name:"Жвачка Big Babol «Кола»", type:"Жевательные резинки", price:"0,15", qty:0},
@@ -800,7 +791,7 @@
 {id:27, name:"Взрывная карамель «Кола» (6 г)", type:"Леденцы", price:"0,60", qty:0},
 {id:104, name:"Леденец Alpenliebe «Тропический фрукт и сливки» (10 г)", type:"Леденцы", price:"0,60", qty:0},
 {id:105, name:"Леденец Alpenliebe «Виноград со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:0},
-{id:106, name:"Леденец Alpenliebe «Личи со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:1},
+{id:106, name:"Леденец Alpenliebe «Личи со сливками» (10 г)", type:"Леденцы", price:"0,50", qty:0},
 {id:107, name:"Леденец Alpenliebe «Кола со сливками» (10 г)", type:"Леденцы", price:"0,40", qty:0},
 
 {id:21, name:"Шоколадные шарики Mylikes (25 г)", type:"Конфеты", price:"1,10", qty:0},
@@ -813,10 +804,10 @@
 {id:108, name:"Желейное драже Tian Feng «Лимонад / Спрайт»", type:"Конфеты", price:"2,00", qty:0},
 {id:109, name:"Жевательные конфеты Mentos Mini «Кола» (10,5 г)", type:"Конфеты", price:"0,50", qty:0},
 {id:110, name:"Жевательные конфеты Mentos Mini «Виноград» (10,5 г)", type:"Конфеты", price:"0,60", qty:0},
-{id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", type:"Конфеты", price:"0,60", qty:3},
-{id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", type:"Конфеты", price:"0,60", qty:1},
-{id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:1},
-{id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:1},
+{id:112, name:"Шоколадный кубик Geliqi «Арбуз» (10 г)", type:"Конфеты", price:"0,60", qty:2},
+{id:113, name:"Шоколадный кубик Geliqi «Белый персик» (10 г)", type:"Конфеты", price:"0,60", qty:0},
+{id:114, name:"Шоколадный кубик Geliqi «Ваниль и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:0},
+{id:115, name:"Шоколадный кубик Geliqi «Белый шоколад и печенье» (9,5 г)", type:"Конфеты", price:"0,50", qty:0},
   ];
 
   function loadStockFromStorage() {
